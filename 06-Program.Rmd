@@ -1100,18 +1100,18 @@ The {Home} key returns menus to the upper level.
 <p align=center>**Display Mode**</p>
 `r create_image_tag("06.Program", "Display-Mode")`
 
-	-   Auto - Shows programming display when there are fixtures in the editor, and shows the controller displays for Aux Qkeys and Global Sliders when the editor is cleared. 
+-   Auto - Shows programming display when there are fixtures in the editor, and shows the controller displays for Aux Qkeys and Global Sliders when the editor is cleared. 
 
-	-   Programming - Maintains the programming display even with the editor released. 
+-   Programming - Maintains the programming display even with the editor released. 
 
-	-   Playbacks - Maintains the playback controller display even with fixtures in the editor.
+-   Playbacks - Maintains the playback controller display even with fixtures in the editor.
 
 <p align=center>**Echoline Mode**</p>
 `r create_image_tag("06.Program", "Echoline-Mode")`
 
-	-   Fixture Selection - The line shows the current editor's fixture selection.
+-   Fixture Selection - The line shows the current editor's fixture selection.
 
-	-   Syntax - The line shows the current syntax, like the main screen's toolbar.
+-   Syntax - The line shows the current syntax, like the main screen's toolbar.
 
 **Smart Screen's Preferences** are accessed by tapping the {Smart} {Param Steps} and {Extra Wheels} keys near the {Settings} key.
 

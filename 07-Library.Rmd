@@ -1103,12 +1103,14 @@ After programming an Effect, close the editor by tapping the Red X in the upper 
     
 > Examples of Multi-track effects would be: 
 
-	- CMY and RGB color effects 
+- CMY and RGB color effects 
 
-	- Pan/Tilt Circles 
+- Pan/Tilt Circles 
 
-	- Blade effects
-    
+- Blade effects
+
+<!-- end of the examples -->
+
 -   It is possible to make simultaneous changes to Primitive, Pattern, and Effect settings by toggling them on/off. The selected elements will get a red background.
 
 `r create_image_tag("07.Library", "FX-Advanced-Track")`

@@ -1,0 +1,7 @@
+/* Vibe manual: wide tables scroll sideways on small screens (page.js puts them in .table-scroll) */
+.table-scroll { overflow-x: auto; max-width: 100%; margin-bottom: 1.275em; -webkit-overflow-scrolling: touch; }
+.table-scroll > table { margin-bottom: 0 !important; }
+.table-scroll.more-right { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 24px), rgba(0,0,0,.3)); mask-image: linear-gradient(to right, #000 calc(100% - 24px), rgba(0,0,0,.3)); }
+.table-scroll.more-left { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 24px), rgba(0,0,0,.3)); mask-image: linear-gradient(to left, #000 calc(100% - 24px), rgba(0,0,0,.3)); }
+.table-scroll.more-left.more-right { -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,.3), #000 24px, #000 calc(100% - 24px), rgba(0,0,0,.3)); mask-image: linear-gradient(to right, rgba(0,0,0,.3), #000 24px, #000 calc(100% - 24px), rgba(0,0,0,.3)); }
+@media print { .table-scroll { overflow: visible; -webkit-mask-image: none !important; mask-image: none !important; } }

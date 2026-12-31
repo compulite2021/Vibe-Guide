@@ -453,9 +453,9 @@ Defines what \[GO] does while an automatic loop is running:
     
 **Properties:** 
 
-	- Tracking options for the stored cues. Default is Track.
+- Tracking options for the stored cues. Default is Track.
 	
-	- Force Black button adds a Force Black Cue before the stored Cue.
+- Force Black button adds a Force Black Cue before the stored Cue.
 
 #### Cue Store Options
 
