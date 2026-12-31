@@ -95,17 +95,19 @@ These options are used to filter the parameter columns shown in the Live View an
 
   - Value > Text + % (Parameter step text and values in percentage)
 
-  - Source PB (The source triggering the value, either it is the editor or a controller)
+  - Source PB (The source triggering the value, either it is the editor or a playback)
 
   - Time (Parameter time, if specified in the editor)
 
-  - FX (<span style="color:gray">Not implemented yet.</span>)
+  - Library (The library the value is linked to)
 
-  - Profile (<span style="color:gray">Not implemented yet.</span>)
+  - FX, Profile (<span style="color:Gray">not implemented yet</span>)
   
 `r create_image_tag("10.Live", "Live-View-Format")`
   
-👉 Value options will be applied in the parameter cells, while Source PB and Time options will add new lines under each fixture to show the new information.
+👉 Value options will be applied in the parameter cells, while Source PB, Time and Library options will add new lines under each fixture to show the new information.
+
+👉 When the grid is wider than the view, a horizontal scrollbar can be shown. In layout edit mode, select the view and tap {Horizontal Scrollbar} on the toolbar.
 
 ### Live Settings
 
@@ -155,7 +157,7 @@ To Remove columns:
 
 - The **{Group By Banks}** option automatically groups and orders the columns corresponding to the same param bank.
 
-- The **{All icons in 1 cell}** option is <span style="color:gray">Not implemented yet.</span>.
+- The **{All icons in 1 cell}** option is <span style="color:Gray">not implemented yet.</span>
 
 **Banks** and **Params** - Columns are added using the icons in the Param box, visualized by bank according to the bank selected in the Banks box.
 
@@ -165,7 +167,7 @@ To Add or Remove columns:
 
 2. Select the parameter or parameters to add to the live display. 
 
-👉 Swipe in the the parameter box to browse hidden parameters.
+👉 Swipe in the parameter box to browse hidden parameters.
 
 3. Tap a parameter that is not already selected in green and it will be added to the end of the column list.
 
@@ -301,6 +303,7 @@ As an evolution to the theatrical consoles concept, parameters other than dimmer
 
 Parameters visible in Live Parameter Mode can be filtered by using the Parameter View Settings popup. 
 To **Filter Parameters**:
+
 1. Tap the `r create_inText_image_tag("00.Icons", "00-Settings-Icon")` Settings icon to open the Parameter View Settings popup.
 2. Tap parameters on either side to move them from one box to the other.
 3.   Close the popup with \[ENTER] or the `r create_inText_image_tag("00.Icons", "00-Apply-Icon")` Apply icon.
@@ -377,13 +380,27 @@ The **Exam** view contains all the data stored in the show, divided by object ty
 
 > \[LIBRARY] \[2] (Position) \[1] \[EXAM] - visualize the data of Position Library 1.
 
-> \[FIXTURE] \[3] \[EXAM] - visualize the data of Fixture 2.
+> \[FIXTURE] \[3] \[EXAM] - visualize the data of Fixture 3.
 
-- When a Qlist is the selectd object, the syntax won't jump to the Exam View but to the Qlist Tracksheet instead, loading the selected Qlist.
+- When a Qlist is the selected object, the syntax won't jump to the Exam View but to the Qlist Tracksheet instead, loading the selected Qlist.
 
 > \[QLIST] \[3] \[EXAM] - visualize the data of Qlist 3 in the Tracksheet view.
 
 👉 The **Exam Popup** may be opened on the current page by pressing [SHIFT]+[EXAM]. This turns useful if there is not an Exam View in the layout.
+
+**Moving inside the Exam**
+
+Tap a row to open the object behind it, and use the back key to return to the previous level.
+
+| From | Tap | To open |
+|:----------------|:------------------------------------|:------------------------|
+| Qlist | A cue | The Cue |
+| Cue or Scene | {Libraries} tab, a library | The Library, with its fixtures |
+| Cue | {Triggers} tab, a Macro or a Snap | The Macro or the Snap |
+| Library | {Cues} tab, a cue or a scene | The Cue or the Scene that uses it |
+| Any list of fixtures | A fixture | The Fixture, with its Patch, Sets, Cues and Libraries |
+
+> To find where a wrong color comes from: open the Exam of the Cue, tap the {Libraries} tab, then the color library. The values of each fixture are shown.
 
 ### Show Exam
 
@@ -413,7 +430,7 @@ The **Exam** view contains all the data stored in the show, divided by object ty
 
 **Macro** - List of all stored Macros.
 
--   \[MACRO] \[#] \[EXAM] - Displays all macro steps, time (if enabled), macro state, and macro commands.
+-   \[MACRO] \[#] \[EXAM] - Displays all macro steps, macro state, and macro commands.
 
 **Timelines** - List of all stored Timelines.
 
@@ -425,13 +442,13 @@ The **Exam** view contains all the data stored in the show, divided by object ty
 
 **Midi Notes** - List of the patched MIDI Notes.
 
--   <span style="color:Gray">Displays patched Midi notes (currently unimplemented, use {I/0 Settings} as an alternative.) </span>
+-   <span style="color:Gray">Not implemented yet.</span> The MIDI notes are shown in the Notes/Commands tab of the I/O Settings popup.
 
 **Filters**
 
--   \[FILTERS] \[EXAM] - Displays all macro steps, time (if enabled), macro state, and macro commands.
+-   \[FILTERS] \[EXAM] - Displays a list of the stored Filters.
 
--   \[FILTERS] \[#] \[EXAM] - <span style="color:Gray">Not implemented yet.</span>
+-   \[FILTERS] \[#] \[EXAM] - Displays the contents of the selected Filter.
 
 **Scene** - List of all stored Scenes.
 
@@ -447,11 +464,11 @@ The **Exam** view contains all the data stored in the show, divided by object ty
 
 **Highlight Scene**
 
--   \[H.LIGHT] \[EXAM] - Displays all fixtures and parameters stored in the Home Scene, with Set tabs.
+-   \[H.LIGHT] \[EXAM] - Displays all fixtures and parameters stored in the Highlight Scene, with Set tabs.
 
 **Lowlight Scene**
 
--   \[L.LIGHT] \[EXAM] - Displays all fixtures and parameters stored in the Home Scene, with Set tabs.
+-   \[L.LIGHT] \[EXAM] - Displays all fixtures and parameters stored in the Lowlight Scene, with Set tabs.
 
 ### Patch Exam
 
@@ -509,7 +526,7 @@ Virtually unlimited Topos may be created and displayed in a Topo view. Fixtures 
 
 `r create_image_tag("10.Live", "Topo-View")`
 
-Topo view's toolbar collects some visualization options to fastly center the stage and fit it to the screen, as well as an horizontal slider to zoom manually at the desired distance.
+Topo view's toolbar collects some visualization options to quickly center the stage and fit it to the screen, as well as a horizontal slider to zoom manually at the desired distance.
 
 The {Show Address} / {Show Name} button toggles between the visualization of the patched addresses and the fixtures names on the icons.
 
@@ -525,7 +542,7 @@ The Topo Toolbar is on the bottom of the Topo View and is used for Topo navigati
 
 `r create_image_tag("10.Live", "Topo-Toolbar")`
 
-- Horizontal Slider - allows to Zoom In nd Zoom Out the Topo, showing the multiplier
+- Horizontal Slider - allows to Zoom In and Zoom Out the Topo, showing the multiplier
 
 - Center Stage - centers the Topo to the axes origin
 
@@ -533,7 +550,7 @@ The Topo Toolbar is on the bottom of the Topo View and is used for Topo navigati
 
 - Fit Selection to Screen - adapts the Zoom to visualize all the selected object on the Topo
 
-- Fit Stage to Screen - adapts the Zoom to visualize all the existing object on the Topo
+- Fit All to Screen - adapts the Zoom to visualize all the existing objects on the Topo
 
 - Reset Zoom - sets the Zoom multiplier to x1.0
 
@@ -627,7 +644,7 @@ To create a new Topo, navigate to a Topo view, then:
 
 - {Filters} Opens the filter of all available filters.
 
-- {Pixel Mapper} Adds a User definable matrix to be used for Pixel Mapping.
+- {Fixture Matrix} Adds a User definable matrix to be used for Pixel Mapping.
 
 - {From Editor} Allows to Drag&Drop on the Topo the elements that are selected in Vibe’s editor.
 
@@ -711,11 +728,11 @@ There are two ways to add fixtures to a Topo, from the keypad or from the Topo m
 
 **Softkeys**
 
-There is an option to add softkeys of any type to the Topo with dragging and dropping items from the menu.
+There is an option to add SKs of any type to the Topo with dragging and dropping items from the menu.
 
 Using the same methods for adding fixtures to the Topo, drag the objects into the grid.
 
-Softkey objects that can be currently added to the Topo include:
+SK objects that can be currently added to the Topo include:
 
   - Groups
 
@@ -727,16 +744,20 @@ Softkey objects that can be currently added to the Topo include:
 
   - Filters
 
-Softkey object icons can be arranged on the Topo in the same way the fixture icons are.
+SK object icons can be arranged on the Topo in the same way the fixture icons are.
 
-**Pixel Maps**
+**Fixture Matrix**
 
-The pixel mapper creates a matrix of fixtures. 
+The fixture matrix arranges fixtures in columns and rows, to select them and to see their live output. 
 
-The aspect ratio of the pixel map is controlled by the number of columns and rows that are created. 
+👉 In version 8.0 its key in the menu is still called {Pixel Mapper}, but it does not send any content to the fixtures. To take the colors from a picture or a video, use the
+[Pixel Mapper](#Pixel-Mapper) of the Program chapter.
+
+
+The aspect ratio of the matrix is controlled by the number of columns and rows that are created. 
 Matrix fixtures may be selected by blocks using the rectangle or the lasso selection tools.
 
-- Create a new pixel mapper:
+- Create a new fixture matrix:
 
 1.  From the Topo Actions menu, tap {Add Elements}
 
@@ -746,14 +767,14 @@ Matrix fixtures may be selected by blocks using the rectangle or the lasso selec
 
 3. Fill in the number of columns and rows and set the start position and direction.
 
-4.  Press \[ENTER] or tap Apply to close the popup and create the blank pixel map.
+4.  Press \[ENTER] or tap Apply to close the popup and create the empty matrix.
 
-5.   👉 <span style="color:Red">Currently, the pixel map will appear in the top right corner and in some cases, a zoom out will be needed to find the pixel map and drag it back to the desired location.</span>.
+5.   👉 <span style="color:Red">Currently, the matrix will appear in the top right corner and in some cases, a zoom out will be needed to find it and drag it back to the desired location.</span>.
 
-6.  Using the same methods for adding fixtures to the Topo, drag the fixtures into the pixel map matrix.
+6.  Using the same methods for adding fixtures to the Topo, drag the fixtures into the matrix.
 
-7.  Release the fixtures and they will populate the pixel map. 
-👉 <span style="color:Red">The number of fixtures must not exceed the number of pixel mapper cells.</span>.
+7.  Release the fixtures and they will populate the matrix. 
+👉 <span style="color:Red">The number of fixtures must not exceed the number of cells of the matrix.</span>.
 
 8.  The populated matrix in {Edit} Mode will display the fixture numbers in each cell. In {Live} Mode, the fixture's color mix will be shown. CMY, RGB, and HSV color spaces are supported.
 
@@ -761,23 +782,21 @@ Matrix fixtures may be selected by blocks using the rectangle or the lasso selec
 
 `r create_image_tag("10.Live", "Pixel-Map-Live", "500")`
 
-👉 Multiple pixel mappers may be added to the same Topo along with other objects.
+👉 Multiple fixture matrices may be added to the same Topo along with other objects.
     
-👉 The current Pixel Mapper is for the selection of fixtures and displaying of live output but future versions will add the ability to map content to individual pixel maps.
-
 **Labels**
 
-Text labels of any color can be added don the Topo, for example to put notes, descriptions, or important information.
+Text labels of any color can be added to the Topo, for example to put notes, descriptions, or important information.
 
 - Create a new text label:
 
 1.  From the Topo Actions menu, tap {Add Elements}
 
-2.  From the drop down, tap {Text Label} - The Create Label pop-up will appear.
+2.  From the drop down, tap {Text Label} - The Create Label popup will appear.
 
 `r create_image_tag("10.Live", "Topo-Label")`
 
-3. Close the pop-up and the test label will appear on the Topo surface.
+3. Close the popup and the test label will appear on the Topo surface.
 
 4. Drag the label to the desired location.
 
@@ -785,7 +804,7 @@ Text labels of any color can be added don the Topo, for example to put notes, de
 
 **Line**
 
-<span style="color:gray">Not implemented yet.</span>
+<span style="color:Gray">Not implemented yet.</span>
 
 **Background**
 
@@ -805,6 +824,16 @@ Add a new background:
 
 6.  Tap {Load}, \[ENTER] or tap Apply to close the popup and place the content as a background to the Topo.
 
+**File popup keys**
+
+| Key | What it does |
+|:------------------------|:------------------------------------------------------------------|
+| {View} | Switches between icons and a detailed list. In the detailed list, tap Name, Date or Size to sort |
+| {New Folder} | Creates a folder in the current location |
+| {Rename} | Changes the name of the selected file |
+| {Copy} / {Cut}, then {Paste File} | Copies or moves the selected file. Select it, tap {Copy} or {Cut}, open the destination folder or drive and tap {Paste File}. If the name already exists, "_Copy" is added to it |
+| {Delete} | Deletes the selected file or folder, after a confirmation |
+
 Remove a background:
 
 1.  Tap {Add Elements} on the Topo menu.
@@ -821,7 +850,7 @@ Topo background images can be edited in size and position, through the tools und
 
 `r create_image_tag("10.Live", "Topo-Menu-Selection")`
 
-- Fixture Selection may be switched at any time between the **Square** and the **Lazo** mode.
+- Fixture Selection may be switched at any time between the **Square** and the **Lasso** mode.
 
 - The **Deselect** key toggles off the current object selection. The same result may be achieved through a double tap on any empty area of the Topo.
 
@@ -881,7 +910,7 @@ Topos may be used for having a graphical Live view of the stage lighting, where 
 
 `r create_image_tag("10.Live", "Topo-Sample2")`
 
-Topos may be used to create an intuitive ready-to-use interface that allows any not-experiences people to make a fixture selection and trigger Vibe objects such as Libraries, Snaps or Macros.
+Topos may be used to create an intuitive ready-to-use interface that allows inexperienced people to make a fixture selection and trigger Vibe objects such as Libraries, Snaps or Macros.
 
 `r create_image_tag("10.Live", "Topo-Sample3")`
 
@@ -893,7 +922,7 @@ Topos may be set with a Top view and a Background, showing the stage appearance 
 
 `r create_image_tag("10.Live", "Topo-Sample5")`
 
-Topos may be used to simplify the management of the more complicated fixtures (such as the ones made of many sub-fixtures) and the control of Media Servers, by adding softkeys of the needed Groups and Libraries that may be easily activated.
+Topos may be used to simplify the management of the more complicated fixtures (such as the ones made of many sub-fixtures) and the control of Media Servers, by adding SKs of the needed Groups and Libraries that may be easily activated.
 
 `r create_image_tag("10.Live", "Topo-Sample6")`
 

@@ -45,7 +45,7 @@ Height (closed): 155mm (6.1in)
 
 Height (opened): 458mm (18in)
 
-Weight: 26.7kg (60.0lb)
+Weight: 26.7kg (58.9lb)
 
 15 individually paging motorized faders
 
@@ -106,6 +106,7 @@ All the consoles run the same Vibe software, that is also available in a free de
 Vibe PC is a useful tool for console training, feature and fixture test, remote programming and live lighting control as well. It may be used to communicate with a 3D visualizer and to pre-program show files, that can be easily moved between any Vibe system.
 
 The free unlicensed Vibe PC software has the following limitations:
+
 - outputs of up to 64 universes on VC protocol,
 - outputs of up to 1 universe on ArtNet and 1 universe on sACN protocols,
 - random blackout of 10 seconds every 5/20 minutes on ArtNet and sACN protocols,
@@ -117,7 +118,7 @@ The free unlicensed Vibe PC software has the following limitations:
 
 The Vibe Family has the following wing models:
 
- • **/[Vibe PC Wing]**: the Vibe panel, designed for touring events and freelance operators.
+ • **\[Vibe PC Wing]**: the Vibe panel, designed for touring events and freelance operators.
 
 Vibe PC Wing features the editor panel and the playback panel with the same size and capabilities of the compact Vibey console.
 
@@ -131,7 +132,7 @@ Width: 654mm (25.75")
 
 Depth: 339.1mm (13.35")
 
-Height: Height: 95.7mm (3.7")
+Height: 95.7mm (3.7")
 
 Weight: 6.5Kg (14.33lb)
 
@@ -153,7 +154,7 @@ The Vibe Consoles and Wings have the following In/Out connectors:
 
 8 Physical DMX 512 input/output ports (RDM supported).
 
-64 standard DMX over Ethernet universes, up to 256 DMX universes via license.
+64 DMX over Ethernet universes, expandable to 256.
 
 Support for Compulite VC, Art-Net 3, and sACN protocols. 
 
@@ -189,7 +190,7 @@ Power Button.
 
 8 Physical DMX 512 input/output ports (RDM supported).
 
-64 standard DMX over Ethernet universes, up to 256 DMX universes via license.
+64 DMX over Ethernet universes, expandable to 256.
 
 Support for Compulite VC, Art-Net 3, and sACN protocols. 
 
@@ -225,7 +226,7 @@ Power Button.
 
 4 Physical DMX 512 input/output ports (RDM supported).
 
-64 standard DMX over Ethernet universes, up to 256 DMX universes via license.
+64 DMX over Ethernet universes, expandable to 256.
 
 Support for Compulite VC, Art-Net 3, and sACN protocols. 
 
@@ -289,9 +290,9 @@ Power Switch.
 
 Editor Controls are used to program and edit parameter values for all fixtures as well as to create and edit objects such as cues and libraries.
 
-The Editor Controls are all on the Vieb Panel and they include: 
+The Editor Controls are all on the Vibe Panel and they include: 
  
-- **Editor Harkeys**: Editor Command keys, Object Select keys, Numeric keypad, **\[Vibe]** (Shift) key.
+- **Editor Hardkeys**: Editor Command keys, Object Select keys, Numeric keypad, **\[Vibe]** (Shift) key.
 
 `r create_image_tag("02.Hardware", "Editor", "500")`
 
@@ -331,7 +332,7 @@ Master Controls are used to trigger the Controller assigned as the Master and to
 
  • **\[GO/BACK/HOLD]** keys for executing cues on the Master Controller.
  
- • **A/B CrossFader** non-motorized pair of sliders for executing Qlists and Cues manually.
+ • **A/B X-Fader** non-motorized pair of sliders for executing Qlists and Cues manually.
 
 
 ## Playback Controls {#Playback-Controls}
@@ -342,7 +343,7 @@ Playback Controls are used to trigger the Objects assigned to the controller.
 <p align=center>**Playback**</p>
 `r create_image_tag("02.Hardware", "Playback", "500")`
 
- • Individually paging **Slider Set Controllers** with motorized fader and three buttons for for the execution and control of Qlists, Cues, Scenes, Group Masters (Submasters), Rate Masters, Flash Masters.
+ • Individually paging **Slider Set Controllers** with motorized fader and three buttons for the execution and control of Qlists, Cues, Scenes, Group Masters (Submasters), Rate Masters, Flash Masters.
  
  • Individually paging **Qkey Controllers** with pressable knob or single button for the execution of Qlists, Cues, Scenes, Groups selection, Libraries, Snaps, Macros, Rate.
 
@@ -372,7 +373,7 @@ These keys are divided into: Operation Keys. Command Keys, Mode Keys.
  
  • **\[SNAP GO]** Key to trigger a Snap.
  
- • **\[PROTECT]** Key to lock the desk with a password.
+ • **\[PROTECT]** Key to lock the desk with a password. Learn more in the Playback chapter, [Operation Keys](#Operation-Keys).
  
 **\[Command Keys]** provide additional functions to the controllers.
  
@@ -389,13 +390,13 @@ These keys are divided into: Operation Keys. Command Keys, Mode Keys.
  
  • **\[OFF]** deactivates the target controller.
  
- • **\[LATCH]** (not implemented yet).
+ • **\[LATCH]** <span style="color:Gray">(not implemented yet)</span>. See [Command Keys](#Command-Keys) for how to make a latch.
  
  • **\[GO]** makes a Go command to the target controller.
  
  • **\[HOLD BACK]** makes a Hold and Back command to the target controller.
  
- • **\[<--->]** reverses the order of the Cues on the target controller.
+ • **\[\<\-\-\-\>]** reverses the order of the Cues on the target controller.
  
  • **\[>>>]** makes a Step forward to the target controller (Go in Cut time).
  
@@ -418,9 +419,7 @@ These keys are divided into: Operation Keys. Command Keys, Mode Keys.
  
  • **\[SIZE]** Controllers will trigger the Size of the running effects, if present.
  
- • **\[CHANNEL]** Controllers will trigger DMX addresses, patched 1 to 1. (not implemented yet)
- 
- • **\[PROTECT]** Key to lock the desk with a password.
+ • **\[CHANNEL]** Controllers will control the dimmers of the fixtures. <span style="color:Gray">(not implemented yet)</span>
  
 
 ## Page Keys {#Page-Keys}

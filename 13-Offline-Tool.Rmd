@@ -45,7 +45,7 @@ The main uses of the Offline Tool are:
 
 - Firmware Updates
 
-To close the Offline Tool, tap on the Exit key on the bottom right of the screen. A popup will ask if only the user prefers to just **Exit** the software or to **Open Vibe** software and resume programming.
+To close the Offline Tool, tap on the Exit key on the bottom right of the screen. A popup will ask if the user prefers just to **Exit** the software or to **Open Vibe** software and resume programming.
 
 
 ## Maintenance {#Maintenance}
@@ -101,11 +101,23 @@ To install a Vibe patch file:
 
 - Launch the patch file and wait the process to be finalized.
 
+### If an Update Fails {#Update-Fails}
+
+| Message | What to do |
+|:------------------------------------|:------------------------------------------------|
+| File does not exist | Check that the USB stick is connected and select the file again |
+| Error copying the update or patch file to the local folder | Download the file again, copy it to another USB stick and check the free space of the system |
+| Software update encountered a problem while installing | Do not start a show with the system. Try the update once more |
+
+If it fails again, tap **Create Error Log** and send the log to Compulite Support, with the version that was running before and the name of the update file.
+
+👉 Always save the show and the layout on a USB stick before an update, so they can be loaded on another system if needed.
+
 ### Full Device Package
 
 The lighting fixtures market is always expanding, with many brands continuously releasing new products and fixtures.
 
-Compulite Fixture Support provides the device building for the new fixtures coming on the market and every user request fo any missing device is then added to the Vibe Device Database.
+Compulite Fixture Support provides the device building for the new fixtures coming on the market and every user request for any missing device is then added to the Vibe Device Database.
 
 Compulite regularly releases a Full Device Package update. 
 
@@ -135,7 +147,7 @@ To update the Vibe Device database:
 
 In case of troubles, after contacting Compulite Support the user may be asked to generate an Error Log.
 
-This report helps the software debuggers and developers to analize and fix the issue.
+This report helps the software debuggers and developers to analyze and fix the issue.
 
 If Compulite Support asks the user to create an Error Log, this may be done with the offline Tool by tapping on the **Create Error Log** key.
 
@@ -177,7 +189,9 @@ Most of these operations may be done directly on the Vibe software. The Offline 
 
 ### Console DB
 
-- **Initialize ALL DB** - Set the whole System back to Factory Default (or to the latest software update. This includes initialization of Console, Show, Layout and Device Databases.
+<span style="color:Red">**Initialize ALL DB** clears the current Show, the Layout, the Console settings and the Device library, including the devices created by the user. Save the show and the layout to a file first, better on a USB stick.</span>
+
+- **Initialize ALL DB** - Set the whole System back to Factory Default (or to the latest software update). This includes initialization of Console, Show, Layout and Device Databases.
 
 - **Initialize Console DB** - Set the Console installation information, directories and paths back to Factory Default.
 
@@ -207,11 +221,13 @@ The Offline Tool's **Hardware** column collects the functions that help for the 
 
 ### Upgrade DMX Count
 
-<span style="color:gray"> Vibe Licenses may be used to expand the DMX universes supported by the Vibe consoles. Not implemented yet.</span>.
+<span style="color:Gray">Not implemented yet.</span>
 
 ### Panel Test
 
 The Panel test is used to test the console components and its views are according to the console type used.
+
+👉 The Panel Test can also be used from a Vibe PC, with a Vibe PC Wing connected to it. The view shows if the panel is connected.
 
 The Panel Test view is divided in 4 tabs: 
 
@@ -242,14 +258,14 @@ The **Editor Keys**, **Fader Keys**, **Upper Panel Keys** tabs work all in the s
 
 - Move the trackball, and the virtual equivalent on the Panel Test display will show its positioning.
 
-- Move any slider controller, including the Grand Master and the A/B Xfader, and the virtual equivalent on the Panel Test display will show its current level.
+- Move any slider controller, including the Grand Master and the A/B X-Fader, and the virtual equivalent on the Panel Test display will show its current level.
 
 The **More** tab shows some more features to test the panel.
 
 <p align=center>**More**</p>
 `r create_image_tag("13.OfflineTool", "Panel-Test-More")`
 
-- Fader Test - Bring all faders at Ful or Zero level, or set custom top and bottom limits, set the fade timing, and start an automatic fader movement test.
+- Fader Test - Bring all faders at Full or Zero level, or set custom top and bottom limits, set the fade timing, and start an automatic fader movement test.
 
 - Fader Move Detection - Enable the fader detection and the box will show the last moved fader in real time.
 
@@ -267,7 +283,7 @@ Tap on the **MIDI / SMPTE Test** key to access the function.
 
 `r create_image_tag("13.OfflineTool", "Midi-Test")`
 
-If a SMPTE input is received, the boxes on the left side of the screen will show the real timing transmitted by the timecode signal and its frame rate.
+If a SMPTE input is received, the boxes on the left side of the screen will show the real timing transmitted by the TimeCode signal and its frame rate.
 
 If MIDI packets are send or received, the boxes on the right side of the screen will show in real time the messages transmitted with the MIDI protocol.
 
@@ -279,7 +295,7 @@ Tap on Firmware Update to check the Editor and Sliders Panel version and the VDM
 
 - **Update Editor** installs the new firmware to the panel's Editor boards, including: buttons, encoders, wheels and trackball.
 
-- **Update Sliders** installs the new firmware to the panel's Controllers boards, including: Grand Master, A/B Xfader, Sliders, Qkeys, Auxkeys, Global Sliders.
+- **Update Sliders** installs the new firmware to the panel's Controllers boards, including: Grand Master, A/B X-Fader, Sliders, Qkeys, Auxkeys, Global Sliders.
 
 - **Update VDMX** installs the new firmware to the DMX processing board.
 

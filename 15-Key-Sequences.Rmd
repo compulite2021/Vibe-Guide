@@ -1,0 +1,253 @@
+
+# Key Sequences {#key-sequences}
+
+👉 Find the right **Key Sequence** for every object at a glance.
+
+This chapter lists the most used key sequences, organized by object. Each section has a link to the full explanation.
+
+- **\[ ]** is a key on the panel and **{ }** is a key on the screen.
+
+- **\[#]** is a number. A range can be used too, for example \[1] \[⟶] \[5].
+
+- **\[HERE]** is any button of the destination controller.
+
+- When \[QLIST] \[#] is not specified before \[CUE], the Qlist of the Master Controller is used.
+
+**Chapter index:**
+
+-  [15.1 Fixtures](#Keys-Fixtures)
+-  [15.2 Groups](#Keys-Groups)
+-  [15.3 Libraries](#Keys-Libraries)
+-  [15.4 Cues](#Keys-Cues)
+-  [15.5 Qlists](#Keys-Qlists)
+-  [15.6 Scenes](#Keys-Scenes)
+-  [15.7 Snaps](#Keys-Snaps)
+-  [15.8 Macros](#Keys-Macros)
+-  [15.9 Filters](#Keys-Filters)
+-  [15.10 Copy and move by numbers](#Keys-Copy-and-move-by-numbers)
+-  [15.11 Playback](#Keys-Playback)
+-  [15.12 Patch](#Keys-Patch)
+-  [15.13 General](#Keys-General)
+
+
+## Fixtures {#Keys-Fixtures}
+
+
+Learn more in [Selection](#Selection).
+
+| Sequence | What it does |
+|:-----------------------------------|:-------------------------------------------------------|
+| \[FIXTURE] \[#] | Select a fixture. The Set keys (Channel, Spot, Matrix, Server) work in the same way |
+| \[FIXTURE] \[#] \[⟶] \[#] | Select a range |
+| \[FIXTURE] \[#] \[+] \[#] | Add a fixture. Use \[-] to remove one |
+| \[FIXTURE] \[.] | Re-select the last selection |
+| \[FIXTURE] \[⟶] | Select all the fixtures in the Editor |
+| \[FIXTURE] \[#] \[@] \[value] | Set the dimmer. \[FULL] and \[0] can be used instead of \[@] \[value] |
+| \[FIXTURE] \[#] \[HOME] | Send to home values |
+| \[FIXTURE] \[#] \[RELEASE] | Remove from the Editor |
+| \[FIXTURE] \[#] \[TIME] | Open the Parameter Time popup |
+| \[FIXTURE] \[#] \[COPY] | Copy the Editor values. Then select other fixtures and press \[PASTE] |
+| \[FIXTURE] \[#] \[NEXT] | Select the next fixture. \[PREV] selects the previous one |
+| \[FIXTURE] \[#] \[EXAM] | Show the information of the fixture |
+| \[GRAB] \[ENTER] | Select the active fixtures and put their values in the Editor |
+| \[GRAB] \[SETTINGS] | Open the Grab Settings popup |
+| \[FIXTURE] \[#] {CLONE TO} \[#] \[STORE] | Open the Fixture Cloning popup with these fixtures |
+| \[FIXTURE] \[#] {PARK} \[STORE] | Park the fixture. \[DELETE] instead of \[STORE] removes the park |
+
+
+## Groups {#Keys-Groups}
+
+
+Learn more in [Groups](#Groups).
+
+| Sequence | What it does |
+|:-----------------------------------|:-------------------------------------------------------|
+| \[GROUP] \[#] | Select the group |
+| \[GROUP] \[#] \[STORE] | Store the selected fixtures as a group |
+| \[GROUP] \[#] \[UPDATE] | Update the group |
+| \[GROUP] \[#] \[EDIT] | Edit the group |
+| \[GROUP] \[#] \[TEXT] | Name |
+| \[GROUP] \[#] \[SETTINGS] | Settings |
+| \[GROUP] \[#] \[EXAM] | Show the contents |
+| \[GROUP] \[#] \[DELETE] | Delete |
+
+
+## Libraries {#Keys-Libraries}
+
+
+Learn more in [Library Operations](#Operations).
+
+| Sequence | What it does |
+|:-----------------------------------|:-------------------------------------------------------|
+| \[LIBRARY] {Bank} \[#] | Apply the library to the selected fixtures |
+| \[LIBRARY] {Bank} \[#] \[STORE] | Store the library |
+| \[LIBRARY] {Bank} \[#] \[EDIT] | Edit the library |
+| \[LIBRARY] {Bank} \[#] \[TEXT] | Name |
+| \[LIBRARY] {Bank} \[#] \[SETTINGS] | Settings |
+| \[LIBRARY] {Bank} \[#] \[EXAM] | Show the contents |
+| \[LIBRARY] {Bank} \[#] \[DELETE] | Delete |
+
+
+## Cues {#Keys-Cues}
+
+
+Learn more in [Cues](#Cues).
+
+| Sequence | What it does |
+|:-----------------------------------|:-------------------------------------------------------|
+| \[CUE] \[#] \[STORE] | Store a cue in the Qlist of the Master Controller. For another Qlist start with \[QLIST] \[#] |
+| \[QLIST] \[#] \[CUE] \[#] \[STORE] | Store a cue in a specific Qlist |
+| \[STORE] \[HERE] | Store the next cue on that controller |
+| \[STORE] \[STORE] | Store the next cue on the Master Controller |
+| \[CUE] \[#] \[OPTIONS] | Open the Cue Store Options before storing |
+| \[CUE] \[#] \[UPDATE] | Update the cue with the changes in the Editor |
+| \[CUE] \[#] \[EDIT] | Edit the cue. Press \[UPDATE] at the end |
+| \[CUE] \[#] {LOAD} | Load the hard values to the Editor. {LOAD STATE} loads also the tracked values |
+| \[CUE] \[#] \[TIME] | Open the Cue Time popup |
+| \[CUE] \[#] \[GOTO] | Go to the cue in the Goto time |
+| \[CUE] \[#] \[TIME] \[GOTO] | Go to the cue in the time of the cue |
+| \[CUE] \[#] {LINK} | Open the Link popup |
+| \[CUE] \[#] {LOOP} | Open the Loop popup |
+| \[CUE] \[#] \[SNAP] \[#] \[STORE] | Attach a Snap. \[RELEASE] instead of \[STORE] removes it |
+| \[CUE] \[#] \[MACRO] \[#] \[STORE] | Attach a Macro. \[RELEASE] instead of \[STORE] removes it |
+| \[CUE] \[#] \[TEXT] | Name |
+| \[CUE] \[#] \[SETTINGS] | Settings |
+| \[CUE] \[#] \[EXAM] | Show the contents |
+| \[CUE] \[#] \[COPY] | Copy. Then \[CUE] \[#] \[PASTE] |
+| \[CUE] \[#] \[DELETE] | Delete |
+
+
+## Qlists {#Keys-Qlists}
+
+
+Learn more in [Qlists](#Qlists).
+
+| Sequence | What it does |
+|:-----------------------------------|:-------------------------------------------------------|
+| \[QLIST] \[#] \[HERE] | Assign the Qlist to a controller |
+| \[QLIST] \[#] \[TEXT] | Name |
+| \[QLIST] \[#] \[SETTINGS] | Settings |
+| \[QLIST] \[#] \[EXAM] | Open the Tracksheet |
+| \[QLIST] {WIZARD} | Open the Qlist Wizard |
+| \[QLIST] \[#] \[DELETE] | Delete |
+
+
+## Scenes {#Keys-Scenes}
+
+
+Learn more in [Scenes](#Scenes).
+
+| Sequence | What it does |
+|:-----------------------------------|:-------------------------------------------------------|
+| \[SCENE] \[#] \[STORE] | Store a Scene |
+| \[SCENE] \[#] \[HERE] | Assign the Scene to a controller |
+| \[SCENE] \[#] \[EDIT] | Edit the Scene |
+| \[SCENE] \[#] \[LOAD] | Load the values to the Editor |
+| \[SCENE] \[#] \[TIME] | Open the Scene Time popup |
+| \[SCENE] \[#] \[TEXT] | Name |
+| \[SCENE] \[#] \[SETTINGS] | Settings |
+| \[SCENE] \[#] \[EXAM] | Show the contents |
+| \[SCENE] \[#] \[DELETE] | Delete |
+| \[SCENE] \[HOME] \[STORE] | Store the Home Scene. Also with \[H.LIGHT] and \[L.LIGHT]. \[DELETE] and \[EXAM] work in the same way |
+
+
+## Snaps {#Keys-Snaps}
+
+
+Learn more in [Snap](#Snap).
+
+| Sequence | What it does |
+|:-----------------------------------|:-------------------------------------------------------|
+| \[SNAP] \[#] \[STORE] | Store the state of the controllers |
+| \[SNAP] \[#] \[ENTER] | Load the Snap |
+| \[SNAP] \[#] {FORCE} \[ENTER] | Load the Snap in Force mode. {MERGE} and {WAITING} work in the same way |
+| \[SNAP] \[#] \[TEXT] | Name |
+| \[SNAP] \[#] \[SETTINGS] | Settings |
+| \[SNAP] \[#] \[EXAM] | Show the contents |
+| \[SNAP] \[#] \[DELETE] | Delete |
+
+
+## Macros {#Keys-Macros}
+
+
+Learn more in [Macro](#Macro).
+
+| Sequence | What it does |
+|:-----------------------------------|:-------------------------------------------------------|
+| \[TEACH] | Start to record a Macro. Press it again to stop |
+| \[MACRO] \[#] \[STORE] | Store the recorded Macro |
+| \[MACRO] \[#] \[ENTER] | Run the Macro |
+| \[MACRO] \[#] \[HERE] | Assign the Macro to a controller |
+| \[MACRO] \[#] \[TEXT] | Name |
+| \[MACRO] \[#] \[EXAM] | Show the contents |
+| \[MACRO] \[#] \[DELETE] | Delete |
+
+
+## Filters {#Keys-Filters}
+
+
+Learn more in [Filters](#Filters).
+
+| Sequence | What it does |
+|:-----------------------------------|:-------------------------------------------------------|
+| \[FILTERS] | Open the on the fly filter |
+| \[VIBE] + \[FILTERS] | Open the Filters popup |
+| \[FILTERS] \[EXAM] | Show the list of the filters |
+| \[FILTERS] \[#] \[EXAM] | Show the contents |
+| \[FILTERS] \[#] \[TEXT] | Name |
+| \[FILTERS] \[#] \[DELETE] | Delete |
+
+
+## Copy and move by numbers {#Keys-Copy-and-move-by-numbers}
+
+
+Learn more in [Copy / Paste](#Copy-Paste).
+
+| Sequence | What it does |
+|:-----------------------------------|:-------------------------------------------------------|
+| \[COPY] {Object} \[#] \[@] \[#] \[STORE] | Copy an object to another number |
+| \[MOVE] {Object} \[#] \[@] \[#] \[STORE] | Move an object to another number |
+
+
+## Playback {#Keys-Playback}
+
+
+Learn more in [Operation Keys](#Operation-Keys).
+
+| Sequence | What it does |
+|:-----------------------------------|:-------------------------------------------------------|
+| \[SELECT] \[HERE] | Assign the Master Controller |
+| \[SETTINGS] \[HERE] | Open the settings of the controller |
+| \[RELEASE] \[HERE] | Release a controller. \[VIBE] + \[RELEASE] releases all |
+| \[FREE] \[HERE] | Empty a controller. \[VIBE] + \[FREE] empties all |
+| \[CUE] \[#] \[LOAD] \[HERE] | Prepare a cue on a controller, for the next Go |
+| \[PROTECT] | Lock the console |
+
+
+## Patch {#Keys-Patch}
+
+
+Learn more in [Create and Patch](#Create-and-Patch).
+
+| Sequence | What it does |
+|:-----------------------------------|:-------------------------------------------------------|
+| \[FIXTURE] \[#] \[ADDRESS] \[#] \[STORE] | Patch the fixture. The address is written as universe.address |
+| \[FIXTURE] \[#] {CLEAR PATCH} | Clear the patch |
+| \[FIXTURE] \[#] \[DELETE] | Delete the fixture |
+| \[ADDRESS] \[#] \[FULL] | Test the address. \[@] \[value] also works |
+| \[ADDRESS] \[#] {PARK} | Park the address |
+| \[ADDRESS] \[#] {INPUT PATCH TO} \[ADDRESS] \[#] \[STORE] | Patch a DMX input to an address. Also to \[FIXTURE] and \[MACRO] |
+
+
+## General {#Keys-General}
+
+
+Learn more in [Commands](#Commands).
+
+| Sequence | What it does |
+|:-----------------------------------|:-------------------------------------------------------|
+| \[CE/CLEAR] | Delete the last key from the command line |
+| \[VIBE] + \[CE/CLEAR] | Clear the command line |
+| \[RESET] | Empty the Editor |
+| \[UNDO] | Undo the last action |
+| \[VIBE] + \[EFFECT] | Open the Advanced Effect Editor |

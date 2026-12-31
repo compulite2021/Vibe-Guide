@@ -23,15 +23,15 @@ This chapter deals with configuring DMX over Ethernet and other frequently used 
 ## DMX {#DMX}
 
 
-Vibe supports transmission of 256 universes on **DMX over Ethernet** using the industry standards of Art-Net versions 1 ⟶ 3, ad sACN (ANSI E1.31-2016 standard). and the Compulite VCs protocol.
+Vibe supports transmission of 64 universes, expandable to 256, on **DMX over Ethernet** using the industry standards of Art-Net versions 1 ⟶ 3 and sACN (ANSI E1.31-2016 standard), and the Compulite VCs protocol.
 
-For DMX output management, physical or over network protocols, please refer to the **Patch Chapter**.
+For DMX output management, physical or over network protocols, please refer to [DMX Properties](#DMX-Properties) in the Patch chapter. How to enable the protocols and map the universes is explained there.
 
 
 ## RDM {#RDM}
 
 
-RDM is fully supported on the 8 physical DMX output ports and Compulite VC protocol. 
+RDM is fully supported on the physical DMX output ports and Compulite VC protocol. 
 
 Vibe uses the External Devices view, RDM Devices tab, to scan the network for RDM compatible devices, get their information and perform settings updates on the target devices.
 
@@ -134,7 +134,7 @@ The **Main Network** Tab shows the configuration of the network used for data tr
     
 **User ID:**
 
-- <span style="color:blue">Not implemented yet.</span>.
+- <span style="color:Gray">Not implemented yet.</span>
 
 **Start Session:**
 
@@ -261,7 +261,7 @@ Compulite manufactures the **ePort** serie of DMX over Ethernet nodes.
 
 Any ePort can be connected and configured directly from Vibe, through the External Devices view.
 
-Supported Vibe and Vector Wings that are automatically found by the Vibe while scanning the network are listed in the Wings tab of the External Devices view.
+The ePort nodes that are automatically found by the Vibe while scanning the network are listed in the Eports tab of the External Devices view.
 
 `r create_image_tag("11.Connect", "External-Eports")`
 
@@ -358,7 +358,7 @@ Master/Backup is the basic way to connect two Vibe systems and make them work si
 
 In order to establish a Master/Backup connection, the two Vibe consoles must be in the same network and must run the same Vibe software version.
 
-👉 <span style="color:gray"> Any Vibe console can work in a MultiUser Session, while the VibePC needs to install a **Network Licence** to enable the networking. Not implemented yet.</span>.
+👉 Any Vibe console can work in a MultiUser Session. Currently the Vibe PC does not support networking with other Vibe systems.
 
 **Connection Process**
 
@@ -450,11 +450,23 @@ If a lost connection is restored, a popup appear on both systems to inform the u
 
 - Backup - the console will be the Backup, performing a full sync operation to make the other console the Master.
 
+**If the Master fails**
+
+1. The Backup takes control of the outputs automatically, with the same show. The show can continue on the Backup.
+
+2. Repair or restart the failed console. When it is online again, the popup above appears on both systems.
+
+3. On the console that has the correct show, choose {Master}. The full sync copies its show to the other console.
+
+<span style="color:Red">The sync replaces the show of the console that becomes the Backup. If changes were made on the Backup while it was alone, that console has the correct show.</span>
+
+👉 The layout is not kept in sync. It is copied only once, if the Layout Sync Request is accepted at the connection. Layout changes made later stay on the console where they are made.
+
 <span style="color:gray"> In a MultiUser Session there may be different type of Clients connected. The Client type affects the system's rights of use and limits the operations that can be done from it. The Client type may be **Backup** (Primary Client), **Normal** (Secondary Client), **Low** (Basic Client). Not implemented yet.</span>.
 
 ### Users
 
-<span style="color:blue">Not implemented yet.</span>.
+<span style="color:Gray">Not implemented yet.</span>
 
 <span style="color:gray"> Users popup allows to configure and assign user rights to the Vibe systems on the same network that are connected to the Master console's session.</span>.
 
@@ -474,27 +486,27 @@ MIDI is a control protocol and does not transmit audio.
 
 Over the years the MIDI protocol has evolved to become a common way to synchronize sound, video and lighting equipment. 
 
-MIDI is based on a 7-bit architecture and therefore has a theoretical limit of 127 possible notes for a keyboard. (Most pianos use only 88 notes and synthesizers even less)
+MIDI is based on a 7-bit architecture and therefore has a theoretical limit of 128 possible notes, numbered 0 ⟶ 127, for a keyboard. (Most pianos use only 88 notes and synthesizers even less)
 
 **MIDI implementation:**
 
 -   16 independent MIDI channels - The channels systems listen to.
     
--   127 Note ONs - Pressing down on a keyboard.
+-   128 Note ONs (0 ⟶ 127) - Pressing down on a keyboard.
     
--   127 Note OFFs - Lifting off a keyboard.
+-   128 Note OFFs (0 ⟶ 127) - Lifting off a keyboard.
     
 -   Note On Velocity of 1 ⟶ 127 - How hard the key is struck.
     
 -   After Touch pressure of 0 ⟶ 127 - How much pressure is applied after the key reaches the bottom.
     
--   127 controllers each with a range of 0 ⟶ 127 - Encoder wheels or sliders.
+-   128 controllers (0 ⟶ 127) each with a range of 0 ⟶ 127 - Encoder wheels or sliders.
     
 -   Patch changes from 0 ⟶ 127 - Change from one instrument to another.
     
 -   Pitch bend wheel that has a 14-bit resolution.
     
--   A section for MIDI time code and other manufacturer's "System Exclusive" information. 
+-   A section for MIDI TimeCode and other manufacturer's "System Exclusive" information. 
 
 ### MIDI Settings
 
@@ -502,7 +514,7 @@ To receive and generate Midi signals each protocol needs to be enabled.
 
 Open the I/O Settings popup from the Vibe menu or with the {I/O Settings} button.
 
-In MIDI Tab it is possible to enable and disable the Midi Notes, the Midi Time Code and the Midi Show Control devices.
+In MIDI Tab it is possible to enable and disable the Midi Notes, the Midi TimeCode and the Midi Show Control devices.
 
 **Configure MIDI:**
 
@@ -517,7 +529,16 @@ In MIDI Tab it is possible to enable and disable the Midi Notes, the Midi Time C
    -  **MIDI over Ethernet** is supported by Windows class compliant MIDI over Ethernet and Compulite VC MIDI over Ethernet devices.
    
    - **Refresh MIDI Connection** looks for new connections if devices have been added later.
-    
+
+| Setting in the Midi tab | What it does |
+|:------------------------|:------------------------------------------------------------------|
+| {Enable Notes In} | Vibe receives MIDI notes. {Active In Channels} chooses the channels it listens to |
+| {Enable Notes Out} | Vibe sends MIDI notes. {Active Out Channels} chooses the channels it sends on |
+| {MTC In} | Receives MIDI Time Code. See [TimeCode](#TimeCode) |
+| {MTC Out}, {Frame Per Second} | <span style="color:Gray">Not implemented yet.</span> |
+| {Enable In}, {Device #}, {Group #} | Receives MIDI Show Control. See the MSC section below |
+| {Enable Out}, {Peer #} | <span style="color:Gray">Not implemented yet.</span> |
+
 3.  Press Apply to stay in I/O settings, press \[ENTER] or tap the Apply icon to close the popup.
 
 ### MIDI Notes
@@ -538,7 +559,7 @@ In Notes/Commands Tab it is possible to assign specific commands to the Midi not
     
 -   Channel # may also be selected to filter just messages being received on the selected channel.
     
-The MIDI grid is used to select any of the 127 values available for the MIDI message types selected with the tabs.
+The MIDI grid is used to select any of the 128 values (0 ⟶ 127) available for the MIDI message types selected with the tabs.
 
 `r create_image_tag("11.Connect", "IO-Settings-MIDI-Notes")`
 
@@ -558,7 +579,7 @@ Possible messages types are:
 
    - **Continuous Controller** 
 
-   - **Path Change** 
+   - **Patch Change** 
 
    - **Channel Pressure** 
 
@@ -603,7 +624,7 @@ Possible messages types are:
     
 5.  Press \[MACRO] - The Macro selector popup will appear.
     
-6.  Select or type a previously recorded {Macro #} - the Macro # will appear in the the box.
+6.  Select or type a previously recorded {Macro #} - the Macro # will appear in the box.
     
 7.  Tap the {Teach} key again to toggle it off.
     
@@ -649,7 +670,7 @@ Also supported on receive are:
 
 **Receive MSC:**
 
-1.  Tap {MTC In} in the I/O Settings popup, Midi Tab.
+1.  Tap {Enable In} in the MSC section of the I/O Settings popup, Midi Tab.
     
 2.  Match the {Device #} to number of the peer that will be sending the control commands.
     
@@ -661,17 +682,17 @@ Also supported on receive are:
 
 <span style="color:Gray">Not implemented yet.</span>
 
-Recommended reading: http://jac.michaeldrolet.net/SCS_10_Help/scs_options_mid_msc.htm
+Recommended reading: [MIDI Show Control messages](https://showcuesystems.com/scs11help/topics/scs-options-mid-msc.htm), from the help of Show Cue System
 
 
 ## TimeCode {#TimeCode}
 
 
-Time Code is used to synchronize Vibe events with the internal timeline or external SMPTE Linear Time Code (LTC) or MIDI Time Code (MTC).
+TimeCode is used to synchronize Vibe events with the internal timeline or external SMPTE Linear TimeCode (LTC) or MIDI Time Code (MTC).
 
 ### Connections
 
-Vibe has Time Code connectors for the following:
+Vibe has TimeCode connectors for the following:
 
 - Audio Combi Jack connector for SMPTE input with: 
 
@@ -689,7 +710,7 @@ Vibe has Time Code connectors for the following:
 
 ### LTC
 
-To trigger a timeline with an **LTC** or **Linear Time Code** source, the SMPTE input protocol needs to be enabled.
+To trigger a timeline with an **LTC** or **Linear TimeCode** source, the SMPTE input protocol needs to be enabled.
 
 Open the I/O Settings popup from the Vibe menu or with the {I/O Settings} button.
 
@@ -697,7 +718,7 @@ The SMPTE Tab contains the toggle button to enable or disable the LTC input.
 
 `r create_image_tag("11.Connect", "IO-Settings-SMPTE")`
 
-<span style="color:Gray">Currently Vibe is only capable of receiving LTC inputs, but will be able to send SMPTE output in future releases.</span>
+👉 Vibe can only receive LTC, it does not send it.
 
 **Recommended quality and level for SMPTE:**
 
@@ -707,7 +728,7 @@ The SMPTE Tab contains the toggle button to enable or disable the LTC input.
 
 ### MTC
 
-To trigger a timeline with an **MTC** or **Midi Time Code** source, the MTC input protocol needs to be enabled.
+To trigger a timeline with an **MTC** or **Midi TimeCode** source, the MTC input protocol needs to be enabled.
 
 Open the I/O Settings popup from the Vibe menu or with the {I/O Settings} button.
 
@@ -715,9 +736,9 @@ The MIDI Tab contains the toggle button to enable or disable the MTC input.
 
 `r create_image_tag("11.Connect", "IO-Settings-MTC")`
 
-<span style="color:Gray">Currently Vibe is only capable of receiving MTC inputs, but will be able to send MTC output in future releases.</span>
+👉 Vibe can only receive MTC. The {MTC Out} key is <span style="color:Gray">not implemented yet.</span>
 
-**MIDI Time Code** is similar to the SMPTE Time Code and is used to synchronize audio, video, and lighting equipment, but unlike the SMPTE it does not use an audio signal.
+**MIDI Time Code** is similar to the SMPTE TimeCode and is used to synchronize audio, video, and lighting equipment, but unlike the SMPTE it does not use an audio signal.
     
 MTC is available in the following frame rates: 
 
@@ -725,9 +746,9 @@ MTC is available in the following frame rates:
 
   - 25 frame/s (standard rate for PAL video) 
 
-  - 29.97 frame/s (drop-frame timecode for NTSC video) 
+  - 29.97 frame/s (drop-frame TimeCode for NTSC video) 
 
-  - 30 frame/s (non-drop timecode for NTSC video)
+  - 30 frame/s (non-drop TimeCode for NTSC video)
 
 
 ## OSC {#OSC}
@@ -770,6 +791,43 @@ OSC Commands may be visualized in I/O Settings, OSC section, Commands tab.
 - {Add Custom} opens a popup where the OSC strings can be created, with a Notes box where a short explanation of the command may be written.
 
 - {Info} key opens a popup explaining how the prebuilt OSC Commands work.
+
+**OSC address examples**
+
+Vibe addresses start with **/vibe/**. Controllers are written as type / page.number, for example **slider/1.3** is Slider 3 on page 1. The Global controllers do not have a page.
+
+| Address | Result |
+|:----------------------------------------|:------------------------------------------------|
+| /vibe/master-go | Go on the Master Controller |
+| /vibe/go/slider/1.1 | Go on Slider 1 of page 1 |
+| /vibe/release/slider/1.1 | Releases Slider 1 of page 1 |
+| /vibe/flash/slider/1.1/1 | Flash on. End with 0 to release it |
+| /vibe/fader/slider/1.1/255 | Moves the slider. Values are from 0 to 255 |
+| /vibe/fx-rate/slider/1.1/128 | Sets the FX Rate of the controller |
+| /vibe/goto/qlist/2/cue/5 | Loads Qlist 2 on the Master Controller and goes to Cue 5 |
+| /vibe/macro/3 | Runs Macro 3 |
+| /vibe/snap/4 | Loads Snap 4 |
+| /vibe/bo/1 | Blackout on. End with 0 to turn it off |
+| /vibe/gm/255 | Sets the Grand Master to Full |
+| /vibe/release-all | Releases all the controllers |
+
+**Example: press Go from a phone or a computer**
+
+1. Connect Vibe and the device that sends OSC to the same network.
+
+2. On Vibe, open I/O Settings, OSC section, Connections tab.
+
+3. Enable {UDP In} and check the UDP In Port. The default is 8000.
+
+4. Tap Apply.
+
+5. In the OSC application, set the destination IP address to the IP address of Vibe, and the destination port to 8000.
+
+6. Load a Qlist on Slider 1 of page 1.
+
+7. Send **/vibe/go/slider/1.1** - The Qlist runs its next Cue.
+
+👉 If nothing happens, enable the Auto Reply in the Connections tab. If the application receives the reply, the connection works and the address should be checked.
 
 **OSC Output**
 
@@ -886,7 +944,7 @@ PSN (PosiStageNet) is a network protocol used between lighting control consoles 
 
 👉 PSN data may be used to automatically follow a person or an object moving through the stage, by updating the fixtures’ Pan and Tilt values based on the XYZ coordinates received by the protocol streaming.
 
-👉 PSN data may be used to automatically update the calibration data of fixtures hanged on a moving truss or any object where the tracker is also mounted.
+👉 PSN data may be used to automatically update the calibration data of fixtures hung on a moving truss or any object where the tracker is also mounted.
 
 When a PSN signal is received from the network, the Trackers View in the Protocols tab shows the incoming PSN channels.
 
@@ -926,3 +984,32 @@ Choose the behavior of the affected parameter values in case the input stream go
 
 Please refer to the Pixel Mapper View for placing fixtures on a pixel mapper and connect it to the NDI source.
 
+
+## Troubleshooting {#Connect-Troubleshooting}
+
+
+**No connection between Vibe and another device**
+
+1. Check the cable, the switch, and that the device is connected to the correct network port of Vibe.
+
+2. Check in the Network Settings that both devices are in the same subnet, and that their IP addresses are different.
+
+**ArtNet or sACN is not received by a device**
+
+1. Check that the protocol is enabled for output in the [DMX Settings](#DMX-Properties).
+
+2. Check that the universe number is the same on both sides. Some devices start counting from 0.
+
+3. If Unicast is used, check that the IP address of the device is in the list, or tap {Use Broadcast}.
+
+**MIDI, MSC, MTC or OSC does not trigger anything**
+
+1. Check in the I/O Settings that the input of that protocol is enabled: {Enable Notes In} for MIDI notes, {Enable In} for MSC, {MTC In} for MIDI TimeCode, {UDP In} or {TCP In} for OSC.
+
+2. For MIDI notes, check that the channel is selected. For MSC, check that the Device # matches the sender.
+
+3. For OSC, check that the port is the same on both sides.
+
+**A Master/Backup session does not start**
+
+- Check that both consoles are in the same network and run the same Vibe software version.

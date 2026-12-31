@@ -95,7 +95,7 @@ There is an option to edit a user-created set. This is done via the Sets view.
 
 1. Use the Devices view.
     
-2. Tap {Import}, the Manufactures picker list will appear.
+2. Tap {Import}, the Manufacturers picker list will appear.
     
 `r create_image_tag("05.Patch", "Devices-Import")`
     
@@ -121,7 +121,7 @@ Searches may be filtered by parameter order and DMX Channel Count to limit the s
 
 1. Tap {Import} on the Devices view header - The tab will show {Advanced Search}.
     
-2. Tap {Advanced Search} - The Advanced Search Pop-up will appear.
+2. Tap {Advanced Search} - The Advanced Search Popup will appear.
     
 3. Type the fixture's name in the Fixture Name box, set the number of channels, or select the parameters to filters the devices database.
     
@@ -129,7 +129,7 @@ Searches may be filtered by parameter order and DMX Channel Count to limit the s
 
 `r create_image_tag("05.Patch", "Advanced-Device-Search")`
 
-5. The DMX Modes pop-up will open. 
+5. The DMX Modes popup will open. 
 
 6. Review the DMX chart and select the desired mode. 
 
@@ -153,7 +153,7 @@ Searches may be filtered by parameter order and DMX Channel Count to limit the s
 
 **To Create and Patch fixtures:**
 
-1. In the **Create and Patch** pop-up, type the quantity in the red highlighted field via the keypad or flick/drag to browse the list until the desired quantity number is found then tap the number.
+1. In the **Create and Patch** popup, type the quantity in the red highlighted field via the keypad or flick/drag to browse the list until the desired quantity number is found then tap the number.
     
 2. If the **Quantity** number is not highlighted in <span style="color:Red">Red</span>, tap the field to make it active.
     
@@ -168,9 +168,9 @@ Searches may be filtered by parameter order and DMX Channel Count to limit the s
     
 7. By default, the same number as the SET Number will appear as the Fixture Number. Many users like to group Fixtures by 10ʼs or 100ʼs so it is common to type 101 for the start of one type of fixture, 201 for a second type and so on. The SET number and Fixture number do not have to be the same.
     
-8. Next to the Fixture Number field is a data entry box that displays the fixture's default short name. This may be edited at any time while in this pop-up. The name will be updated when the fixtures are created upon closing the popup.
+8. Next to the Fixture Number field is a data entry box that displays the fixture's default short name. This may be edited at any time while in this popup. The name will be updated when the fixtures are created upon closing the popup.
     
-9. In the second section of the pop-up, fixtures that were selected for creation can be patched via the DMX patch wizard. Press the ⟶ key on the keypad to tab to the next field, or tap a number in the UNIVERSE field. If the desired universe is not visible, flick/drag to browse to the correct universe number then tap it.
+9. In the second section of the popup, fixtures that were selected for creation can be patched via the DMX patch wizard. Press the ⟶ key on the keypad to tab to the next field, or tap a number in the UNIVERSE field. If the desired universe is not visible, flick/drag to browse to the correct universe number then tap it.
     
 10. Press the ⟶ key on the keypad to tab to the next field, or tap any number in the **ADDRESS** field.
 
@@ -179,17 +179,29 @@ Using the **INTERVAL** field, a custom interval may be set.
 
 11. To complete **CREATE and PATCH** tap the **{APPLY & CONTINUE}** key in the bottom **right corner of the popup**, Press **\[ENTER]**, or tap Apply to close the popup and return to the patch workspace.
 
-**Theatrical Multi-Patching can also be done manually using keypad syntax:**
+**Other options in the popup**
 
-  - Toggle off the **{MAIN PATCH}** key at the top of the DMX patch wizard before closing the pop-up. The fixtures will be created but will remain unpatched.
+| Option | What it does |
+|:------------------------|:------------------------------------------------------------------|
+| {Invert Pan} / {Invert Tilt} | Reverses the movement of the new fixtures |
+| {Swap Pan Tilt} | Exchanges Pan and Tilt, for example for a fixture that hangs on its side |
+| {Main Patch} | On: the fixtures are patched. Off: the fixtures are created without an address |
+| {External Patch} | A second address for the part of the fixture that is patched separately. Available only for devices that have such a part |
+| {Exam} | Shows the details of the device |
 
-**To Patch fixtures using traditional keypad syntax:**
+👉 To create the fixtures without patching them, toggle off the **{MAIN PATCH}** key at the top of the popup before closing it.
 
-  - \[FIXTURE] \[#] \[ADDRESS] \[#].\[#] 
-  
-👉 By default, the first available DMX address of the selected Universe will be shown in the **ADDRESS** field. If the default start address is not appropriate, type or scroll the list to the desired start address and tap it.Universe.Address, \[STORE]. **Or** 
+**Patch with the keypad**
 
-  - \[ADDRESS] \[#].\[#] +/ - ⟶ \[#].\[#] \[FIXTURE] \[#] \[STORE].
+Existing fixtures can also be patched from the command line. Use either of these sequences:
+
+  - \[FIXTURE] \[#] \[ADDRESS] \[Universe].\[Address] \[STORE]
+
+  - \[ADDRESS] \[Universe].\[Address] \[FIXTURE] \[#] \[STORE]
+
+> \[FIXTURE] \[1] \[⟶] \[4] \[ADDRESS] \[2].\[101] \[STORE] patches fixtures 1 to 4 on universe 2, starting from address 101.
+
+👉 If no address is typed, the popup shows the first available address of the selected universe. Type another start address, or scroll the list and tap it.
 
 👉 Addresses may also be typed in absolute format: 1 ⟶ 32,768 (64 Universes standard). The system will automatically assign the correct universe.
  
@@ -197,7 +209,7 @@ Using the **INTERVAL** field, a custom interval may be set.
 
 ### Drag and Drop Patch
 
-If {Main Patch} is toggled off in the Create and Patch pop-up, fixtures can be created but not patched. Created fixtures may then be dragged and dropped onto the Universe View.
+If {Main Patch} is toggled off in the Create and Patch popup, fixtures can be created but not patched. Created fixtures may then be dragged and dropped onto the Universe View.
 
 `r create_image_tag("05.Patch", "Universe-View")`
 
@@ -279,6 +291,10 @@ Once patched fixtures can be modified using keypad syntax or using the **Patch T
   - \[FIXTURE] \[#] {CLEAR PATCH} - From the Editor toolbar. 
 
   - \[FIXTURE] \[#] \[DELETE] - Only works in the Patch Page.
+
+**Clear the patch of a fixture with several addresses**
+
+If a selected fixture is patched on more than one address, the **Patched Addresses** popup opens after {CLEAR PATCH}. Select only the addresses to clear. The fixture stays patched on the others.
     
 ### Address Test
 
@@ -322,7 +338,7 @@ It is possible to reroute universe output destinations.
 
 DMX can be remapped as needed to anyone of the supported 256 DMX universes.
 
-The Vibe console is licensed to output from 64 up to 256 source universes, but these universes may be freely rerouted to any destination universe from 0 ⟶  256 as long as the total amount of universes does not exceed the purchased license.
+The Vibe console outputs up to 64 source universes, expandable to 256, and these universes may be freely rerouted to any destination universe from 0 ⟶  256.
 
 **Available Universes**
 
@@ -335,8 +351,6 @@ This number is based on the connected devices, summing each device universes to 
 👉 If no PC Wing is connected to the Vibe PC, then the VibePC works in Demo Mode and the ArtNet and ACN protocols will get random 10 seconds blackouts, advised by a Red box on the toolbar. VC's protocol is not affected by the random blackouts.
 
 - Vibe consoles by default enable up to 64 input and output universes.
-
-👉 <span style="color:gray"> Vibe consoles support up to 256 universes output; to expand the 64 default universes the console needs to install a **Universe Licence**. Not implemented yet.</span>.
 
 - Vibe consoles Local Universes depend on the quantity of embedded DMX ports.
 
@@ -404,185 +418,107 @@ Sometimes older equipment cannot handle the higher refresh rates, so it may be r
 
 👉 If VibePC is used to control an external software, such as a lighting visualizer, running on the same computer, the Local Outputs are used to communicate the VC's protocol to the other software using the loopback IP address 127.0.0.1.
 
+### Network Protocols
+
+VC, ArtNet and sACN are sent over the network and are configured in the same way. The options that belong to only one protocol are described in the next sections.
+
+**Enable Input / Output**
+
+Use the Broadcast Option keys to enable / disable the Input and the Output, to either receive or send the protocol.
+
+When the green dot is shown on the key, the protocol is set as enabled. Tap apply to activate it.
+
+To Enable Output:
+
+  - Open the {DMX SETTINGS} from Vibe Menu > Settings or tap the DMX Settings button - The DMX Properties popup will open.
+
+  1. Tap on the Protocol heading in the Protocol column - The selection will turn red.
+    
+  2. Under Broadcast Options tap {Out (Send)} - The status indicator light will turn green. 
+  
+  - The console now sends the selected protocol over the network, from the Data port.
+
+To Enable Input:
+
+  - Open the {DMX SETTINGS} from Vibe Menu > Settings or tap the DMX Settings button - The DMX Properties popup will open.
+
+  1. Tap on the Protocol heading in the Protocol column - The selection will turn red.
+    
+  2. Under Broadcast Options tap {In (Receive)} - The status indicator light will turn green. 
+  
+  - The console now receives the selected protocol from the network, on the Data port.
+
+**Map Console Universes**
+
+Toggle between In (Receive) and Out (Send) on the top of the view to either show the input or the output universes configuration in the destination universe box.
+
+  1. Under the **Source Universe** header, scroll the list to the source console universe number you wish to route. Once tapped, the selection will turn red. A universe number may also be typed from the keypad.
+    
+  2. Under the **Destination Universe** header, tap one of the cells in the destination universe grid. The source universe number will now be routed through the destination universe number.
+    
+**Additional functions**
+
+👉 Use the Clear All and the Config All keys to remap the protocol on a 1:1 basis.
+
+- Clear a destination universe - Tap {Universe #} in the destination grid. Tap {Clear}.
+    
+- Clear all destination universes - Select the protocol to clear. Tap {Clear All}.
+    
+- Config default route for a single destination universe - Tap {Universe #} Tap {Config}.
+    
+- Config all default destination universes for the selected protocol - Tap {Config All}.
+
+**DMX refresh rate**
+
+Sometimes older equipment cannot handle the higher refresh rates, so it may be reduced with the DMX Max Rate wheel. It is not recommended to go below 28Hz as some flickering may be observed.
+
+**Unicast**
+
+By default the protocol transmission is Broadcast, if a Unicast or Multicast transmission needs to be set, tap on the Unicast Settings toggle key. It is possible to set specific IPs to send the output to. If there is a port configured to a specific IP it will not be sent broadcast. 
+
+The Unicast Settings allow to Add or Delete the IP addresses that will be used for the Unicast or Multicast transmission.
+
+Any IP address may receive the whole protocol with all its universes, or only a part of it as defined in the "From Port" and "To Port" fields.
+
+Each port can be configured to multiple IPs, more ports can be sent to the same IP.
+
+ - To Configure Unicast:
+
+ 1. Tap on the protocol in DMX Settings popup.
+
+ 2. Toggle to **Unicast Settings** to open the unicast popup.
+
+ 3. Tap Add to add a new IP line or Delete to remove an existing IP
+
+`r create_image_tag("05.Patch", "Unicast-Settings")`
+
+> On the first line – ports 1 ⟶ 5 will be sent to IP 172.16.10.10
+
+> On the second line – port 5 will be sent also to IP 172.16.10.11
+
+> On the third line – ports 6 ⟶ 10 will be sent to IP 172.16.10.12
+
+👉 Any IP may be configured, but it must have the first number in the same range of the Vibe's Data Network IP, which is reported on the top of the list.
+
+  - To Configure Broadcast:
+  
+  Ports that are not defined as Unicast will be still sent as Broadcast. 
+  
+  Use Broadcast / Use Unicast toggle keys on the top of the {Unicast Settings} tab switch the protocol transmission between unicast and broadcast.
+  
+  👉 The {Use Broadcast} key ignores the unicast configuration of ports and IP addresses, so it permits sending the protocol in broadcast without losing the unicast configuration made. Once the transmission needs to be restored to unicast, simply tap on the {Use Unicast} key.
+
 ### VC
+
+VC is the Compulite protocol for DMX over Ethernet. It has no additional options. To enable and route it, refer to **Network Protocols** above.
 
 `r create_image_tag("05.Patch", "DMX-Settings-VCs")`
 
-**Enable VCs Input / Output**
-
-Use the Broadcast Option keys to enable / disable the Input and the Output, to either receive or send the protocol.
-
-When the green dot is shown on the key, the protocol is set as enabled. Tap apply to activate it.
-
-To Enable Output:
-
-  - Open the {DMX SETTINGS} from Vibe Menu > Settings or tap the DMX Settings button - The DMX Properties popup will open.
-
-  1. Tap on the Protocol heading in the Protocol column - The selection will turn red.
-    
-  2. Under Broadcast Options tap {Out (Send)} - The status indicator light will turn green. 
-  
-  - The console can now output the selected protocol on the DMX ports.
-
-To Enable Input:
-
-  - Open the {DMX SETTINGS} from Vibe Menu > Settings or tap the DMX Settings button - The DMX Properties popup will open.
-
-  1. Tap on the Protocol heading in the Protocol column - The selection will turn red.
-    
-  2. Under Broadcast Options tap {In (Receive)} - The status indicator light will turn green. 
-  
-  - The console can now get input of the selected protocol on the DMX ports.
-
-**Map Console Universes**
-
-Toggle between In (Receive) and Out (Send) on the top of the view to either show the input or the output universes configuration in the destination universe box.
-
-  1. Under the **Source Universe** header, scroll the list to the source console universe number you wish to route. Once tapped, the selection will turn red. A universe number may also be typed from the keypad.
-    
-  2. Under the **Destination Universe** header, tap one of the cells in the destination universe grid. The source universe number will now be routed through the destination universe number.
-    
-**Additional functions**
-
-👉 Use the Clear All and the Config All keys to remap the protocol on a 1:1 basis.
-
-- Clear a destination universe - Tap {Universe #} in the destination grid. Tap {Clear}.
-    
-- Clear all destination universes - Select the protocol to clear. Tap {Clear All}.
-    
-- Config default route for a single destination universe - Tap {Universe #} Tap {Config}.
-    
-- Config all default destination universes for the selected protocol - Tap {Config All}.
-
-**DMX refresh rate**
-
-Sometimes older equipment cannot handle the higher refresh rates, so it may be reduced with the DMX Max Rate wheel. It is not recommended to go below 28Hz as some flickering may be observed.
-
-**Unicast**
-
-By default the protocol transmission is Broadcast, if a Unicast or Multicast transmission needs to be set, tap on the Unicast Settings toggle key. It is possible to set specific IPs to send the output to. If there is a port configured to a specific IP it will not be sent broadcast. 
-
-The Unicast Settings allow to Add or Delete the IP addresses that will be used for the Unicast or Multicast transmission.
-
-Any IP address may receive the whole protocol with all its universes, or only a part of it as defined in the "From Port" and "To Port" fields.
-
-Each port can be configured to multiple IPs, more ports can be sent to the same IP.
-
- - To Configure Unicast:
-
- 1. Tap on the protocol in DMX Settings popup.
-
- 2. Toggle to **Unicast Settings** to open the unicast popup.
-
- 3. Tap Add to add a new IP line or Delete to remove an existing IP
-
-`r create_image_tag("05.Patch", "Unicast-Settings")`
-
-> On the first line – ports 1 ⟶ 5 will be sent to IP 172.16.10.10
-
-> On the second line – port 5 will be sent also to IP 172.16.10.11
-
-> On the third line – ports 6 ⟶ 10 will be sent to IP 172.16.10.12
-
-👉 Any IP may be configured, but it must have the first number in the same range of the Vibe's Data Network IP, which is reported on the top of the list.
-
-  - To Configure Broadcast:
-  
-  Ports that are not defined as Unicast will be still sent as Broadcast. 
-  
-  Use Broadcast / Use Unicast toggle keys on the top of the {Unicast Settings} tab switch the protocol transmission between unicast and broadcast.
-  
-  👉 The {Use Broadcast} key ignores the unicast configuration of ports and IP addresses, so it permits sending the protocol in broadcast without losing the unicast configuration made. Once the transmission needs to be restored to unicast, simply tap on the {Use Unicast} key.
-
 ### ArtNet
 
+To enable and route ArtNet, refer to **Network Protocols** above.
+
 `r create_image_tag("05.Patch", "DMX-Settings-ArtNet")`
-
-**Enable ArtNet Input / Output**
-
-Use the Broadcast Option keys to enable / disable the Input and the Output, to either receive or send the protocol.
-
-When the green dot is shown on the key, the protocol is set as enabled. Tap apply to activate it.
-
-To Enable Output:
-
-  - Open the {DMX SETTINGS} from Vibe Menu > Settings or tap the DMX Settings button - The DMX Properties popup will open.
-
-  1. Tap on the Protocol heading in the Protocol column - The selection will turn red.
-    
-  2. Under Broadcast Options tap {Out (Send)} - The status indicator light will turn green. 
-  
-  - The console can now output the selected protocol on the DMX ports.
-
-To Enable Input:
-
-  - Open the {DMX SETTINGS} from Vibe Menu > Settings or tap the DMX Settings button - The DMX Properties popup will open.
-
-  1. Tap on the Protocol heading in the Protocol column - The selection will turn red.
-    
-  2. Under Broadcast Options tap {In (Receive)} - The status indicator light will turn green. 
-  
-  - The console can now get input of the selected protocol on the DMX ports.
-
-**Map Console Universes**
-
-Toggle between In (Receive) and Out (Send) on the top of the view to either show the input or the output universes configuration in the destination universe box.
-
-  1. Under the **Source Universe** header, scroll the list to the source console universe number you wish to route. Once tapped, the selection will turn red. A universe number may also be typed from the keypad.
-    
-  2. Under the **Destination Universe** header, tap one of the cells in the destination universe grid. The source universe number will now be routed through the destination universe number.
-    
-**Additional functions**
-
-👉 Use the Clear All and the Config All keys to remap the protocol on a 1:1 basis.
-
-- Clear a destination universe - Tap {Universe #} in the destination grid. Tap {Clear}.
-    
-- Clear all destination universes - Select the protocol to clear. Tap {Clear All}.
-    
-- Config default route for a single destination universe - Tap {Universe #} Tap {Config}.
-    
-- Config all default destination universes for the selected protocol - Tap {Config All}.
-
-**DMX refresh rate**
-
-Sometimes older equipment cannot handle the higher refresh rates, so it may be reduced with the DMX Max Rate wheel. It is not recommended to go below 28Hz as some flickering may be observed.
-
-**Unicast**
-
-By default the protocol transmission is Broadcast, if a Unicast or Multicast transmission needs to be set, tap on the Unicast Settings toggle key. It is possible to set specific IPs to send the output to. If there is a port configured to a specific IP it will not be sent broadcast. 
-
-The Unicast Settings allow to Add or Delete the IP addresses that will be used for the Unicast or Multicast transmission.
-
-Any IP address may receive the whole protocol with all its universes, or only a part of it as defined in the "From Port" and "To Port" fields.
-
-Each port can be configured to multiple IPs, more ports can be sent to the same IP.
-
- - To Configure Unicast:
-
- 1. Tap on the protocol in DMX Settings popup.
-
- 2. Toggle to **Unicast Settings** to open the unicast popup.
-
- 3. Tap Add to add a new IP line or Delete to remove an existing IP
-
-`r create_image_tag("05.Patch", "Unicast-Settings")`
-
-> On the first line – ports 1 ⟶ 5 will be sent to IP 172.16.10.10
-
-> On the second line – port 5 will be sent also to IP 172.16.10.11
-
-> On the third line – ports 6 ⟶ 10 will be sent to IP 172.16.10.12
-
-👉 Any IP may be configured, but it must have the first number in the same range of the Vibe's Data Network IP, which is reported on the top of the list.
-
-  - To Configure Broadcast:
-  
-  Ports that are not defined as Unicast will be still sent as Broadcast. 
-  
-  Use Broadcast / Use Unicast toggle keys on the top of the {Unicast Settings} tab switch the protocol transmission between unicast and broadcast.
-  
-  👉 The {Use Broadcast} key ignores the unicast configuration of ports and IP addresses, so it permits sending the protocol in broadcast without losing the unicast configuration made. Once the transmission needs to be restored to unicast, simply tap on the {Use Unicast} key.
 
 **SubNet view**
 
@@ -596,93 +532,9 @@ Enable the Subnet view through the dedicated key on the right of the destination
 
 ### sACN
 
+To enable and route sACN, refer to **Network Protocols** above.
+
 `r create_image_tag("05.Patch", "DMX-Settings-sACN")`
-
-**Enable sACN Input / Output**
-
-Use the Broadcast Option keys to enable / disable the Input and the Output, to either receive or send the protocol.
-
-When the green dot is shown on the key, the protocol is set as enabled. Tap apply to activate it.
-
-To Enable Output:
-
-  - Open the {DMX SETTINGS} from Vibe Menu > Settings or tap the DMX Settings button - The DMX Properties popup will open.
-
-  1. Tap on the Protocol heading in the Protocol column - The selection will turn red.
-    
-  2. Under Broadcast Options tap {Out (Send)} - The status indicator light will turn green. 
-  
-  - The console can now output the selected protocol on the DMX ports.
-
-To Enable Input:
-
-  - Open the {DMX SETTINGS} from Vibe Menu > Settings or tap the DMX Settings button - The DMX Properties popup will open.
-
-  1. Tap on the Protocol heading in the Protocol column - The selection will turn red.
-    
-  2. Under Broadcast Options tap {In (Receive)} - The status indicator light will turn green. 
-  
-  - The console can now get input of the selected protocol on the DMX ports.
-
-**Map Console Universes**
-
-Toggle between In (Receive) and Out (Send) on the top of the view to either show the input or the output universes configuration in the destination universe box.
-
-  1. Under the **Source Universe** header, scroll the list to the source console universe number you wish to route. Once tapped, the selection will turn red. A universe number may also be typed from the keypad.
-    
-  2. Under the **Destination Universe** header, tap one of the cells in the destination universe grid. The source universe number will now be routed through the destination universe number.
-    
-**Additional functions**
-
-👉 Use the Clear All and the Config All keys to remap the protocol on a 1:1 basis.
-
-- Clear a destination universe - Tap {Universe #} in the destination grid. Tap {Clear}.
-    
-- Clear all destination universes - Select the protocol to clear. Tap {Clear All}.
-    
-- Config default route for a single destination universe - Tap {Universe #} Tap {Config}.
-    
-- Config all default destination universes for the selected protocol - Tap {Config All}.
-
-**DMX refresh rate**
-
-Sometimes older equipment cannot handle the higher refresh rates, so it may be reduced with the DMX Max Rate wheel. It is not recommended to go below 28Hz as some flickering may be observed.
-
-**Unicast**
-
-By default the protocol transmission is Broadcast, if a Unicast or Multicast transmission needs to be set, tap on the Unicast Settings toggle key. It is possible to set specific IPs to send the output to. If there is a port configured to a specific IP it will not be sent broadcast. 
-
-The Unicast Settings allow to Add or Delete the IP addresses that will be used for the Unicast or Multicast transmission.
-
-Any IP address may receive the whole protocol with all its universes, or only a part of it as defined in the "From Port" and "To Port" fields.
-
-Each port can be configured to multiple IPs, more ports can be sent to the same IP.
-
- - To Configure Unicast:
-
- 1. Tap on the protocol in DMX Settings popup.
-
- 2. Toggle to **Unicast Settings** to open the unicast popup.
-
- 3. Tap Add to add a new IP line or Delete to remove an existing IP
-
-`r create_image_tag("05.Patch", "Unicast-Settings")`
-
-> On the first line – ports 1 ⟶ 5 will be sent to IP 172.16.10.10
-
-> On the second line – port 5 will be sent also to IP 172.16.10.11
-
-> On the third line – ports 6 ⟶ 10 will be sent to IP 172.16.10.12
-
-👉 Any IP may be configured, but it must have the first number in the same range of the Vibe's Data Network IP, which is reported on the top of the list.
-
-  - To Configure Broadcast:
-  
-  Ports that are not defined as Unicast will be still sent as Broadcast. 
-  
-  Use Broadcast / Use Unicast toggle keys on the top of the {Unicast Settings} tab switch the protocol transmission between unicast and broadcast.
-  
-  👉 The {Use Broadcast} key ignores the unicast configuration of ports and IP addresses, so it permits sending the protocol in broadcast without losing the unicast configuration made. Once the transmission needs to be restored to unicast, simply tap on the {Use Unicast} key.
 
 **Priority**
 
@@ -772,6 +624,16 @@ Tap on a destination universe box and then tap on the Priority key to open the P
     
 3. Press \[DELETE]
 
+**If the DMX input is already used**
+
+When some of the addresses already have an input patch, the **Input Patch Exists** popup opens:
+
+| Key | What it does |
+|:----------------|:------------------------------------------------------------------|
+| {Cancel All} | Nothing is patched |
+| {Patch New} | Patches only the addresses that are still free. The existing input patch does not change |
+| {Overwrite All} | Patches all the addresses. The existing input patch of these addresses is replaced |
+
 ### DMX In/Out View
 
 DMX Output and Input view is meant to show in real time the output and input values of each DMX channel of the selected universe.
@@ -797,6 +659,17 @@ DMX values can be shown in numeric or in graphic visualization.
 **Renumber Fixtures**
 
 - Tap on the Set or on the Set number column of a fixture selection, or tap the {RENUMBER} key on the patch toolbar, to change the fixture Set and ID.
+
+- In the Renumber popup choose the Set (**From Set**), the fixtures, the destination Set (**To Set**) and the first new number (**Start Numbering From**).
+
+- **Gaps Handling** decides what happens to missing numbers:
+
+| Option | Fixtures 1 ⟶ 3 + 6 ⟶ 10, renumbered from 11 |
+|:----------------|:------------------------------------------------------------------|
+| {Keep Gaps} | 11 ⟶ 13 + 16 ⟶ 20. The missing numbers are kept |
+| {Squeeze Gaps} | 11 ⟶ 18. The numbers are continuous |
+
+- If a new number is already used by another fixture, the Fixture Conflicts popup opens. {Swap} exchanges the numbers of the two fixtures. {Cancel} changes nothing.
 
 **Rename Fixtures**
 
@@ -834,15 +707,19 @@ Each cell contains the properties of a DMX address and the icon of the parameter
 
 - The following address properties can be edited:
 
-  - **Proportional Level**: limits the highest value that the address can reach.
+| Property | What it does | Default |
+|:--------------------|:--------------------------------------------------|:----------------------|
+| **Proportional Level** | How much the output can rise above the Base | 100% |
+| **Base** | The lowest output, also when the level is zero | 0% |
+| **Curve** | How the output follows the level | Fade In |
+| **Grand Master** | ON: the Grand Master controls the address. OFF: it does not | ON for dimmers, OFF for other parameters |
+| **{Restore Defaults}** | Returns to the default curve, Base and Proportional Level | |
 
-  - **Base**: limits the lowest value that the address can reach.
+The preview shows the result of the three settings together.
 
-  - **Curve**: assigns to the address a specific curve. Default is a Fade In curve.
+> **Example:** a lamp should never be brighter than 80%. Select its address, open Address Properties and set the Proportional Level to 80%. When the fixture is at Full, the output is 80%.
 
-  - **Grand Master**: defines if the address is under the Grand Master's control. Default is ON for the dimmer parameters and OFF for the other parameters.
-
-  - **Restore Defaults**: restores the default address properties.
+> **Example:** a lamp should stay warm at 5% and still reach Full. Set the Base to 5% and the Proportional Level to 95%.
 
 
 ## Park {#Park}
@@ -894,63 +771,86 @@ In the Exam view tap Patch and then Park to check all the parked addresses and f
 ## Clone {#Clone}
 
 
-Vibe has smart and advanced clone features.
+Fixture Cloning copies everything that is stored for one fixture to another fixture: Groups, Libraries, Cues, Scenes and Submasters. Use it when fixtures are added to a show that is already programmed.
 
-The Fixture Cloning feature allows to copy all the stored data from a selection of fixtures to another one.
+<span style="color:Red">Cloning cannot be undone. Save the show first.</span>
 
-To open the fixture cloning popup, press the dedicated button in Patch page's Editor Toolbar.
+**Open the popup**
+
+- Tap {CLONE} on the Editor Toolbar of the Patch page.
+
+- Or use {CLONE TO}, to open the popup with the fixtures already selected:
+
+  - \[FIXTURE] \[#] {CLONE TO} \[#] \[STORE]
+
+  - \[GROUP] \[#] {CLONE TO} \[GROUP] \[#] \[STORE]
+
+👉 To clone to fixtures of another Set, press the Set key before the destination number.
+
+**Rules**
+
+- Source fixtures devices may be different from Destination fixtures devices, but all the source fixtures must be the same device, and so must all the destination fixtures.
+
+- Select the same number of source and destination fixtures, or one source and many destinations.
+
+**Step 1: Fixture Selection**
 
 `r create_image_tag("05.Patch", "Clone-Fixture")`
 
-Choose the order of source fixtures on the left column and the order of destination fixtures on the right column, then press Done.
+| Option | What it does |
+|:------------------------|:------------------------------------------------------------------|
+| Simplified / Advanced | Simplified clones everything immediately. Advanced adds steps 2 and 3 |
+| One Sided Clone | Copies from the source to the destination |
+| Exchange Clone | Swaps the data between the source and the destination |
+| Source Set / Destination Set, Filter By Device | Shorten the fixture lists |
+| Order Source / Order Destination Fixtures | The first source goes to the first destination, and so on. Use Up and Down to change the order |
 
-Vibe will provide a smart fixture cloning keeping the fixtures' data as similar as possible.
-
-Selection Rules:
-
-- All source fixtures must be of the same type.
-
-- All destination fixtures must be of the same type.
-
-- Many fixtures can be cloned to many fixtures, but the amount must be the same.
-
-- It is possible to select 1 source and many destinations.
-
-The fixture cloning operation is not reversible, so there is no undo once hitting the DONE button.
-
-**Exchange Clone**
-
-The Cloning option on the top can be set as a one sided or a two-sided clone.
-
-A one-sided clone copies the stored data from the source to the destination fixtures only.
-
-A two-sided clone, called Exchange Clone, makes a smart replacement of data from the source fixtures to the destination fixtures and vice versa.
-
-**Advanced Clone**
-
-The Advanced fixture cloning option on the top enables access to a pair of Next popup windows where the matching parameters can be filtered, forced, and customized by the user.
-
-The next step shows the Parameter Selection window.
+**Step 2: Parameter Selection** (Advanced)
 
 `r create_image_tag("05.Patch", "Clone-Param")`
 
-The cloning can be based on raw values, preserving the parameters' levels, or on smart values, preserving the fixture's functions. Raw values means that Vibe will match between parameter types and copy the raw value. Smart means that Vibe will try to find the real data information of the parameter and convert the values to match the destination fixture to look the same. Default is Smart.
+| Option | What it does |
+|:------------------------|:------------------------------------------------------------------|
+| Bank keys | Choose which parameters are cloned |
+| Smart (default) | Converts the values so that the destination **looks the same** |
+| Raw Values | Copies the **same numbers**, also if the result looks different |
+| Parameter Mapping | Shows which source parameter goes to each destination parameter. Smart parameters are mapped automatically. Change it only in special cases |
+| Reset To Default | Restores the automatic mapping |
 
-On the right side there is a match table between the source and destination fixtures parameters. This table is dynamic and shows the data set from the left side. User can also change matching parameters manually, but this is only to very special cases and anyway it is not recommended. SMART will anyway overrule the table in case there is a parameter that is included in the smart.
-
-The next step shows the Data window.
+**Step 3: Data** (Advanced)
 
 `r create_image_tag("05.Patch", "Clone-Data")`
 
-The Data window permits to filter the Groups, Libraries, Qlists, Scenes and Submasters, to apply the cloning only to the selected contents. Default is that all are selected.
+| Option | Default | What it does |
+|:------------------------|:------------|:------------------------------------------------------|
+| Qlists, Scenes, Submasters, Libraries, Groups | All | Choose where the destination is added |
+| Clone Calibrate Data | Off | Copies the position of the fixture. Two real fixtures can't be in the same place, so use it only to replace a fixture, or to try different fixtures in a 3D visualizer |
+| Clone Look Ahead Mask | On | Copies the Look Ahead Mask |
+| Unused Parameters | Overwrite | Destination parameters that have no source: Overwrite deletes their stored values, Merge keeps them |
 
-NOTE: on the exchange option, these lists will show objects from both source and destination fixtures.
+👉 With Exchange Clone, these lists show the objects of both the source and the destination fixtures.
 
-There is an option to clone the calibration data, so the destination fixture will get the same location coordinates as the source fixture. Default is Disabled, because in real world 2 fixtures cannot have the same physical position, but can be enabled, for example in case of fixture switches or if working on a 3D visualizer trying different lighting setups on the same rig.
+**Example: add 4 fixtures of a different type to a finished show**
 
-There is an option to clone the look ahead mask so if the source fixture is in the mask, then the destination fixtures will also be in the mask. Default is Enabled.
+The show uses 4 Sharpy (fixtures 1 ⟶ 4). 4 Evo were added (fixtures 11 ⟶ 14) and must follow the Sharpy in all the cues.
 
-There is an option to choose what to do with the parameters of the destination fixtures that are not included in the clone because they were not matched or any other reason. Merge means to keep these values, overwrite will delete the values. Default is Overwrite.
+1. Save the show.
+
+2. Create and patch fixtures 11 ⟶ 14.
+
+3. Press \[FIXTURE] \[1] \[⟶] \[4] {CLONE TO} \[11] \[⟶] \[14] \[STORE]. The popup opens with the fixtures already selected.
+
+4. Check the order: 1 goes to 11, 2 to 12, 3 to 13, 4 to 14.
+
+5. Tap Advanced, then Next.
+
+6. Leave Smart on for all the banks. Tap Next.
+
+7. In Qlists, tap to deselect any Qlist that the new fixtures should not follow.
+
+8. Leave Clone Calibrate Data off, because the new fixtures hang in other places. Tap Done.
+
+9. Run some cues. Color, intensity and gobos should look similar. The positions may need correction: update the Position libraries for fixtures 11 ⟶ 14.
 
 
 ## Replace {#Replace}
@@ -994,11 +894,25 @@ Calibration Data give to the Vibe all the information regarding the fixture posi
 
 `r create_image_tag("05.Patch", "Fixture-Calibration")`
 
+| Tool | What it does |
+|:------------------------|:------------------------------------------------------------------|
+| {Position} / {Angle} | Choose if the wheels change X, Y, Z or the rotations |
+| {Delta} / {Fan} | Delta adds the same change to all the selected cells. Fan spreads the change between them |
+| {Set Value} | Writes a value in all the selected cells |
+| {Copy} / {Paste} | Copies the selected cells to other cells |
+| {Invert Values} | Changes the sign of the selected cells, for example from 3 to -3 |
+| {Swap Column Data} | Exchanges two columns. Tap the key, then tap the headers of the two columns |
+| {Deselect Cell} / {Deselect All} | Clears the selection |
+| {Import Calibration Data} | Imports a CSV file |
+| {Stage...} | Sets the depth, width and height of the stage |
+
+👉 The stage size is in meters or feet, as set in the System Units.
+
 When fixtures are properly calibrated it is possible to specify a stage point on Vibe xyz position picker to automatically point all the fixtures on it. 
 
 Another advantage of the fixture calibration is to speed up the creation of topographical views (Topo).
 
-There are a few passages to get the calibration data of the fixtures from third party software, that depend on which visualizer is used. 
+The calibration data can be imported from a CSV file, or typed manually. 
 
 ### Import CSV
 
@@ -1029,6 +943,15 @@ The file should include the following columns in the specified order:
 - H  - RotZ – The Z value of the fixture’s rotation, in degrees
 
 `r create_image_tag("05.Patch", "CSV-Sample")`
+
+An example of the file content, for three fixtures that hang 6 meters high, 2 meters apart:
+
+```
+#,ID,X,Y,Z,RotX,RotY,RotZ
+Spot 1,1,-2,0,6,0,0,0
+Spot 2,2,0,0,6,0,0,0
+Spot 3,3,2,0,6,0,0,0
+```
 
 Notes: 
 
@@ -1062,106 +985,47 @@ The data may be edited within the popup before applying it.
 
 Click OK to apply the calibration.
 
-### Wysiwyg
+### Manual Calibration Data
 
-As an alternative to the CSV import, calibration data may be manually copied from Wysiwyg.
+As an alternative to the CSV import, the calibration data of **any** visualizer can be typed manually in Vibe. Every visualizer lists the position of its fixtures, usually in the properties of the selected fixture or in a fixture table.
 
-1.  On Vibe, go to \[PATCH] page and tap on {FIXTURE CALIBRATION}.
-    
-2.  Tap on {Stage} button and set the stage dimensions.
-    
-3.  On Wysiwyg, specify the drawing origin point at the center of the stage. For this, it will be necessary to work in the CAD tab using the TOP view. Press on the top left corner (that connects the vertical ruler and the horizontal ruler – (see <span style="color:LightSkyBlue">Blue Frame</span>) and select the option of 'Mover Ruler (Set View Origin)ʼ.
-    
-4.  Select the center of your stage (see <span style="color:Red">Red Arrow</span> in the Picture)
-    
-`r create_image_tag("05.Patch", "Wysiwyg-Calibration")`
+1. In the visualizer, set the center of the stage as the origin point of the drawing, and set the units to metric.
 
-5. Go to 'Data tab', press Option on the toolbar ⟶  Document Options ⟶  Draw Defaults - and  change the units to metric.
+2. On Vibe, go to the \[PATCH] page and tap {FIXTURE CALIBRATION}.
 
-`r create_image_tag("05.Patch", "Wysiwyg-Calibration-Data")`
+3. Tap {Stage} and set the stage dimensions.
 
-6. Copy these values to the Fixture calibration table in Vibe:
+4. Find the X, Y and Z values of each fixture in the visualizer, and type them in the Fixture Calibration table. The columns are not always the same, see the table below.
 
-  - the column X to the column X, 
+5. Correct the columns that are reversed: tap the header to select the column and tap {Invert Values}, or press \[-].
 
-  - the column Y to the column Y, 
+| Visualizer | Stage center and units | Where the values are | Vibe X | Vibe Y | Vibe Z | Then reverse |
+|:----------|:--------------------------|:--------------------|:-----|:-----|:-----|:--------|
+| **Wysiwyg** | CAD tab, Top view: press the corner between the rulers, choose Move Ruler (Set View Origin) and tap the stage center. Units: Options, Document Options, Draw Defaults | Data tab | X | Y | Z | X |
+| **Capture** | Top view: place the stage center where the two bold axes cross. Units: Tools, Options | Select a fixture, Selected Items | X | Z | Y | X and Y |
+| **L8** | ROOM environment: set the World Center | DMX environment, select a fixture | X | Z | Y | None |
 
-  - the column Z to the column Z.
+The columns Vibe X, Vibe Y and Vibe Z show which value of the visualizer to type there. For example, the Y value of Capture is the height, so it goes to the Z column in Vibe.
 
-7. After all values are in the Vibe fixture calibration table, select the X column (by tapping the header) and press \[-]. 
+**Any other visualizer, or to check the result**
 
-8. Fixtures are now calibrated.
+In Vibe, X is left and right, Y is the depth of the stage, and Z is the height. To find how the visualizer matches:
 
-### Capture
+1. Choose one fixture that is not in the center, for example at the front of the stage on one side. Type its three values as they are.
 
-As an alternative to the CSV import, calibration data may be manually copied from Capture.
+2. Compare its place in the visualizer and in Vibe:
 
-1. On Vibe, go to \[PATCH] page and tap on {FIXTURE CALIBRATION}.
-    
-2. Tap on {Stage} button and set the stage dimensions.
-    
-3. On Capture, place the center of the stage in the intersect point of the 2 Bold Axis, when the CAD displays a view from the Top
+    - If the height is in the wrong column, use {Swap Column Data} to exchange the two columns.
 
-`r create_image_tag("05.Patch", "Capture-Calibration")`
+    - If the fixture is on the wrong side, or at the back instead of the front, invert the values of that column.
 
-4. Go to Tools ⟶  Options and change the measurements to metric.
+3. Point the fixture to a known place on the stage with the XYZ Position picker. If the fixture points there, the values are correct.
 
-5. Select a fixture in Capture to see the XYZ coordinates when the table is showing 'Selected Itemsʼ. 
+4. Do the same for all the other fixtures.
 
-`r create_image_tag("05.Patch", "Capture-Calibration-Data")`
+👉 If the visualizer can export an MVR file, the positions can be loaded together with the fixtures and the patch.
 
-6. Copy these values to the Fixture calibration table in Vibe:
-
-  - the column X to the column X, 
-
-  - the column Y to the column Z, 
-
-  - the column Z to the column Y.
-
-7. After all values are in the Vibe fixture calibration table, select the X column (by tapping the header) and press \[-], and select the Y column and press \[-]. 
-
-8. Fixtures are now calibrated.
-
-### L8
-
-As an alternative to the CSV import, calibration data may be manually copied from L8.
-
-1. On Vibe, go to \[PATCH] page and tap on {FIXTURE CALIBRATION}.
-    
-2. Tap on {Stage} button and set the stage dimensions.
-    
-3. On L8, go to ROOM environment and set the 'World Center' to define the center of the stage. Eventually an object with zero-sized dimensions can be created and set as world center. Ensure that the measurement is set on metric.
-
-`r create_image_tag("05.Patch", "L8-Calibration")`
-
-4. Go to DMX environment. All the fixtures' coordinates are now based on the world center. 
-
-5. Select a fixture in L8 from the list on the left side of the screen to see the XYZ coordinates.
-
-`r create_image_tag("05.Patch", "L8-Calibration-Data")`
-
-6. Copy these values to the Fixture calibration table in Vibe:
-
-  - the column X to the column X, 
-
-  - the column Y to the column Z, 
-
-  - the column Z to the column Y.
-
-7. Fixtures are now calibrated.
-
-### VectorWorks
-
-As an alternative to the CSV import, calibration data may be manually copied from VectorWorks.
-
-<span style="color:Gray">Coming Soon.</span>
-
-### Depence
-
-As an alternative to the CSV import, calibration data may be manually copied from Depence.
-
-<span style="color:Gray">Coming Soon.</span>
-
+Loading an MVR file starts a new show, see [MVR Show](#MVR-Show).
 
 ## Trackers {#Trackers}
 
@@ -1190,7 +1054,7 @@ The Position Picker on the Smart Screen, in the XYZ mode, shows a column where t
 
 - The fade time between position values coming from trackers and from stored values can be managed like any other system, library, scene and cue timing.
 
-Trackers may also be used to automatically update the fixtures’ calibration data of hanged fixtures, based on the position where the fixtures are mounted and their offset from the object center (the structure point that originates the coordinates of the trussing system, where the tracker is mounted).
+Trackers may also be used to automatically update the fixtures’ calibration data of hung fixtures, based on the position where the fixtures are mounted and their offset from the object center (the structure point that originates the coordinates of the trussing system, where the tracker is mounted).
 
 Once the Trackers have been patched in the Trackers view, simply link the fixtures to the related tracker by adding the tracker’s number in the column of the Fixture Calibration popup.
 
@@ -1236,7 +1100,7 @@ After completing the patch procedures in Wysiwyg, **establish the connection** b
 
 2.	Open the Live menu.
 
-3.	Choose Device Manger.
+3.	Choose Device Manager.
 
 4.	Click New.
 
@@ -1307,5 +1171,30 @@ After finishing preparing the show on Capture, go to Vibe, open the CITP popup, 
 Then _Get Data_ from Capture and Vibe will be ready to go.
 
 
+## Troubleshooting {#Patch-Troubleshooting}
 
+
+**A fixture does not respond**
+
+1. Check that the fixture is patched, and that the universe, the address and the device mode are the same as on the fixture.
+
+2. Check that the protocol is enabled for output in the DMX Settings. After a {New Show} only the physical DMX outputs are enabled.
+
+3. Check in the DMX In/Out view that the value of the address changes when the fixture is controlled.
+
+4. Check in the Exam view, Patch tab, that the fixture or its address is not parked.
+
+5. If the value changes but the fixture does not respond, check the cable, the node and the fixture itself.
+
+**All the lights are off**
+
+1. Check the \[B.O.] key and the Grand Master level.
+
+2. Check the LPU status LED in the Status Box. Learn more in the Settings chapter.
+
+3. Check that no controller has a Solo or Blackout action active.
+
+**The output goes dark for 10 seconds from time to time**
+
+- Vibe PC is in Demo Mode, because no PC Wing is connected. ArtNet and sACN get random blackouts, while the VC protocol does not.
 

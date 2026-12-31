@@ -59,7 +59,7 @@ The 11.6" multi-touch monitor embedded on the right Editor section of the Vibe 2
 
 - On Vibe single-screen console models and on Vibe PC the Smart Screen is a View, so it can be positioned on any layout Page.
 
-Vibe Smart Screen has different options that allow o use it both for the fixtures' parameters manipulation and for the controllers' playback.
+Vibe Smart Screen has different options that allow to use it both for the fixtures' parameters manipulation and for the controllers' playback.
 
 - The Bank keys (intensity, Position, color, etc...) give access to the selected fixtures's parameter controls.
 
@@ -68,6 +68,22 @@ Vibe Smart Screen has different options that allow o use it both for the fixture
 - On the right side of the echoline there are the Smart Screen's options and settings.
 
 - The lower part and the right side of the screen show the parameters that may be controlled, depending on the selected fixtures and banks and according to the encoder wheels and extra wheels assignment.
+
+### On-Screen Keyboard and Mouse Mode
+
+**On-Screen Keyboard**: double tap a text field to show the keyboard icon, then tap the icon to open the keyboard.
+
+**Mouse Mode**: press \[MOUSE] to use the trackball as a mouse. Press it again to return to normal. While it is on:
+
+  - The \[MOUSE] key blinks <span style="color:Red">red</span>.
+
+  - The trackball moves the mouse pointer.
+
+  - The \[NEXT] and \[PREV] keys above the trackball are the mouse buttons.
+
+  - The dimmer wheel scrolls.
+
+  - The Resolution key changes the speed of the pointer.
 
 ### Toolbars
 
@@ -123,9 +139,11 @@ Open the Show Menu to access the following options:
 
 **{Default Show}** - Open the default Vibe show. <span style="color:Gray"> (not implemented yet) </span>
 
-**{Import Partial Show}** - Open a popup to load a part of a saved show file. <span style="color:Gray"> (not implemented yet) </span>
+**{Merge Show}** - Open a popup to import programming data from another Vibe show into the current show. Learn more in [Vibe Show](#Vibe-Show).
 
-**{Load Vector Show}** - Open a popup to load and convert a show from Compulite Vector (.cvs show files).
+**{Load Vector Show}** - Open a popup to load and convert a show from Compulite Vector (.cvs show files). Learn more in [Vector Show](#Vector-Show).
+
+**{Load MVR Show}** - Open a popup to load an MVR file and convert it into a Vibe show. Learn more in [MVR Show](#MVR-Show).
 
 **{Clean Up Show}** - Open a popup where it is possible to check and delete the data that are not being used in the show.
 
@@ -149,7 +167,7 @@ Open the Layout Menu to access the following options:
 
 **{Default Layout}** - Open the default Vibe layout, depending on the console model.
 
-**{Import Partial Layout}** - Open a popup to load a part of a saved layout file. <span style="color:Gray"> (not implemented yet) </span>
+**{Merge Layout}** - Import parts of another layout into the current layout. <span style="color:Gray"> (not implemented yet) </span>
 
 **{Windows}** - Open a sub-menu to add an External window, toggle the window's Title Bar, enter or exit the Full Screen mode.
 
@@ -195,16 +213,16 @@ Open the Settings Menu to access the following options:
 
 **{DMX Settings}** - Open a popup to enable, disable and configure the DMX outputs and inputs ports, the network protocols such as VC’s, ArtNet and ACN, and the DMX rate.
 
-**{I/O Settings}** - Open a popup to enable, disable and configure the MIDI notes, OSC commands, the Midi Show Control, and the timecode protocols such as MTC and SMPTE.
+**{I/O Settings}** - Open a popup to enable, disable and configure the MIDI notes, OSC commands, the Midi Show Control, and the TimeCode protocols such as MTC and SMPTE.
 
 **{CITP Settings}** - Open a popup to enable, disable and configure the CITP settings. 
 Learn more about configuring CITP in the dedicated chapter.
 
 **{Offline Tool}** - Open the Offline Tool to manage software and hardware settings. 
-Learn more about the Offline Tool in the dedicated chapter. <span style="color:Gray"> (under development) </span>
+Learn more about the Offline Tool in the dedicated chapter.
 
 **{Fixture Builder}** - Open the Fixture Builder to build, import or edit devices. 
-Learn more about the Offline Tool in the dedicated chapter. <span style="color:Gray"> (under development) </span>
+Learn more about the Fixture Builder in the dedicated chapter.
 
 👉 System settings popup can be quickly opened by tapping on the "System Status" View.
 
@@ -220,9 +238,10 @@ Learn more about the Offline Tool in the dedicated chapter. <span style="color:G
 
 👉 Vibe Manual is embedded in the Vibe Software.
 
-- If the system is online, the web manual will be opened in the browser.
+- The {Manual} key always opens the Manual that was installed with the Vibe Software, so it also works without an internet connection.
 
-- If the system is offline, a local version of the Manual will be opened.
+
+- The website shows the Manual of the latest released version.
 
 **{Tutorial}** - Open the tutorial popup that is shown at Vibe's software start up.
 
@@ -231,6 +250,7 @@ Learn more about the Offline Tool in the dedicated chapter. <span style="color:G
 ### Exit
 
 The Exit and Close buttons are located in the Vibe Menu.
+
 - Main window shows the Exit button to exit the software
 - External windows show the Close button to close the current window.
 
@@ -310,15 +330,38 @@ Each external window also has:
 
 - 3 page types (Patch, Prog, Play-B) with up to 4 pages each, 
 
-- 3 Home Pages directly accessible throght the Home keys,
+- 3 Home Pages directly accessible through the Home keys,
 
-- A Toolbar showing the Vibe Manu and Command Line.
+- A Toolbar showing the Vibe Menu and Command Line.
 
 The Page buttons operate on the currently active window, the last one selected with a touch or mouse input.
 
 The Vibe Menu of the external windows shows the **Close** button instead of the **Exit** button. Tapping on it will close the window without exiting the software.
 
 Vibe Layout files save all the windows that are currently shown in the Vibe workspace.
+
+**Window keys** are in the Vibe Menu, Layout, Windows:
+
+| Key | What it does |
+|:------------------------|:------------------------------------------------------------------|
+| {Add External Window} | Adds a window with its own pages, for example for a second screen. On some models the key is called {Add Window} |
+| {Add Smart Window} | Adds a window that shows the Smart Screen |
+| {Smart Title Bar} | Shows or hides the title bar of the Smart Window |
+| {Smart Full Screen} | Enters or exits full screen in the Smart Window |
+| {Window Title Bar} | Shows or hides the title bar of the window where the menu was opened |
+| {Window Full Screen} | Enters or exits full screen in the window where the menu was opened |
+
+👉 Some of these keys are shown only on some models.
+
+> **Example: use a second screen on Vibe PC**
+>
+> 1. Tap Vibe Menu, Layout, Windows, {Add External Window}.
+>
+> 2. Drag the new window by its title bar to the second screen.
+>
+> 3. In the new window tap Vibe Menu, Layout, Windows, {Window Full Screen}.
+>
+> 4. Add the views to its pages, then save the layout.
 
 
 ## Views {#Views}
@@ -396,45 +439,45 @@ Here is the complete list of all the views that can be added to the layout pages
 		- The virtual buttons used to access the settings popups.
 
 **Softkeys**
-	- This sub-menu collects the softkey views of the objects.
+	- This sub-menu collects the SK views of the objects.
 
 -	**Group**
-		- The softkey view of the Groups.
+		- The SK view of the Groups.
 		
 -	**Qlist**
-		- The softkey view of the Qlists.
+		- The SK view of the Qlists.
 		
 -	**Scene**
-		- The softkey view of the Scenes.
+		- The SK view of the Scenes.
 
 -	**Snap**
-		- The softkey view of the Snaps.
+		- The SK view of the Snaps.
 
 -	**Filter**
-		- The softkey view of the Filters.
+		- The SK view of the Filters.
 
 -	**Macro**
-		- The softkey view of the Macros.
+		- The SK view of the Macros.
 
-**Library** - This sub-menu collects the softkey views of the libraries.
+**Library** - This sub-menu collects the SK views of the libraries.
 	
-- **Intensity** - The softkey view of the Intensity Bank libraries.
+- **Intensity** - The SK view of the Intensity Bank libraries.
 
-- **Position** - The softkey view of the Position Bank libraries.
+- **Position** - The SK view of the Position Bank libraries.
 
-- **Color** - The softkey view of the Color Bank libraries.
+- **Color** - The SK view of the Color Bank libraries.
 
-- **Beam** - The softkey view of the Beam Bank libraries.
+- **Beam** - The SK view of the Beam Bank libraries.
 
-- **Image** - The softkey view of the Image Bank libraries.
+- **Image** - The SK view of the Image Bank libraries.
 
-- **Shape** - The softkey view of the Shape Bank libraries.
+- **Shape** - The SK view of the Shape Bank libraries.
 
-- **Custom** - The softkey view of the Custom libraries.
+- **Custom** - The SK view of the Custom libraries.
 
-- **Effect** - The softkey view of the Effect libraries.
+- **Effect** - The SK view of the Effect libraries.
 
-**Context** - The dynamic softkey view showing contents based on the current syntax.
+**Context** - The dynamic SK view showing contents based on the current syntax.
 
 **Live** - The table view that shows the live status of all the fixtures' parameters.
 
@@ -454,7 +497,7 @@ Here is the complete list of all the views that can be added to the layout pages
 
 ### Playback Views
 
-**A/B Crossfader** - The virtual version of the A/B crossfader.
+**A/B X-Fader** - The virtual version of the A/B X-Fader.
 
 **Slider** - The virtual version of the Slider controllers: Set, Fader, 3 Buttons, Button, 5 Sets.
 
@@ -488,27 +531,46 @@ View settings can be accessed when layout is **Unlocked**, by selecting the view
 
 **Toggle Scrollbar**: add or remove a scrollbar to/from the view, if available.
 
-**Horizontal Scrollbar**: add or remove an horizonal scrollbar to/from the view, if available.
+**Horizontal Scrollbar**: add or remove a horizontal scrollbar to/from the view, if available.
 
 **Toggle Frame**: add or remove the frame to/from the view.
 
 **Frame Color**: customize the view's frame for a better graphical separation between the views.
 
-**Softkey Settings**: any softkey view can be graphically customized by selecting it in layout edit mode and opening the settings popup with the {Settings} button on the toolbar.
+**Softkey Settings**: any SK view can be graphically customized by selecting it in layout edit mode and opening the settings popup with the {Settings} button on the toolbar.
 
 `r create_image_tag("03.Software", "SK-Settings")`
 
-Softkey settings are used to change the size, font and color of the softkeys’ text and background.
+SK settings are used to change the size, font and color of the SKs’ text and background.
 
-The settings can be saved as Pre-Built and applied to the other views of the same tab, page, or to the softkey views in all the pages.
+| Option | What it does |
+|:------------------------|:------------------------------------------------------------------|
+| Pre-Built | Ready color combinations, for the Idle and On Press states |
+| Text Font Size / Number Font Size | Size of the name and of the number |
+| Softkey Width / Softkey Height | Size of the SKs. Smaller SKs show more objects in the same view |
+| {SK Color} | Color libraries use the normal SK color |
+| {Single Color} | Color libraries show one color of the library |
+| {Mixed Color} | Color libraries show all the colors of the library |
+| {Background} / {Text Color} / {Number Color} | Choose what the color controls change |
+| {Auto Text} | Sets the text to black or white, according to the background |
+| H, S, I and the color code | Set the color |
+| {Add To Swatch} | Keeps the color in the swatch, to use it again |
+| Choose State | Choose if the colors are for the Idle State or for On Press. The arrow between the two previews copies the colors to the other state |
+| {Add To Pre-Built} | Keeps the combination in the Pre-Built list |
+| Apply To | {Current Views}, {Current Tabs}, {Current Page} or {All Pages} |
+| {Factory Defaults} | Returns to the original settings |
+| {Reset Changes} | Discards the changes made since the popup was opened |
+| {Save As Default} | New SK views will use these settings |
+
+The settings can be saved as Pre-Built and applied to the other views of the same tab, page, or to the SK views in all the pages.
 
 The settings can be saved as default, and it is always possible to come back to the default or to reset the changes.
 
-Some special color options are available to show color library softkeys with the colors that are stored in the library.
+Some special color options are available to show color library SKs with the colors that are stored in the library.
 
 `r create_image_tag("03.Software", "SK-sample")`
 
-The auto text color option in Softkey Settings popup automatically sets the softkey’s text color in black or white in contrast with the softkey’s background color, to make it always visible.
+The auto text color option in Softkey Settings popup automatically sets the SK’s text color in black or white in contrast with the SK’s background color, to make it always visible.
 
 `r create_image_tag("03.Software", "SK-Color-Settings")`
 
@@ -518,7 +580,7 @@ The auto text color option in Softkey Settings popup automatically sets the soft
 
 The Context Normal Mode filters the visualized objects according to the enabled buttons.
 
-The Context Smart Mode filters the visualized objects automatically avoiding the softkeys that are already visible in the page.
+The Context Smart Mode filters the visualized objects automatically avoiding the SKs that are already visible in the page.
 
 **Single Button Settings**: any single button view can be graphically customized by selecting it in layout edit mode and opening the settings popup with the {Settings} button on the toolbar.
 
@@ -530,7 +592,13 @@ The settings can be saved as Pre-Built and applied to the other single buttons o
 
 The settings can be saved as default, and it is always possible to come back to the default or to reset the changes.
 
-**Views Menu** is availeble on some views, such as Live, Topo and Timeline. 
+**Hard Panel Keys Settings**: the views that show the console keys on the screen have the same settings, with one addition: {Shift Text Color} sets the color of the second function of the key, the one used with \[VIBE]. The {Shift Key} preview shows the result.
+
+**Frame Color**: opens a popup with the H, S, I controls and the color swatch. The color is applied to the frame of the selected view.
+
+**Colors of a single object**: to change the color of one SK only, and not of the whole view, open the \[SETTINGS] popup of the object and tap {Change SK Colors}. {Clear SK Colors} returns to the color of the view.
+
+**Views Menu** is available on some views, such as Live, Topo and Timeline. 
 
 The View's menu can be closed when the layout is Locked by tapping the Close Menu button.
 
@@ -564,5 +632,13 @@ Layout Settings can be accessed when layout is **Locked**, by tapping the Vibe M
 
 `r create_image_tag("03.Software", "Layout-Settings")`
 
-It is possible to change the Vibe Theme, to move the Toolbar on top or bottom position on all the pages, and to set Default View Settings for the Headers, the Frames and the Scrollbars. 
+| Setting | What it does |
+|:------------------------|:------------------------------------------------------------------|
+| {Theme} | Changes the colors of the Vibe interface |
+| {Taskbar Position} | Places the toolbar at the {Top} or at the {Bottom} of all the pages |
+| {Show Header} | Shows or hides the header of new views |
+| {Show Frame} | Shows or hides the frame of new views |
+| {Color Frame} | Sets the color of the frame |
+| {Show Scrollbar} | Shows or hides the scrollbar of new views |
+| {Apply To All} | Changes also all the views that are already in the layout. Each setting has its own key |
 

@@ -22,7 +22,7 @@ Libraries are the basic way to store show data on the system.
 
 The use of libraries is not mandatory, as most of the playback operations can be performed without storing any, but is highly recommended in order to make the programming flow better organized and much faster and easier, both during the setup and the editing of the show file.
 
-All kinds of libraries can be scrolled and selected through their specific softkey view or through the Context view.
+All kinds of libraries can be scrolled and selected through their specific SK view or through the Context view.
 
 **Vibe has two types of Libraries: Object Libraries and Bank Libraries.**
 
@@ -68,17 +68,17 @@ Video contents, managed on the Media Bank, don't have a specific library because
 
 ### Operations
 
-**Store directly to a Softkey:**
+**Store directly to an SK:**
 
 1. \[Fixture] \[#] \[+ ⟶ -] Select parameter {Bank} on Smart Screen.
 
 2. Use keypad, Smart Screen pickers, and/or adjust parameter wheels, to set values.
 
-3. Press \[STORE] - The Library {Store Options} tab will appear on top right corner of the softkeys, use the Library {Store Options} popup at the bottom on the Smart Screen to make changes.
+3. Press \[STORE] - The Library {Store Options} tab will appear on top right corner of the SKs, use the Library {Store Options} popup at the bottom on the Smart Screen to make changes.
 
 👉 If no option changes are required just directly tap the appropriate Library SK without tapping the Library {Store Options}.
 
-4. Tap destination Library softkey.
+4. Tap destination Library SK.
 
 **Store a Library with the keypad syntax:**
 
@@ -136,7 +136,7 @@ Two columns will appear: the left column shows **Cues** available for updating a
 
 4.  Tap Apply or press \[ENTER] to close the popup and complete the update.
 
-**Edit a Library using Softkey syntax:**
+**Edit a Library using SK syntax:**
 
 1.  Make a change to parameter value outputting to the stage from a library referenced in an active cue or scene.
 
@@ -166,6 +166,25 @@ OR
 
 -   Press \[LIBRARY] tap {Bank} on the Editor Toolbar Press \[#] \[SETTINGS]
 
+| Option | What it does |
+|:------------------------|:------------------------------------------------------------------|
+| {Fixture Specific} ... {Device + Pattern} | Which fixtures can use the library. See [Behavior](#Library-Behavior) |
+| {Reference (R)} | Cues and scenes stay connected to the library |
+| {Timing (T)} | The parameter times are stored with the library |
+| {Include Base Value (B)} | Effect libraries only: the start values are stored with the effect |
+| {Randomize Fixtures} | Effect libraries only: the order of the fixtures is random each time the library is used |
+| Name | The text of the SK. Upper Text and Bottom Text add a second line, above or below |
+| {Change SK Colors} / {Clear SK Colors} | Changes the color of this SK, or returns to the color of the view |
+| {Select All} / {Deselect All} | Changes several libraries together |
+
+The **Library Store Options**, which open while storing, have the same options and also:
+
+| Option | What it does |
+|:------------------------|:------------------------------------------------------------------|
+| {Filters...} | Chooses which parameters are stored |
+| {Set Defaults} | The current options become the default for this bank |
+| {Restore Defaults} | Returns to the default options |
+
   - If Reference is selected, modifying the library will modify the values of ALL cues that reference it. 
   - If Timing is selected, any parameter cell times in the Editor will be stored with the library.
 
@@ -191,9 +210,9 @@ Text labels may be assigned as library names at any time there is NOT an active 
 
 For most Delete functions, pressing \[DELETE] \[DELETE] will do the same as pressing \[DELETE] and \[ENTER] or Apply to complete the operation.
 
-**Library Softkey Menu:**
+**Library SK Menu:**
 
-The Long Click gesture on any softkey, including the libraries, opens a temporary Quick Actions menu where the user can directly select the most used functions:
+The Long Click gesture on any SK, including the libraries, opens a temporary Quick Actions menu where the user can directly select the most used functions:
 
 `r create_image_tag("07.Library", "Quick-SK")`
 
@@ -225,7 +244,7 @@ The Long Click gesture on any softkey, including the libraries, opens a temporar
 
 ### Context
 
-The Context view is a softkey view that helps reducing the amount of space on the screen where the libraries are shown.
+The Context view is an SK view that helps reducing the amount of space on the screen where the libraries are shown.
 
 Context adapts the visualization to the last selected object type or bank, for example by pressing Group it will show the Groups library, by pressing Color the Color library and by pressing Scene the Scenes library.
 
@@ -233,7 +252,7 @@ The Context view's settings popup on the layout editing toolbar allows to filter
 
 `r create_image_tag("07.Library", "Context-Settings-Smart")`
 
-Context views can be filtered manually, by toggling the contents to enable and disable, or automatically, by setting the **Smart** option. Smart context setting will avoid to show the softkeys that are already shown by other softkey views on the same page.
+Context views can be filtered manually, by toggling the contents to enable and disable, or automatically, by setting the **Smart** option. Smart context setting will avoid to show the SKs that are already shown by other SK views on the same page.
 
 
 ## Auto Generate {#Auto-Generate}
@@ -259,6 +278,23 @@ The Auto Generate button is on the Editor Toolbar in Patch pages.
 
 - It is possible to check the preferred options on each bank page and then generate all of them in a single click, as well as to generate step by step for each device or for each bank.
 
+**Options for all the banks**
+
+| Option | What it does |
+|:------------------------|:------------------------------------------------------------------|
+| START NUMBER | The number of the first new library |
+| {APPEND} | Starts after the highest number that is already used |
+| {ALL FIXTURES}, or the list of devices | Choose the devices |
+| Naming, {RESET NAME} | The device name that is used in the library names |
+| {SYSTEM NAMES} / {LIBRARY NUMBERS} | The libraries are called by their content, or only by a number |
+| IF EXIST: {OVERWRITE} | A library that already has this number is replaced |
+| IF EXIST: {MERGE} | The new values are added to the library that already has this number |
+| SPACE BETWEEN TYPES | Free numbers left between one device and the next |
+| {SELECT ALL} | Selects all the options of the bank |
+| {HOME} / {OPEN} | Also creates a library with the Home values, or with the open position |
+
+👉 Keys that do not fit the selected devices are gray.
+
 ### Groups
 
 Auto Generate Groups has the following options:
@@ -269,15 +305,15 @@ Auto Generate Groups has the following options:
 
 - All per Type creates groups including the fixtures using each imported Device.
 
-- Odd/Even creates groups with fixtures splitted in halfs between odds and evens.
+- Odd/Even creates groups with fixtures split in half between odds and evens.
 
 - Interleave 3 creates groups using a 3 fixtures interleave.
 
-- Interleave 4 creates groups using a 3 fixtures interleave.
+- Interleave 4 creates groups using a 4 fixtures interleave.
 
 ### Fixture Masks
 
-<span style="color:gray">Not implemented yet.</span>.
+<span style="color:Gray">Not implemented yet.</span>
 
 ### Intensity
 
@@ -285,7 +321,7 @@ Auto Generate Intensity Libraries has the following options:
 
 `r create_image_tag("07.Library", "Autogen-Intensity")`
 
-- Intensity steps libraries may be splitted: in 3 (0%, 50%, 100%), in increments of 10%, in increments of 5%.
+- Intensity steps libraries may be split: in 3 (0%, 50%, 100%), in increments of 10%, in increments of 5%.
 
 - Shutter steps libraries are created according to the fixtures' shutter and strobe parameter.
 
@@ -309,7 +345,13 @@ Auto Generate Color Libraries has the following options:
 
 - Kelvin creates libraries of the most used color temperatures, defined by the system.
 
-- Color libraries using the fixtures' Color Mixing system may be splitted in steps based on their Hue and Saturation virtual parameters.
+- Color libraries using the fixtures' Color Mixing system may be split in steps based on their Hue and Saturation virtual parameters:
+
+| Option | Hues | Saturation steps | Total libraries |
+|:----------------|:------|:------|:------|
+| {5 HUE 2 SAT} | 5 | 2 | 10 |
+| {10 HUE 3 SAT} | 10 | 3 | 30 |
+| {20 HUE 5 SAT} | 20 | 5 | 100 |
 
 ### Beam
 
@@ -359,6 +401,10 @@ Auto Generate Shape Libraries has the following options:
 
 - Shape libraries may be created for different common shapes, such as: horizontal and vertical lines, squares and triangles shapes, blade pack indexing Rotations.
 
+### Custom
+
+<span style="color:Gray">Not implemented yet.</span>
+
 
 ## Library Defaults {#Library-Defaults}
 
@@ -369,23 +415,25 @@ When storing Bank Libraries, filters are used to exclude parameters from unrelat
 
 **Change Defaults:**
 
-1.  Press \[VIBE] + \[FILTERS] to open the Filters pop-up.
+1.  Press \[VIBE] + \[FILTERS] to open the Filters popup.
 
-2.  Make sure the **Library Defaults** tab in the lower left corner of the pop-up is selected.
+2.  Make sure the **Library Defaults** tab in the lower left corner of the popup is selected.
 
 3.  Tap the {Library Bank} to be edited.
 
 4.  Tap a parameter in the **Available Parameters** box to move it to the **Filtered Parameters box**.
 
-5. Press the {Apply} softkey to apply the filter and stay in the popup or press \[ENTER] or the Apply icon to apply the filter and close the popup.
+5. Press the {Apply} key to apply the filter and stay in the popup or press \[ENTER] or the Apply icon to apply the filter and close the popup.
+
+👉 If another bank or tab is tapped before {Apply}, a popup asks if the changes should be saved.
 
 **Restore Defaults:** - Tapping {Restore Defaults} will reset Bank Libraries to their system defaults.
 
-### Behavior
+### Behavior {#Library-Behavior}
 
 - Library behaviors are used to define which fixtures the library can be applied to.
 
-- Library Bank softkeys have default filters and behaviors based on the way they are commonly used.
+- Library Bank SKs have default filters and behaviors based on the way they are commonly used.
 
 - Default library settings and behaviors can be changed in the System settings tab on the **Defaults** tab.
 
@@ -455,17 +503,19 @@ Options:
 
 - {Deselect All} - Deselects all banks and parameters
 
+- {Delete Default} - <span style="color:Gray">Not implemented yet.</span>
+
 - {Save as Default} - <span style="color:Gray">Not implemented yet.</span>
 
 ### Custom Filters
 
 Custom Filters may be created "blind" without a fixture and parameter selection. 
 
-Filters are saved in the **Filters Library** and can be recalled by tapping the filter's softkeys when storing.
+Filters are saved in the **Filters Library** and can be recalled by tapping the filter's SKs when storing.
 
 Bank filters are prebuilt according to the parameter banks, but they may be edited as well.
 
-Custom filters may be added and edited as preferred, and will be visualized in the filter softkeys and relevant popups.
+Custom filters may be added and edited as preferred, and will be visualized in the filter SKs and relevant popups.
 
 Filters editing operations can be done in the **Library Filters** popup.
 
@@ -497,7 +547,7 @@ Parameters may be included or excluded by the Filter depending on how the filter
 
 6.  Tap in the Filtered Parameters box the parameters that you want to be excluded. The parameter will move from the Filtered Parameters box to the Available Parameters box.
 
-7.  Press the {Apply} softkey to apply the filter and stay in the popup or press \[ENTER] or the Apply icon to apply the filter and close the popup.
+7.  Press the {Apply} key to apply the filter and stay in the popup or press \[ENTER] or the Apply icon to apply the filter and close the popup.
 
 ### Filters Store Options
 
@@ -507,7 +557,7 @@ Filters may be applied in different ways:
 
 - with the programming syntax throught the [FILTERS] button, 
 
-- by tapping on the filter softkey on the screen, 
+- by tapping on the filter SK on the screen, 
 
 - by tapping on the Filters key in the Store Options popup and selecting the desired filter.
 
@@ -555,6 +605,28 @@ The Curves View header has options to manage the Curves:
 
   - Favourite - to assign the **Favourite** tag to the curve, setting it in higher position on the list
 
+**Which curve to use**
+
+Every curve can be used everywhere. This table shows where each one works well:
+
+| Curve | Effect | Fan | Profile |
+|:------------------------|:----------------|:----------------|:----------------|
+| Fade in | Yes | Yes | Yes |
+| Fade out | Yes | Yes | No |
+| Diagonal | No | Yes, usual for Pan | No |
+| Sine, Cos | Yes, for smooth movement | Yes | No |
+| Saw Tooth, Mirror, Triangle, Trapeze | Yes | Yes, for symmetry | No |
+| Parabola Happy, Parabola Sad, Power, Wave | Yes | Yes | No |
+| Step | Yes, on and off | Yes, two halves | Yes |
+| Step Down, One-Thirds, Two-Thirds, One-Fourths ... | Yes, for chases | Yes | No |
+| Jump on 25%, 33%, 66%, 75%, Jump on end | No | No | Yes |
+| Smooth, Smooth Start, Smooth End, S-Curve, Radnoti | No | Yes | Yes |
+| Pre-Heat 5%, Pre-Heat 10% | No | No | Yes, for lamps that should stay warm. Also as address curve |
+| Zero, One | Yes, to hold a parameter at a stable value | No | One: jumps at the start |
+| Force Black Dimmer, Force Black Parameters | No | No | Yes, to make a force black by hand instead of using the Force Black cue |
+
+A Profile needs a curve that starts at 0 and ends at Full, otherwise the value jumps. Learn more in [Param Profile](#Param-Profile).
+
 A Curve creation or editing will open the **Curve Editor** popup.
 
 `r create_image_tag("07.Library", "Curve-Editor")`
@@ -575,7 +647,7 @@ The Name box is to write a name for the curve.
 
 The Steps box is to set the amount of steps to split the curve. 
 
-👉 Curve Steps are used for **Effect** building: when the effect time is assigned by using BPMs (Beats Per Minute), the beats will be counted based on the Curve's Steps. For example a Step Curve is based on 2 steps, one for the ON andone for the OFF value.
+👉 Curve Steps are used for **Effect** building: when the effect time is assigned by using BPMs (Beats Per Minute), the beats will be counted based on the Curve's Steps. For example a Step Curve is based on 2 steps, one for the ON and one for the OFF value.
 
 Tap Apply to store the Curve or Cancel to discard it.
 
@@ -667,6 +739,16 @@ The following Settings affect the Pattern:
 > - if UP is set to 1, fixture 1 will have to complete its full cycle before fixture 2 will begin,
 > - if UP is set to 2, fixture 1 and 2 will split the cycle before the next two fixtures start.
 
+-   **Neg / Pos** - Reverses the pattern, or sets it back to its normal direction.
+
+-   **Pattern Spread By Step** - Sets the offset as a fixed step from one fixture to the next, instead of a percentage divided between all the fixtures.
+
+-   **Time Spread By Step** - Sets the time difference as a fixed step in seconds from one fixture to the next, instead of a total range.
+
+-   **Randomize Fixtures** - Shuffles the order of the fixtures in the pattern.
+
+👉 These options are available in the Advanced Effect Editor when a Pattern is selected.
+
 **Primitive Settings**
 
 Some Effect Settings apply only to the Primitive, so they are called Primitive Settings.
@@ -687,7 +769,19 @@ The following Settings affect the Primitive:
 
 -   **Swing {Up} {Center} {Down}** - The keys to set the Swing at 0%, -50%, -100%.
     
-> If the Base value of tilt is 50% (0°) and the **Swing** is **Center (-50%)**, tilt would split center with a sine wave primitive assigned to it. **Up (0%)** would send the tilt from strait down to full out into the audience. **Down (-100%)** would send the tilt from strait down to full up upstage.
+> If the Base value of tilt is 50% (0°) and the **Swing** is **Center (-50%)**, tilt would split center with a sine wave primitive assigned to it. **Up (0%)** would send the tilt from straight down to full out into the audience. **Down (-100%)** would send the tilt from straight down to full up upstage.
+
+-   **Flip** - Turns the curve upside down.
+
+-   **Use Size/Base** - Toggles the sliders between Size, Base and Swing, and Start Value and End Value. Both ways edit the same effect.
+
+-   **Size Spread By Step** - Sets the size difference as a fixed step from one fixture to the next, instead of a total range.
+
+👉 Flip and Size Spread By Step are available in the Advanced Effect Editor when a Primitive is selected.
+
+> **Example 1, each fixture a little slower:** in the Advanced Effect Editor select the Pattern, enable {Time Spread By Step} and set the Time Spread Step to 0.5 seconds. Each fixture runs 0.5 seconds slower than the previous one, for any number of fixtures.
+
+> **Example 2, a dimmer effect between 30% and 80%:** select the Primitive of the dimmer, turn off {Use Size/Base}, and set the Start Value to 30% and the End Value to 80%.
 
 **Effect Time**
 
@@ -783,17 +877,17 @@ Pre-Built Effect are divided by Parameter Banks and they can be assigned to any 
   
   6. **Tilt Mirror** Tilt fades up and down with a sine curve, 20% size and mirrored 100% spread.
   
-  7. **Circle** Fixtures move in circle shape clockward around the base point.
+  7. **Circle** Fixtures move in circle shape clockwise around the base point.
   
-  8. **Circle Invert** Fixtures move in circle shape counter-clockward around the base point.
+  8. **Circle Invert** Fixtures move in circle shape counter-clockwise around the base point.
   
-  9. **Eight** Fixtures move in eight shape clockward around the base point.
+  9. **Eight** Fixtures move in eight shape clockwise around the base point.
   
-  10. **Eight Invert** Fixtures move in eight shape counter-clockward around the base point.
+  10. **Eight Invert** Fixtures move in eight shape counter-clockwise around the base point.
   
-  11. **Square** Fixtures move in square shape clockward around the base point.
+  11. **Square** Fixtures move in square shape clockwise around the base point.
   
-  12. **Square Invert** Fixtures move in square shape counter-clockward around the base point.
+  12. **Square Invert** Fixtures move in square shape counter-clockwise around the base point.
     
   👉 Circle, Eight and Square Effect will be more precise if working on virtual XYZ parameters, based on a correct fixture calibration. If no calibration data exists, they will be applied to Pan and Tilt.
   
@@ -859,17 +953,17 @@ Pre-Built Effect are divided by Parameter Banks and they can be assigned to any 
   
   2. **Gobo Rot** Gobo Rotation fades between both directions with a saw tooth curve and linear 0% spread. If more Gobo Wheels are available, the target wheel needs to be defined in the popup.
   
-  3. **Gobo Rot CW** Gobo Rotation Speed fades in clockward direction with a fade out curve and linear 0% spread.
+  3. **Gobo Rot CW** Gobo Rotation Speed fades in clockwise direction with a fade out curve and linear 0% spread.
   
-  4. **Gobo Rot CCW** Gobo Rotation Speed fades in counter-clockward direction with a fade in curve and linear 0% spread.
+  4. **Gobo Rot CCW** Gobo Rotation Speed fades in counter-clockwise direction with a fade in curve and linear 0% spread.
   
   5. **Animation Open** Animation Wheel jumps from its current value to the Open value with a step curve and linear 0% spread. If more Animation Wheels are available, the target wheel needs to be defined in the popup.
   
   6. **Animation Rot** Animation Rotation fades between both directions with a saw tooth curve and linear 0% spread. If more Animation Wheels are available, the target wheel needs to be defined in the popup.
   
-  7. **Animation Rot CW** Animation Rotation Speed fades in clockward direction with a fade out curve and linear 0% spread.
+  7. **Animation Rot CW** Animation Rotation Speed fades in clockwise direction with a fade out curve and linear 0% spread.
   
-  8. **Animation Rot CCW** Animation Rotation Speed fades in counter-clockward direction with a fade in curve and linear 0% spread.
+  8. **Animation Rot CCW** Animation Rotation Speed fades in counter-clockwise direction with a fade in curve and linear 0% spread.
   
   9. **Gobo Index** Gobo Index fades up and down making the frame spinning in both directions with a sine curve and a linear 0% spread.
   
@@ -949,7 +1043,7 @@ To create a **Smart Effect**:
     
 5.  Tap on the desired Primitive - The Function shown on the Primitive will be loaded with a default linear Pattern.
     
-6.  The Pattern may be changed by by tapping any of the following: 
+6.  The Pattern may be changed by tapping any of the following: 
     
   - / Fixtures move in a positive direction across the selection. 
 
@@ -1037,7 +1131,7 @@ After programming an Effect, close the editor by tapping the Red X in the upper 
     
  - Pattern Size, Rate, and Base may be spread to create randomized looking effects.
     
- - Repeat allows to set the number of times each Effect Event repeats before moving on the the next Effects Event, when they are on the same Effect Track.
+ - Repeat allows to set the number of times each Effect Event repeats before moving on to the next Effects Event, when they are on the same Effect Track.
 
  - Only a fixture selection is needed before entering the editor. Parameters are selected on the effect editor using the {Filter} and {Choose Parameter} keys.
 
@@ -1127,7 +1221,7 @@ Copies the Effect Event settings to a new parameter, this will synchronize the e
 
 **Release a parameter from an effect**:
 
-Effect Parameters may be released using Edit Cue or Update pop-up.
+Effect Parameters may be released using Edit Cue or Update popup.
 
 -   **Edit Cue**
 
@@ -1143,7 +1237,7 @@ Effect Parameters may be released using Edit Cue or Update pop-up.
     
 5.  Tap {Release} on the Effects Toolbar - Parameters will disappear from the Effect Editor - stage values will be returned to their recorded base values or home values if they had no programmed base values.
     
-6.  Press \[UPDATE] to complete the edit and restore control to the source controller.
+6.  Press \[UPDATE] to complete the edit and restore control to the source playback.
 
 -   **Update** 
 
@@ -1151,7 +1245,7 @@ Effect Parameters may be released using Edit Cue or Update pop-up.
     
 1.  Select the fixtures requiring parameters to be released.
     
-2.  Press the the parameter's push wheel, or tap the wheel display above the wheel, to select the parameter.
+2.  Press the parameter's push wheel, or tap the wheel display above the wheel, to select the parameter.
     
 3.  Press \[VIBE] + \[EFFECT] - opens Advanced Editor.
     
@@ -1217,7 +1311,7 @@ To create a **Library Effect**:
 
 Once an effect has been created, it may be directly stored in cues and scenes or saved in **Effect Libraries** for future use.
 
-- Effect Libraries are stored like any other Library and they have a specific Effect Library Softkey view to recall them.
+- Effect Libraries are stored like any other Library and they have a specific Effect Library SK view to recall them.
 
 - By Default Effect Libraries are "Parameter Specific" with disabled Reference, Timing and Base, and they filter and store all parameter types.
 
@@ -1227,7 +1321,7 @@ Once an effect has been created, it may be directly stored in cues and scenes or
 
 - Effect Libraries have the option to **Include Base** (or Exclude) the base values. The include base is useful when effects must start from an absolute value.
 
-👉 An Effect Library without Include Base, when triggered in the Editor from the softkey will use the current param values as a base. When the effect is stored into a Scene or a Cue, the parameter values will be stored too and will be used as base values when the Scene or Cue is triggered.
+👉 An Effect Library without Include Base, when triggered in the Editor from the SK will use the current param values as a base. When the effect is stored into a Scene or a Cue, the parameter values will be stored too and will be used as base values when the Scene or Cue is triggered.
 
 - Effect Libraries have the option to **Randomize** the selection order. When randomize is enabled, every time the library is applied in the Editor it changes the fixtures' selection order. Once the effect is stored into a Scene or a Cue, the selection order is kept as it was when storing.
 

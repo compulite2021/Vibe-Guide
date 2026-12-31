@@ -147,7 +147,7 @@ In order to create a device in the fixture builder, prepare the following in adv
 
 6.	DMX chart (for each mode)
 
-👉 Before starting a new device building, check if there is a device that matches the fixture first through the advanced search tool, or find the next best match to edit it, or eventually a GDTF file to import and edit.
+👉 Before starting a new device building, check if there is a device that matches the fixture first through the [Advanced Search](#Advanced-Search), or find the next best match to edit it, or eventually a GDTF file to import and edit.
 
 **Device Validation**
 
@@ -188,6 +188,22 @@ These button are context sensitive, the function is changing depending on the cu
 -	**<--- (BACK)** - Go back to the previous view. 
 
 👉 When tapping {BACK} the changes will be temporarily saved. If the changes need to be permanently saved, click on the {STORE}, otherwise when selecting a different device the changes will be discarded.
+
+### Advanced Search {#Advanced-Search}
+
+Use {Advanced Search} in the Fixture Builder Home Screen to find a device by its DMX chart, when the name is not known or when a similar device can be used as a starting point.
+
+1. Type a part of the name, if it is known.
+
+2. Type the number of **DMX channels** of the mode. This makes the search faster.
+
+3. Tap the parameters in the same order as in the DMX chart. They are added to the **Parameters Order** list. Tap a parameter in the list to remove it.
+
+4. Tap {Add Blank} for a channel that can be any parameter.
+
+5. Tap a device in the results to open it.
+
+> A fixture has 8 channels, starting with Dimmer, Shutter, an unknown function, then Red. Type 8 channels and add Dimmer, Shutter, {Add Blank}, Red.
 
 ### Create Device
 
@@ -331,7 +347,7 @@ Press {ADD} to add a new filter.
 
 A new added filter must have a brand and a color, the rest is optional.
 
-- **Color** – The color will be written as a Hex color, and the color will be shown on the write of the edit boxes for an easy preview of the color.
+- **Color** – The color will be written as a Hex color, and the color will be shown on the right of the edit boxes for an easy preview of the color.
 
 - **Name** – The name of the filter, will be shown in the Smart Screen next to the wheel slot.
 
@@ -449,6 +465,8 @@ Select the parameters from the parameter list on the left side and tap
 
     - If no parameter on the list fits good enough, use the parameter "User Defined". If using "User Defined", it is highly recommended to change the parameter name, to tell what it actually does. 
   
+👉 Hold the Shift key and tap to select several parameters in the parameter table.
+
 - **{EDIT}** to enter the parameter definitions of the selected parameter.
 
 - **{CLONE}** to add a new parameter as a duplicate of an existing parameter.
@@ -514,6 +532,8 @@ This operation will reset several changes that may have been done made to fit th
 - **Start / Finish** – The DMX range of the step. There must be no overlap in this range with another step's DMX Range.
 
 👉 Use **Import** to copy the parameter steps of another parameter in the system, this will delete existing steps.
+
+- **Value format** – The keys on the right set how the Start and Finish values are shown and typed: {%}, {Decimal}, {Hex}, {8-Bit}, {16-Bit}, {24-Bit}. Choose the one used in the DMX chart of the fixture, usually 8-Bit (0 ⟶ 255).
 
 - **Build Steps** – open the Build Steps popup for an easy creation of multiple steps with the same structure.
 
@@ -583,6 +603,18 @@ Take care on pickers editing as it will directly affect the Smart Screen feature
 
 Vibe Smart Screen allows controlling any fixture of any brand exactly in the same way, based on the available functionality of the parameters, through the use of the Smart Pickers, therefore they must be configured accurately and precisely.
 
+#### Command Table Keys {#Command-Table-Keys}
+
+Every picker has a table of commands. These keys work in the same way in all of them:
+
+| Key | What it does |
+|:----------------|:------------------------------------------------|
+| {ADD} | Creates a new command |
+| {EDIT} | Changes the selected command |
+| {CLONE} | Duplicates the selected command |
+| {DELETE} | Removes the selected command |
+| {IMPORT} | Takes the commands from a different device |
+
 #### Shutter Picker
 
 `r create_image_tag("14.FixtureBuilder", "FB-Picker-Shutter")`
@@ -597,15 +629,7 @@ The **Shutter Picker** control table shows rows with all the commands that will 
 
 - After writing a range, press {Update Range} to apply the changes.
 
-{ADD} may be used to create a new command.
-
-{EDIT} may be used to change the command.
-
-{CLONE} may be used to duplicate the command.
-
-{DELETE} may be used to remove the command.
-
-{IMPORT} may be used to take the commands from a different device.
+The commands are added and changed with the [Command Table Keys](#Command-Table-Keys).
 
 Press {EDIT} to open the **Edit Shutter Command** popup.
 
@@ -679,15 +703,7 @@ It will affect how RGB parameter values are translated to vHSI and viceversa.
 
 The **Frost Picker** control table shows rows with all the commands that will be affected by the Smart Screen Frost Picker, their DMX values and their properties.
 
-{ADD} may be used to create a new command.
-
-{EDIT} may be used to change the command.
-
-{CLONE} may be used to duplicate the command.
-
-{DELETE} may be used to remove the command.
-
-{IMPORT} may be used to take the commands from a different device.
+The commands are added and changed with the [Command Table Keys](#Command-Table-Keys).
 
 Press {EDIT} to open the **Edit Frost Command** popup.
 
@@ -715,15 +731,7 @@ Pressing Back (<--) will discard the changes made to this command.
 
 The **Iris Picker** control table shows rows with all the commands that will be affected by the Smart Screen Iris Picker, their DMX values and their properties.
 
-{ADD} may be used to create a new command.
-
-{EDIT} may be used to change the command.
-
-{CLONE} may be used to duplicate the command.
-
-{DELETE} may be used to remove the command.
-
-{IMPORT} may be used to take the commands from a different device.
+The commands are added and changed with the [Command Table Keys](#Command-Table-Keys).
 
 Press {EDIT} to open the **Edit Iris Command** popup.
 
@@ -751,15 +759,7 @@ Pressing Back (<--) will discard the changes made to this command.
 
 The **Zoom Picker** control table shows rows with all the commands that will be affected by the Smart Screen Zoom Picker, their DMX values and their properties.
 
-{ADD} may be used to create a new command.
-
-{EDIT} may be used to change the command.
-
-{CLONE} may be used to duplicate the command.
-
-{DELETE} may be used to remove the command.
-
-{IMPORT} may be used to take the commands from a different device.
+The commands are added and changed with the [Command Table Keys](#Command-Table-Keys).
 
 Press {EDIT} to open the **Edit Zoom Command** popup.
 
@@ -787,15 +787,7 @@ Pressing Back (<--) will discard the changes made to this command.
 
 The **Focus Picker** control table shows rows with all the commands that will be affected by the Smart Screen Focus Picker, their DMX values and their properties.
 
-{ADD} may be used to create a new command.
-
-{EDIT} may be used to change the command.
-
-{CLONE} may be used to duplicate the command.
-
-{DELETE} may be used to remove the command.
-
-{IMPORT} may be used to take the commands from a different device.
+The commands are added and changed with the [Command Table Keys](#Command-Table-Keys).
 
 Press {EDIT} to open the **Edit Focus Command** popup.
 
@@ -861,7 +853,7 @@ The top list defines the **Wheel Mode** according to the range of the DMX range.
 
   If there are multiple ranges pointing to the same mode, they will have the same commands available.
 
-👉 Some DMX Chart just give the commands one after another, in that case group them as it appears to be more sensed. 
+👉 Some DMX Chart just give the commands one after another, in that case group them in the way that makes most sense. 
 
 The bottom list defines the **Frame Modes** for frame commands. 
 
@@ -936,15 +928,7 @@ The **Blade Picker** control table shows rows with all the commands that will be
 
 - Pressing a command will show on the image what blade it is controlling.
 
-{ADD} may be used to create a new command.
-
-{EDIT} may be used to change the command.
-
-{CLONE} may be used to duplicate the command.
-
-{DELETE} may be used to remove the command.
-
-{IMPORT} may be used to take the commands from a different device.
+The commands are added and changed with the [Command Table Keys](#Command-Table-Keys).
 
 Press {EDIT} to open the **Edit Blade Command** popup.
 
@@ -1010,10 +994,72 @@ The DMX Chart usually just reports the command, so split it into Group and Name 
    
 👉 To save time it is also possible to create one full command and then clone it, or to import a command from a different device.
 
-- {CLONE} may be used to duplicate the command.
+Learn more in [Command Table Keys](#Command-Table-Keys).
 
-- {IMPORT} may be used to take the commands from a different device.
 
+### Examples {#Device-Examples}
+
+These examples show how to read a DMX chart and which parameters to add. The charts are the ones of the Compulite Device Library. Always check the chart in the manual of the fixture.
+
+**Simple LED PAR, 8 channels**
+
+| Channel | In the DMX chart | Parameter | Notes |
+|:-----|:----------------|:----------------|:------------------------|
+| 1 | Dimmer | Dimmer | |
+| 2 | Strobe | Shutter | Add the steps and the commands in the Shutter Picker |
+| 3 - 4 | Programs | Macro | Name the steps as in the chart |
+| 5 - 8 | Red, Green, Blue, White | Red, Green, Blue, White | One parameter for each color |
+
+1. Tap {ADD}, choose the manufacturer and type the name.
+
+2. Add a mode with 8 channels and tap {EDIT}.
+
+3. Add the parameters of the table, in the same order.
+
+4. Edit Shutter and Macro, and add their steps with the Start and Finish values of the chart.
+
+5. Open the Shutter Picker and add the commands, for example Open and Strobe.
+
+6. Tap {STORE}.
+
+7. Patch one fixture and check each parameter in the Smart Screen.
+
+**Moving head Beam without color mixing, 18 channels** (DTS Raptor)
+
+| Channel | Parameter | Notes |
+|:--------|:------------------------|:------------------------------------|
+| 1 - 2, 3 - 4 | Pan, Tilt | 16-Bit: two channels for one parameter |
+| 5, 6 | Movement speed, Movement macro | |
+| 7, 8 | Dimmer, Shutter | Commands in the Shutter Picker |
+| 9, 10 | Color wheel, Color wheel function | No color mixing: the colors are the slots of the wheel |
+| 11, 12 | Gobo wheel, Gobo shake | The gobos are the slots of the wheel |
+| 13 | Frost | Commands in the Frost Picker |
+| 14 | Second color wheel | |
+| 15, 16 | Prism, Prism rotation | |
+| 17 | Focus | |
+| 18 | Reset | Commands in the Control Picker |
+
+The work is mostly in the wheels: create the **Device Wheels** with their colors and gobos first, then add the commands in the Wheel Picker.
+
+**Moving head with complete functions, 54 channels** (Robe Forte)
+
+| Channel | Parameter | Notes |
+|:--------|:------------------------|:------------------------------------|
+| 1 - 2, 3 - 4, 5 | Pan, Tilt, Movement speed | Pan and Tilt are 16-Bit |
+| 6 - 9 | Special functions, LED frequency, Light intensity setting | User Defined parameters: name them as in the chart |
+| 10 - 11, 12 - 13 | Two color wheels | 16-Bit |
+| 14 - 19 | Cyan, Magenta, Yellow, Color temperature, Color correction, Color presets | Color mixing |
+| 20 - 22 | Effects speed, Color function, Time of the effects | |
+| 23 - 25 | Animation wheel | |
+| 26 - 28, 29 - 31 | Two gobo wheels, each with its rotation | The rotation is 16-Bit |
+| 32 - 35 | Two prisms, each with its rotation | |
+| 36, 37 - 38 | Frost, Iris | Iris is 16-Bit |
+| 39 - 40, 41 - 42 | Zoom, Focus | 16-Bit |
+| 43 | Blade package rotation | |
+| 44 - 51 | Four blades, each with Depth and Angle | Blade System: Orthogonal Single Point Shutters |
+| 52, 53 - 54 | Shutter, Dimmer | Dimmer is 16-Bit |
+
+For a device like this, import a similar one and change it: it is faster than starting from an empty device.
 
 ### Media Picker
 

@@ -3,7 +3,7 @@
 
 👉 Store Vibe **Scenes & Cues** with stage looks and sequences, timed or automatic, to play the show.
 
-This chapter deals with storing fixtures, parameters, libraries and times into objects to playback with the controllers: Qlists and Cues, Scenes and Submasters.
+This chapter deals with storing fixtures, parameters, libraries and times into objects to play back with the controllers: Qlists and Cues, Scenes and Submasters.
 
 **Chapter index:**
 
@@ -111,8 +111,6 @@ To open the Store Options popup, two methods are available:
 -   **Additional**
 
 	- {DMX In} Takes a snapshot of incoming DMX and attaches it to the cue.
-
-	- {Force Black} When it is not desirable to see values move from one cue state to another, Force Black may be used to save programming time. In a cue tagged as Force Black, the dimmer parameter is first "forced" to Black Out, parameters then move in black, then the dimmer parameter is faded up again. The total speed of a Force Black operation is relative to the overall cue time.
     
 -   **Filtering**
 
@@ -126,13 +124,13 @@ To open the Store Options popup, two methods are available:
 
 	- {Cue Only} Inserted cues will not affect the look of cues following them.
     
--   **Look Ahead**
-
-	- Unlike having to Look Ahead automatically preposition all dark parameters for all cues in a Qlist, a cue tagged in **Cue Store Options** as {Look Ahead} will preposition dark parameters for just that specific cue.
-    
 -   **Force Black**
 
-	-  Tagging a cue as {Force Black} in **Cue Store Options**, is the same as setting the cue as {Force Black} in {Cue settings}.
+	- {Force Black} Stores the cue as a Force Black cue. The key is in the Additional group. See [Move in Dark](#Move-in-Dark).
+    
+-   **Look Ahead**
+
+	- {Look Ahead} Turns on Look Ahead only for this cue, also if it is off in the Qlist. See [Move in Dark](#Move-in-Dark).
 
 ### Edit & Update
 
@@ -142,7 +140,7 @@ To open the Store Options popup, two methods are available:
     
 2.  Modify the parameters in the Editor as required.
     
-3. Press \[UPDATE] to complete the edit and restore control to the source controller.
+3. Press \[UPDATE] to complete the edit and restore control to the source playback.
     
 👉 This method may be used in \[BLIND] and unlike live, fixtures may be released from the source cue. 
 Effects may also be edited.
@@ -151,9 +149,9 @@ Effects may also be edited.
 
 1.  Make a change to parameter value outputting to the stage.
     
-2.  Press \[QLIST] \[#] (if not not on the Master Controller) \[CUE] \[#] \[STORE].
+2.  Press \[QLIST] \[#] (if not on the Master Controller) \[CUE] \[#] \[STORE].
     
-3.  If the cue exits, the **Cue Exists popup** will appear with options for {Cancel, Update, Overwrite, Release}. 
+3.  If the cue exists, the **Cue Exists popup** will appear with options for {Cancel, Update, Overwrite, Release}. 
 
 `r create_image_tag("08.Cue", "Cue-Exists")`
 
@@ -162,6 +160,14 @@ Effects may also be edited.
 -   Tap {Update} to merge the Editor into the selected cue. 
 
 -   Tap {Release} to remove the selected fixtures from the cue.
+
+-   Tap {Cancel} to leave the cue as it is.
+
+| Cue 1 has fixtures 1 ⟶ 4, the Editor has fixtures 4 + 5 | Cue 1 after the choice |
+|:--------------------------------------------|:--------------------------------------------|
+| {Update} | Fixtures 1 ⟶ 5. Fixture 4 has the new values |
+| {Overwrite} | Fixtures 4 + 5 only |
+| {Release} | Fixtures 1 ⟶ 3 |
    
 **Cue Settings popup**
 
@@ -203,9 +209,11 @@ Cue Settings popup is used for changing Text, Cue Time, Cue Link and Loop, Cue R
 
 - {Master Controller} - Updates will only be made to the active cue on the controller assigned to the Master Controller.
 
-- {Last Activated Controller} - Updates will be made to the last controller that asserter priority.
+- {Last Activated Controller} - Updates will be made to the last playback that asserted priority.
 
-- {Grab All} - All Active Controllers will be shown in a list and the user must select the destination of the updates.
+- {Grab All Cues} - All Active Controllers will be shown in a list and the user must select the destination of the updates. This key is disabled when {Master Controller} is on.
+
+- {Update All Libs} - Selects all the libraries in the Library column. When it is off, the libraries to update are selected one by one.
 
 4. Selected cues and libraries may be freely deselected in the Update popup.
 
@@ -234,6 +242,14 @@ Cue Settings popup is used for changing Text, Cue Time, Cue Link and Loop, Cue R
 - If {Don't Store} is selected, no new parameter values will be updated.
     
 8. Tap Apply or press \[ENTER] to close the popup and complete the Update.
+
+**Other keys of the Update popup**
+
+| Key | What it does |
+|:------------------------|:------------------------------------------------------------------|
+| {Copy New Delta} | Copies only the changes made in the Editor, to paste them to other cues. The name of the key changes to "Delta Copied". See [Copy / Paste](#Copy-Paste) |
+| {Save Defaults} | Saves the current options. The popup opens with them the next time |
+| {Restore Defaults} | Returns to the saved options |
 
 ### Delete
 
@@ -357,7 +373,7 @@ The LOAD command grabs all the param values stored in a Scene or a Cue and loads
 
 **Load** is loading to the Editor only the parameters' hard values from the Scene or Cue.
 
-**Load State** is loading to the Editor all the parameters' hard values and tracked values from the Scene or Cue.
+**Load State** is loading to the Editor all the parameters' hard values and tracked values from the Cue. Scenes have no tracked values.
 
 👉 When a Scene or a Cue is loaded to the Editor, all the fixtures that have data are automatically selected.
 
@@ -368,10 +384,6 @@ The LOAD command grabs all the param values stored in a Scene or a Cue and loads
 **Load a Cue's hard values to the Editor**
 
 -   \[CUE] \[#] \[LOAD]
-
-**Load a Scene's hard and tracked values to the Editor**
-
--   \[SCENE] \[#] \[LOAD STATE]
 
 **Load a Cue's hard and tracked values to the Editor**
 
@@ -403,6 +415,16 @@ The LOAD command grabs all the param values stored in a Scene or a Cue and loads
 
 One or more scenes can be selected from the Scene column, in order to change the SK color settings and to assign a Time-In and Text.
 
+**If the scene already exists**
+
+Storing to a scene that already exists opens the Scene Exists popup:
+
+  - {Cancel} - The scene does not change.
+
+  - {Update} - Adds the content of the Editor to the scene.
+
+  - {Overwrite} - Replaces the scene with the content of the Editor.
+
 ### Scene Time
 
 \[SCENE] \[#] \[TIME] opens the Scene Time popup.
@@ -425,12 +447,8 @@ When a fixture is programmed in a Home Scene it will take preference over its ho
     
 2.  Press \[SCENE] \[HOME] \[STORE] - fixtures will now use the Home Scene values when released.
     
-**Update Home Scene**
+👉 To change the Home Scene, set the new values in the Editor and press \[SCENE] \[HOME] \[STORE] again.
 
-1.  Program fixtures in the editor to values that will work best as home values.
-    
-2.  Press \[SCENE] \[HOME] \[UPDATE] - fixtures will now use the Home Scene values when released.
-    
 **Delete Home Scene**
 
 1.  Press \[SCENE] \[HOME] \[DELETE] - Home values will return to the device profile's home values.
@@ -469,7 +487,7 @@ When a fixture is programmed in a Home Scene it will take preference over its ho
 
 **Exam Lowlight Scene**
 
-1.  Press \[SCENE] \[L.LIGHT] \[EXAM] - Highlight Scene values will be visualized in the Exam view or popup.
+1.  Press \[SCENE] \[L.LIGHT] \[EXAM] - Lowlight Scene values will be visualized in the Exam view or popup.
 
 
 ## Submasters {#Submasters}
@@ -551,9 +569,9 @@ Groupmasters work exactly like Submasters, but they are stored using existing Gr
 
 3.  The top controller button will turn light blue to indicate that it is now a Group Groupmaster.
     
-**Assign a Group to a Slider Controller using Group softkeys**
+**Assign a Group to a Slider Controller using Group SKs**
 
-1.  Press a {GROUP} softkey and press \[HERE] to any button of the destination slider controller.
+1.  Press a {GROUP} SK and press \[HERE] to any button of the destination slider controller.
     
 2.  The first available Scene is stored as a Groupmaster.
     
@@ -573,7 +591,7 @@ Groupmasters work exactly like Submasters, but they are stored using existing Gr
 
 -   Cues contain a single "Look" of editor values.
 
--   Single Cues can be assigned to Controllers and it will not playback the rest of the Qlist.
+-   Single Cues can be assigned to Controllers and it will not play back the rest of the Qlist.
 
 -   Cues may be assigned Time In, Time Out, Delay In, Delay Out, Look Ahead, Wait, Follow.
 
@@ -586,6 +604,21 @@ Groupmasters work exactly like Submasters, but they are stored using existing Gr
 `r create_image_tag("08.Cue", "Cue-Settings")`
 
 One or more Qlists and Cues can be selected from the columns, in order to change their settings, time and properties.
+
+**Renumber cues**
+
+1. Select the cues in the Cue Settings popup and tap {Re-number}.
+
+2. Type the new number of the first cue.
+
+3. Choose how to number the other cues:
+
+| Option | Cues 1, 2, 5, renumbered from 10 | If a new number is already used |
+|:------------------------|:------------------------|:----------------------------------|
+| {Keep Existing Offset} | 10, 11, 14 | Nothing changes, and a message is shown |
+| {Custom Spacing}, for example 5 | 10, 15, 20 | <span style="color:Red">The existing cue is overwritten</span> |
+
+👉 If the change would delete a Link or a Loop, a popup asks first.
 
 ### Cue Time
 
@@ -623,7 +656,7 @@ The Cue Time popup is used to set the timing properties of the Cue:
 
 1. Press \[CUE] \[#]
 
-2. Press \[TIME], the Time pop-up will appear.
+2. Press \[TIME], the Time popup will appear.
 
 3. Press \[TIME] again and the display will advance to {Time In}.
 
@@ -638,6 +671,22 @@ The Cue Time popup is used to set the timing properties of the Cue:
 Alternatively times can be directly entered on the Cue Time popup by tapping the desired time field and making a keypad entry or turning the virtual wheel.
 
 <span style="color:Red">Out times only apply to dimmer parameters.</span>
+
+**Match Times**
+
+{Match Times} makes the Out time equal to the In time:
+
+  - If {Time In} or {Time Out} is selected, the Time In value is copied to Time Out.
+
+  - If {Delay In} or {Delay Out} is selected, the Delay In value is copied to Delay Out.
+
+**Try a time without storing it**
+
+1. Press \[CUE] \[#] \[TIME] and set the time.
+
+2. Tap {GOTO} instead of Apply.
+
+The cue is loaded on the Master Controller and fades in the time that was set. The time stored in the cue does not change.
 
 **Wait and Follow Times**
 
@@ -685,6 +734,22 @@ The time cells' background is Blue, Red or White according to the Editor state o
 
 `r create_image_tag("08.Cue", "Param-Time")`
 
+| Key | What it does |
+|:------------------------|:------------------------------------------------------------------|
+| Bank keys | Show only the parameters of the selected banks |
+| {Select All} / {De Select All} | Selects or deselects all the visible parameters |
+| {Restore Time In} | Discards the changes made to the Time In of the selected cells since the popup was opened |
+| {Restore Delay In} | The same, for the Delay In |
+| {Restore Time} | The same, for both times |
+| {Release} (above each wheel) | Removes the parameter time or delay. The parameter follows the Cue Time again |
+| {Delta} / {Fan} | Choose if the wheel gives the same change to all the fixtures, or spreads the time between them |
+| {\-\>} {\<\-} {\<\-\-\-\-\>} {\-\-\>\<\-\-} | Direction of the fan: first to last, last to first, center to sides, sides to center |
+| {Blocks of} / {Sub Blocks} | Divide the fan into groups of fixtures |
+
+> **Example:** the position of 8 fixtures should start one fixture after the other. Select the fixtures and press \[TIME], tap the Pan and Tilt headers, tap the Delay-In wheel, tap {Fan} and {\-\>}, and turn the wheel. The first fixture starts immediately and the last one has the longest delay.
+
+👉 {Restore} goes back to the time that was stored. {Release} removes the time.
+
 **Assign Parameter Time during Cue Creation**
 
 1.  Set fixture parameter values in the Editor.
@@ -697,7 +762,7 @@ The time cells' background is Blue, Red or White according to the Editor state o
 
   - Parameter view may be filtered by banks. 
 
-  - Fixtures may be selected and detected freely in the popup. 
+  - Fixtures may be selected and deselected freely in the popup. 
 
   - Toggling the parameter header will reselect all fixtures.
     
@@ -717,7 +782,7 @@ The time cells' background is Blue, Red or White according to the Editor state o
     
 2.  Press \[TIME] - The Time popup will open.
     
-3.  Toggle on/of the parameters that require Parameter Time.
+3.  Toggle on/off the parameters that require Parameter Time.
     
 4.   Set the parameter time for the selected fixtures directly using the keypad, or by using the virtual or physical time wheels.
     
@@ -735,7 +800,7 @@ The time cells' background is Blue, Red or White according to the Editor state o
     
 3.  Press \[TIME] - The Time popup will open.
     
-4.  Toggle on/of the parameters that require Parameter Time. 
+4.  Toggle on/off the parameters that require Parameter Time. 
     
 5.  Set the parameter time for the selected fixtures directly using the keypad, or by using the virtual or physical time wheels.
     
@@ -749,7 +814,7 @@ The time cells' background is Blue, Red or White according to the Editor state o
     
 3.  Press \[TIME] - The Time popup opens.
     
-4.  If they were not already selected, toggle on/of the parameters that require Parameter Time to be released. 
+4.  If they were not already selected, toggle on/off the parameters that require Parameter Time to be released. 
 
 5.  Press either the {Release} key over the Time-In wheel or the {Release} over the Delay-In wheel.
     
@@ -761,9 +826,9 @@ The time cells' background is Blue, Red or White according to the Editor state o
 
 1.  Select fixtures that are active on the stage - Specific parameters may be selected before pressing \[TIME].
     
-2.  Press \[TIME] - The Time pop-up will open.
+2.  Press \[TIME] - The Time popup will open.
     
-3.  Toggle on/of the parameters that require parameter or delay time. 
+3.  Toggle on/off the parameters that require parameter or delay time. 
 
 4.  Tap the Time-In or Delay-In virtual wheel.
     
@@ -787,7 +852,7 @@ The above sequence will also work with \[CUE] \[#] \[EDIT] but step 10 is redund
     
 2. Press \[TIME] - The Time popup will open.
     
-3.  Toggle on/of the parameters that require parameter or delay time. 
+3.  Toggle on/off the parameters that require parameter or delay time. 
 
 4.  Tap the Time-In or Delay-In virtual wheel.
     
@@ -821,47 +886,62 @@ In the picture below there is a fan between 2 and 6 seconds on the Tilt paramete
 
 `r create_image_tag("08.Cue", "Param-Time-sample")`
 
-### Param Profile
+### Param Profile {#Param-Profile}
 
-Profile determine a parameter's behavior during a fade.
+A profile sets **how** a parameter moves during a fade. The fade time says how long the change takes; the profile says what happens along the way. For example, the color can jump at the middle of the fade while the position moves smoothly.
 
-Profiles are always relative to the fade time.
-
-Profile options are available in a popup that is triggered from a button on the toolbar named Profile. This button is valid once there is a valid parameter selection.
-
-Profile examples:
-
-- Linear (default) – on go, the parameter fades in cue time to its new level
-
-- Jump on Start (One) – on go, the parameter jumps to its level
-
-- Jump on End – when the fade is complete, the parameter jumps to its new level
-
-- Jump on 50% (Step) – when the fade reaches 50% of the cue time, the parameter jumps to its new level
-
-Any function from the system functions can be applied as a profile.
-
-**Set a Parameter Profile**
-
-1. Select fixtures
-
-2. Select parameter(s)
-
-3. On the Editor Toolbar tap Profile
-
-4. Popup opens
+Use it when a visible change looks wrong: color wheels passing through other colors, gobos changing in view, or a dimmer that should start gently.
 
 `r create_image_tag("08.Cue", "Param-Profile")`
 
-On the left side there is a list of active parameters in the editor. Colored are the parameters that the settings will be applied to. User can switch a parameter on or off.
+**Common curves**
 
-In the middle there is a list of functions. User may select the desired function as the profile for the parameters.
+| Curve | What the parameter does |
+|---|---|
+| Fade in | Moves evenly from the old value to the new one. This is the normal fade. |
+| One | Jumps to the new value at the start |
+| Jump on 25%, 33%, 66%, 75% | Jumps at that point of the fade time |
+| Step | Jumps at 50% of the fade time |
+| Jump on end | Jumps when the fade ends |
+| Smooth, Smooth Start, Smooth End | Moves gently at both ends, at the start, or at the end |
 
-On the right side there are options that can be changed and explained in the table below.
+In a 10 second cue, Step makes the parameter jump after 5 seconds. If the parameter has its own Param Time, the profile follows that time instead of the cue time.
 
-User may apply the popup with nothing selected on the options or with all the options active.
+<span style="color:Red">**Important:** use curves that start at 0 and end at Full: Fade in, Step, Jump on..., S-Curve, Radnoti, Smooth, Smooth Start, Smooth End. With other curves the value jumps: at the end of the fade if the curve doesn't end at Full (Sine, Saw Tooth, Triangle), or at the start if it doesn't start at 0 (Mirror, Cos). They are meant for effects.</span>
 
-`r create_image_tag("08.Cue", "Param-Profile-apply")`
+**Set a profile**
+
+1. Select the fixtures.
+2. Select the parameters.
+3. Tap {Profile} on the Editor Toolbar. The key is available only when a parameter is selected.
+4. Under **Selected Parameters**, check that the right parameters are highlighted. Tap one to add or remove it.
+5. Under **Curves**, tap a curve. Scroll down the list for more curves, such as One, Smooth and Smooth End.
+6. Under **Settings**, choose where to apply it, or leave all options off.
+7. Tap Apply.
+
+**Where the profile is applied**
+
+| Option | Changes | Does not change |
+|---|---|---|
+| None | The selected fixtures in the Editor. Store or update to keep it. | Stored cues, other fixtures |
+| {Fixture} | The Editor, and the default of the selected fixtures from now on | Stored cues |
+| {Device} | The device definition in this show, for fixtures created later | Stored cues, existing fixtures, the Editor |
+| {Update Stored Cues} | The parameter in **every stored cue and scene** that uses the selected fixtures | Fixture and device defaults, the Editor |
+
+Options can be combined.
+
+<span style="color:Red">**Caution:** {Update Stored Cues} changes the whole show, not only the current cue. It cannot be reversed with \[UNDO], so save the show first.</span>
+
+**Example: make the color jump at 50% in one existing cue**
+
+1. \[CUE] \[#] \[EDIT]
+2. Select the fixtures and their color parameters.
+3. Tap {Profile}, tap **Step**, leave all options off, tap Apply.
+4. Press \[UPDATE].
+
+**Return to a normal fade:** repeat the same steps with the **Fade in** curve.
+
+👉 The popup does not show the profile that is already set.
 
 ### Virtual Param Fade
 
@@ -952,7 +1032,7 @@ Other relevant settings that may affect the behavior of a Qlist can be set to sp
 
 Cue Settings popup can be opened with \[QLIST] \[#] \[CUE] \[#] \[SETTINGS] or by tapping on the Cue name on the left side of the Playback Status box.
 
-### Tracking
+### Tracking {#Tracking}
 
 Vibe uses the **Tracking** philosophy common in most current lighting consoles. In tracking consoles, "Hard Values" (parameter values with stored information) track forward from cue to cue until new hard values are encountered. 
 
@@ -1010,7 +1090,7 @@ In live playback view, cues that are set as Block Cues have a <span style="color
 
 **{Track Cue}** will get the values tracked from the previous cues, modify only the hard values that are stored in it, then track all the values to the following cues.
 
-### Move in Dark
+### Move in Dark {#Move-in-Dark}
 
 There are 2 conditions when a fixture may be wanted to move in dark, with the light not visible, to preposition the parameters without showing the changes until they are completed.
 
@@ -1021,6 +1101,15 @@ In this situation Vibe uses the **Force Black Cue**.
 2. The fixture's Dimmer is OFF, but the parameters are changing in the next cue while the Dimmer is reopening, so the light output is going to make the movements visible. Then the user would like the fixture to preposition the parameters that are going to be different in the next Cue before it starts fading, while the Dimmer is still at 0%.
 
 In this situation Vibe uses the **Look Ahead**.
+
+| | Force Black | Look Ahead |
+|:----------------|:----------------------------------|:----------------------------------|
+| Use it when | The fixture is lit in both cues | The fixture is dark before the cue |
+| What happens | The dimmer goes to zero, the other parameters move, the dimmer goes up again | The parameters move before the cue, while the dimmer is at zero |
+| When it happens | Inside the cue time | At the last cue before the dimmer turns on |
+| Set for one cue | Cue Settings, or Cue Store Options | Cue Store Options |
+| Set for a Qlist | - | Qlist Settings |
+| Set for the system | System Settings, Defaults, Cue Settings | System Settings, Timing |
 
 **Force Black** 
 
@@ -1040,6 +1129,8 @@ The total speed of a Force Black operation is relative to the overall cue time.
     
 3.  Press \[ENTER] or tap Apply to close the popup.
     
+👉 {Force Black} can also be set while storing the cue, in the Cue Store Options.
+
 **Remove a Force Black**
 
 1.  \[QLIST] \[#] (if not on Master Controller) \[CUE] \[#] \[SETTINGS].
@@ -1062,11 +1153,15 @@ Before using Look Ahead, a Look Ahead mask must be created.
 
 The Look Ahead mask tells which spots, or spot parameters, are affected by the Look Ahead feature. If no parameters have been specified in the Look Ahead mask, all the fixtures' parameters will be affected. 
 
-Currently the Look Ahead pre-positioning will happen at the last available opportunity before the dimmer turns on.
+The Look Ahead pre-positioning happens at the last available opportunity before the dimmer turns on.
 
 👉 If in specific cues you want to prevent applying the Look Ahead mask, give dimmers a value of 1%.
 
 <span style="color:Red">Fixtures without physical dimmer parameters should not be included in the Look Ahead Mask.</span>
+
+**Turn on Look Ahead for one cue**
+
+While storing the cue, open the Cue Store Options and enable {Look Ahead}. Only this cue will use it.
 
 **Enable or Disable Look Ahead on all controllers**
 
@@ -1254,7 +1349,7 @@ The Qlist must be released first.
     
 2.  If the proper start cue has been selected, the {Unloop} key will appear.
     
-3.  Tap the {Unloop} key to remove the Link.
+3.  Tap the {Unloop} key to remove the Loop.
     
 4.  Press Enter or tap Apply to complete the operation.
 
@@ -1262,7 +1357,7 @@ The Qlist must be released first.
 ## Chasers {#Chasers}
 
 
-- Chasers are Qlists that playback Cues following the Chaser timing.
+- Chasers are Qlists that play back Cues following the Chaser timing.
 
 - Chasers ignore the Cues' times and run a loop based on the Chaser Time.
 
@@ -1423,7 +1518,7 @@ Qlist Wizard is a feature to combine existing Cues and Scenes stored in a show t
 
 To open the **Qlist Wizard** popup:
 
-1.  Press [QLIST] to start from an empty Qlist or [QLIST] [#] to start from an already existing Qlist.
+1.  Press \[QLIST] to start from an empty Qlist or \[QLIST] \[#] to start from an already existing Qlist.
 
 2.  Tap the WIZARD key on the toolbar to open the Qlist Wizard popup.
 
@@ -1435,6 +1530,22 @@ To open the **Qlist Wizard** popup:
   
   - The box on the right side shows the Qlist that the Wizard will build. 
   
+**Keys of the Qlist Wizard**
+
+| Key | What it does |
+|:------------------------|:------------------------------------------------------------------|
+| {Add Last} | Adds the selected cues at the end of the list, with the next numbers. After cue 5 they become 6, 7, 8 |
+| {Add Keep #} | Adds the selected cues with their original numbers, in number order |
+| {Add Empty Cue} | Adds an empty cue after the selected cue, or at the end of the list if nothing is selected |
+| {Move Up} / {Move Down} | Moves the selected cues in the list |
+| {Remove} | Removes the selected cues from the list |
+| {Clear} | Empties the list |
+| {Default (Track)}, {Cue Only}, {Skip Cue}, {Block} | Sets the tracking of the selected cues. See [Tracking](#Tracking) |
+| {Force Black} | Sets the selected cues as Force Black. See [Move in Dark](#Move-in-Dark) |
+| {Auto Follow} | The selected cues start automatically after the previous cue |
+| {New Qlist Number} | The number of the Qlist that will be stored |
+| {Renumber} | Renumbers the selected cues from the first one, with the increment in the box. Needs at least 2 selected cues |
+
 - Cues may be added in the last position or by keeping their numbering.
 
 - The same Scene or Cue may be added multiple times.

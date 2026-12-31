@@ -40,7 +40,7 @@ The Vibe is an advanced lighting control system designed to simplify programming
 
 -   Position picker with P/T and XYZ Trackpad 
 
--   HSV color picker (Hue, Saturation, Intensity) 
+-   HSI color picker (Hue, Saturation, Intensity) 
 
 -   Wheel picker for Gobo, Prism, Animation and Color wheels 
 
@@ -56,7 +56,7 @@ Where possible picker values are displayed in "Real World" units
 
 -  Strobe in HZ 
 
--  Color in HSV 0-360 degrees 
+-  Color in HSI 0-360 degrees 
 
 -  Zoom in degrees
 
@@ -68,7 +68,7 @@ Some examples are:
 
 -  Virtual Intensity for controlling LED fixtures that do not have a dimmer parameter. 
 
--  Virtual HSV as a common denominator for all color mixing systems of Multi-color fixtures, such as CMY, RGB, RGBA, RGBW, RGBACL, ... 
+-  Virtual HSI as a common denominator for all color mixing systems of Multi-color fixtures, such as CMY, RGB, RGBA, RGBW, RGBACL, ... 
 
 -  Virtual XYZ coordinates for calibration of fixtures that only have physical Pan/Tilt parameters.
     
@@ -76,15 +76,15 @@ Some examples are:
 
 Vibe works in two synchronized color spaces: 
 
--  HSV: Color for all types of fixtures can be set using the Color picker or the HSV parameter wheels. HSV virtual parameters are stored in Cues and Libraries just like physical parameters. Automatically CMY or RGB values (or any color mixing parameter of the fixture) will be displayed, but not directly referenced in cues using virtual HSV.
+-  HSI: Color for all types of fixtures can be set using the Color picker or the HSI parameter wheels. HSI virtual parameters are stored in Cues and Libraries just like physical parameters. Automatically CMY or RGB values (or any color mixing parameter of the fixture) will be displayed, but not directly referenced in cues using virtual HSI.
 
--  Color Mix (RGB, CMY, others): If color values are set by using the real color mixing parameters, physical values are stored in the cue and HSV values will be displayed but not directly referenced.
+-  Color Mix (RGB, CMY, others): If color values are set by using the real color mixing parameters, physical values are stored in the cue and HSI values will be displayed but not directly referenced.
 
 **Position spaces**
 
 Vibe works in two synchronized position spaces: 
 
--  XYV: Position for all types of fixtures can be set using the XYZ Position picker or the XYZ parameter wheels. XYZ virtual parameters are stored in Cues and Libraries just like physical parameters. Automatically Pan and Tilt values will be displayed, but not directly referenced in cues using virtual XYZ.
+-  XYZ: Position for all types of fixtures can be set using the XYZ Position picker or the XYZ parameter wheels. XYZ virtual parameters are stored in Cues and Libraries just like physical parameters. Automatically Pan and Tilt values will be displayed, but not directly referenced in cues using virtual XYZ.
 
 -  Pan/Tilt: If position values are set by using the real focusing parameters, physical values are stored in the cue and XYZ values will be displayed but not directly referenced.
 
@@ -98,14 +98,14 @@ All fixture selections and parameter modifications occur in the **Editor** (also
 
 The HardKeys panel, both virtual and physical, and the Smart Screen, are the most important components used to program the Editor.
 
-The **Live View** shows all values from both the fixtures in the Editor and the output from Controllers (also called Playbacks or Executors on other consoles). 
+The **Live View** shows all values from both the fixtures in the Editor and the output from the Playbacks (called Executors on some other consoles). 
 
-Color coding is used to distinguish between values coming from the controllers and values in the Editor.
+Color coding is used to distinguish between values coming from the playbacks and values in the Editor.
 
 `r create_image_tag("06.Program", "Editor-Color-Coding")`
 
-The Editor priority is always higher than the Playback priority, so any parameter moved in the Editor will overcome the values coming from any controller. 
-Release the parameter or the fixture from the Editor to get back to the controller's output values.
+The Editor priority is always higher than the Playback priority, so any parameter moved in the Editor will overcome the values coming from any playback. 
+Release the parameter or the fixture from the Editor to get back to the playback's output values.
 
 ### HardKeys
 
@@ -141,7 +141,7 @@ Using Compulite Mode the defaults are changed to:
 
 -   Editor is not cleared after a Store.
 
--   After Reset, Editor values mantain their last position instead of returning to home values.
+-   After Reset, Editor values maintain their last position instead of returning to home values.
 
 -   Controllers do not advance to the Cue after a Store.
 
@@ -177,6 +177,10 @@ Vibe has two Blind Editor behaviors:
 
 ### Syntax
 
+👉 All the common sequences are listed by object in their own chapter:
+
+[Key Sequences](#key-sequences)
+
 Vibe uses a hybrid command syntax, called action syntax, that does not need an "enter" command to complete the sequences
 
 For keypad command line driven operations the command completes the sequence, the logic is:
@@ -185,7 +189,7 @@ For keypad command line driven operations the command completes the sequence, th
     
 \[Group 1] \[Full] \[Library 2 (Position) 1] \[Cue 1] \[Store Options] {Red + White} \[Store]
 
-For softkeys and controllers driven operations touching the object completes the sequence, the logic is:
+For SKs and controllers driven operations touching the object completes the sequence, the logic is:
 
 - Source Object, Filter, Command, Options, Destination (Object Completes)
 
@@ -213,90 +217,125 @@ The **Selection Line** is the area where the active fixture selection appears.
 ## Selection {#Selection}
 
 
-In this guide FIXTURE will be the default SET, but any SET (Channel, Spot, Matrix, Server, User Sets) could also be applicable.
+In this guide \[FIXTURE] is the default Set. Any other Set key (Channel, Spot, Matrix, Server, User Sets) works in the same way. Press a Set key twice to make it the default Set.
 
-Default SET is changed by double pressing the appropriate SET key
+Fixtures may also be selected from the Live, the Live Parameter and the Topo views.
 
-Dimmer is implied, but parameter would normally be specified after  \[+ ⟶ -] and before value.
+**Select fixtures**
 
- **\[CE]** will backspace the command line one character at a time. 
+| To do this | Press | Example |
+|:------------------------------|:------------------------------|:------------------------------|
+| Select one fixture | \[FIXTURE] \[#] | \[FIXTURE] \[5] |
+| Select a range | \[FIXTURE] \[#] \[⟶] \[#] | \[FIXTURE] \[1] \[⟶] \[10] |
+| Add or remove fixtures | \[+] \[#] or \[-] \[#] | \[FIXTURE] \[1] \[⟶] \[10] \[-] \[4] |
+| Select fixtures of different Sets | \[SET] \[#] \[FIXTURE] \[#] | |
+| Select a group | \[GROUP] \[#] | \[GROUP] \[2] |
+| Select the next or previous fixture | \[NEXT] / \[PREV] | |
+| Move the whole selection forward or back | \[VIBE] + \[NEXT] / \[PREV] | 1 ⟶ 4 becomes 5 ⟶ 8 |
+| Re-select the last selection | \[FIXTURE] \[.] | |
+| Select all the fixtures in the Editor | \[FIXTURE] \[⟶] | |
 
- **\[Shift CE]** will clear the command line to the beginning and put the system in an idle state.
+👉 With a Group, \[NEXT] / \[PREV] select only the fixtures of the Group.
 
-Fixtures are selected using the **\[FIXTURE]** key on the keypad. 
+👉 With an active selection, \[NEXT] / \[PREV] select only the fixtures of the selection, one by one.
 
-Fixtures on different Sets may be selected using the syntax **\[SET] \[#] \[FIXTURE] \[#]**. 
+👉 A Group keeps the order in which its fixtures were selected. The order is used when the values are fanned.
 
-Fixtures may be stored in Groups and recalled using the **\[GROUP]** key. 
+👉 \[FIXTURE] \[#] also moves the Live View to this fixture. Fixture Jumping must be enabled in the **Behavior** tab of the Live View Settings.
 
-Fixtures may also be interactively selected via the Live, the Live Parameter and the Topo views.
+**Clear, deselect and release**
 
--   **\[+] \[-]** keys are valid with Fixture selections and Groups.
-    
--   **\[FIXTURE]** . (dot) reselects the last selection.
-    
--   **\[FIXTURE]** reselects all fixtures in the Editor.
-    
--   **\[CE]** backspaces the command line one character at a time, but currently will not go back one command at a time.
-    
--   **\[VIBE] + \[CE/CLEAR]** clears the command line.
-    
--   **\[RELEASE]** removes the parameters from the Editor.
+| Key | Selection | Values in the Editor |
+|:------------------------|:------------------------|:------------------------------------------|
+| \[CE] | Deletes the last character of the command line | Not changed |
+| \[VIBE] + \[CE] | Clears the command line | Not changed |
+| \[DESEL] | Deselects all the fixtures | Not changed |
+| \[RELEASE], first press | Not changed | Releases the active parameters of the selected fixtures |
+| \[RELEASE], second press | Not changed | Releases all the other parameters of the selected fixtures |
+| \[RESET] | Not changed | Releases everything |
+| \[VIBE] + \[RESET] | Deselects all the fixtures | Releases everything |
 
-  - First press releases the active parameters (last adjusted) for selected fixtures. 
+👉 Use \[DESEL] to avoid changing the values in the Editor by mistake, or to name an SK with \[TEXT] while fixtures are still in the Editor.
 
-  - Second press releases all remaining parameters for selected fixtures.
-    
--   **\[DESEL]** deselects all fixtures but maintains the values in the Editor. 
+**Set values**
 
-> This function is usually used to protect the operator from accidentally adjusting parameters in the Editor when they are temporarily captured. It may also be used to "idle" the command line to allow \[TEXT] {SK} function while fixtures are still in the Editor.
-    
--   **\[RESET]** releases all parameters from the Editor.
-    
--   **\[VIBE] + \[RESET]** releases all parameters from the Editor and deselects all the fixtures.
-    
--   **\[NEXT] / \[PREV]** increments or decrements fixtures in a selection. When used with a Group, will be confined to the fixtures in the Group.
+| To do this | Press |
+|:------------------------------|:------------------------------------------------------------|
+| Full or zero | \[FIXTURE] \[#] \[FULL] or \[ZERO]. \[\@] \[\@] is also Full |
+| A level | \[FIXTURE] \[#] \[\@] \[7] \[5] sets 75% |
+| A level with one digit | \[FIXTURE] \[#] \[\@] \[5] \[ENTER] sets 50% |
+| Change by an amount | \[\@] \[+] \[1] \[0] adds 10% to the level on stage, \[\@] \[-] \[1] \[0] removes 10% |
+| Fan | \[\@] \[value] \[⟶] \[value] |
+| Mirror fan | \[\@] \[value] \[⟶] \[⟶] \[value] |
+| Values of a library | Select the library twice: its fixtures are selected and its values go to the Editor |
 
--   **\[VIBE] + \[NEXT] / \[PREV]** increments or decrements fixtures in a selection, keeping the fixtures' amount and distance.
-    
-**Command logic and shortcuts**
+Without a parameter, the value goes to the dimmer. To set another parameter, select it before \[\@].
 
-- \[Fixture] # \[+ ⟶  -] \[Full] / \[Zero] (\@100 and \@00).
-        
-- \[Fixture] # \[+ ⟶  -] \[\@] enter value. Two digits are required to complete value entry.
-        
-- \[Fixture] # \[+ ⟶  -] \[\@] \[\@] will set values to Full.
-        
-- \[Fixture] # \[+ ⟶  -] \[\@] single value, \[ENTER]. 
-  > \[Fixture] \[1⟶ 6] \[\@] \[5] \[ENTER] will set a value of 50%. 
-  > \[Fixture] \[1⟶ 6] \[\@] \[7] \[ENTER] will set a value of 70%.
-        
-- Pressing \[ENTER] at the end of value input is optional and does not affect the sequence. In most cases, it will simply terminate the command line.
-        
-- \[Fixture] # will jump the **live display** screen to the specified fixture if the fixture is not visible on the screen. (Fixture Jumping must be enabled in the **Live Display, {Tools}** (Wrench icon) popup under the **Behavior** Tab
-        
-- \[Fixture] # \[+ ⟶  -] \[\@] \[+] \[value] or \[\@] \[-] \[value] will make a **relative** change to the stage value. 
-  > {If the stage value is 50, \@ + 10 will set the value to 60, \@ - 30 would set the value to 20}. 
+Learn more in [Fan](#Fan) and [Order Tools](#Order-Tools).
 
-The rules for single digit plus Enter will also apply.
-        
-- \[Fixture] # \[⟶ ] #, Parameter, \[\@] {value] \[⟶] \[value] will **fan** the range. (if no parameter is specified, dimmer/intensity will be fanned) 0, and 100% are also valid as well as \[Zero] and \[Full].
-        
-- \[Fixture] # \[⟶ ] # Parameter, \[\@] \[value] \[⟶] \[⟶] \[value] will **mirror** fan the range. {1➡⟶ 100 would produce 0, 10, 20, 30, 40, 50, 40, 30, 20, 10, 0}
-        
-- Fixture **Dot** = Restore last. (There's a toolbar equivalent)
-        
-- Fixture ⟶  = Reselect Editor. (There's a toolbar equivalent)
-        
-- Fixtures and Parameters may be deselected using \[RELEASE / DESEL] Key. This leaves values in the editor but not under the control of the wheels.
-        
-- \[GROUP] # selects all fixtures that are recorded into the group. *The typed fixture order is preserved in a recorded group.
-        
-- With groups, parameters may be fanned via syntax as above, but their recorded order will be considered.
-        
-- Control without having to press Shift, Reset, which clears the values in the Editor.
-        
-- {LIBRARY} {LIBRARY}, will select and enter values from a library into the Editor. This is especially useful when using position libraries as groups with positions.
+### Editor Toolbar Keys {#Editor-Toolbar-Keys}
+
+The keys on the Editor Toolbar change with the command line. This list shows what is available after each selection.
+
+- **\[FIXTURE] \[#]**, or any other Set
+
+  - {SELECTION} - Opens the Selection Tools: Odds, Evens, 2/1, 2/2, 3/1, 4/1, /
+
+  - {ORDER} - Opens the Order Tools: Invert, Mirror In, Mirror Out, Transpose, Pattern
+
+  - {REM DIM} - Turns off all the other fixtures. See [Rem Dim](#Rem-Dim)
+
+  - {FLASH} - Flashes the selected fixtures, to find them on stage
+
+  - {DELTA} - Copies only the change made in the Editor. Needs a changed value. See [Copy / Paste](#Copy-Paste)
+
+  - {PROFILE} - Sets how the parameters fade. Needs a selected parameter. See [Param Profile](#Param-Profile)
+
+  - {LOOK AHEAD MASK} - Chooses the fixtures that move in dark. See [Move in Dark](#Move-in-Dark)
+
+  - {PIXEL MAPPER} - Takes the color from a video. See [Pixel Mapper](#Pixel-Mapper)
+
+  - {PARK} - Keeps the fixture at a fixed value. See [Park](#Park)
+
+- **\[FIXTURE] \[#]** on a Patch page
+
+  - {CLEAR PATCH} - Removes the DMX address, the fixture stays in the show
+
+  - {DELETE FIXTURE} - Deletes the fixture from the show
+
+  - {CLONE} - Copies everything that is stored for the fixture to other fixtures. See [Clone](#Clone)
+
+  - {REPLACE} - Changes the device of the fixture
+
+  - {ADD FIXTURE} - Adds new fixtures to the show
+
+  - {PATCH} - Sets the DMX address
+
+  - {RENUMBER} - Changes the Set and the number of the fixture
+
+  - {AUTO GENERATE} - Creates Groups and Libraries automatically. See [Auto Generate](#Auto-Generate)
+
+  - {FIXTURE CALIBRATION} - Sets the position of the fixture in the space
+
+  - Learn more in [Create and Patch](#Create-and-Patch)
+
+- **\[ADDRESS] \[#]**
+
+  - {PARK} - Keeps the address at a fixed value
+
+  - {INPUT PATCH TO} - Connects a DMX input
+
+- **\[LIBRARY]**
+
+  - The bank keys: Intensity, Position, Color, Beam, Image, Shape, Custom, Effect
+
+- **\[SCENE] \[#]** or **\[CUE] \[#]**
+
+  - {LOAD} - Brings the stored values to the Editor. For a Cue, {LOAD STATE} also brings the tracked values
+
+- **\[SNAP] \[#]**
+
+  - {FORCE}, {MERGE}, {WAITING} - Choose how the Snap is loaded. See [Trigger Snaps](#Trigger-Snaps)
 
 ### Selection Tools
 
@@ -334,7 +373,7 @@ as soon as the {/} is pressed EVERY 3/1 will be displayed on the selection line.
 > \[Fixture] \[1] \[⟶] \[14] {Section Tools} \[3] {/} \[2] - would select fixtures 2,5,8,11,14
 as soon as the {/} is pressed EVERY 3/2 will be displayed on the selection line.
 
-### Order Tools
+### Order Tools {#Order-Tools}
 
 **Order** button allows to make changes to the fixtures' selection order.
 
@@ -354,7 +393,7 @@ Order toolbar has the following Ordering Tools.
     
 -   {MIRROR OUT} - Mirrors the selection order from the center to the extremes 
 
--   {TRANSPOSE} - Transposes the raws and columns of the selection order (useful for matrixes)
+-   {TRANSPOSE} - Transposes the rows and columns of the selection order (useful for matrixes)
     
 -   {PATTERN} - Opens the Pattern popup with more advanced reordering tools
     
@@ -391,9 +430,35 @@ It can be used prior to entering the Advanced Effects editor to create more comp
     
 7. Make further modifications or reset the selection with the {Reset} {Invert} {Transpose} and {Invert Columns} keys.
     
+The rows show the order, and the columns are the blocks. Fixtures in the same row have the same place in the order, so they work together.
+
+| Tool | What it does |
+|:------------------------|:------------------------------------------------------------------|
+| Blocks (columns) and {Spread} | Divides the selected column into this number of columns |
+| {Merge} | Joins the selected columns again |
+| Offset (rows) and {Offset} | Adds empty rows at the top of the selected columns, so these fixtures start later |
+| {Reset Offset} | Removes the empty rows |
+| {Swap Columns} | Reverses the order of the selected columns. When rows are selected, the key is {Swap Rows} |
+| {Invert}, {Mirror}, {Mirror Out}, {Transpose} | The same as in the Order toolbar, for the selected columns |
+| {Reset} | Returns to the order that was there when the popup was opened |
+
+> **Example:** fixtures 1 to 8. At the start they are in one column, one fixture in each row.
+
+| Row | After {Spread} with 2 blocks | Then {Offset} 1 on the second column |
+|:-----|:-------------------|:-------------------|
+| 1 | 1 + 2 | 1 |
+| 2 | 3 + 4 | 3 + 2 |
+| 3 | 5 + 6 | 5 + 4 |
+| 4 | 7 + 8 | 7 + 6 |
+| 5 | | 8 |
+
+👉 The fixture icons can also be moved with drag and drop, to build any order by hand.
+
 8. Once finished, exit the popup by pressing Apply or \[ENTER].
     
 9. Open the Advanced Effects editor and program the desired effect.
+
+👉 A selection with a pattern can be stored into a Group: the Group keeps the order, so the pattern is ready to be recalled with one tap.
 
 👉 Simple Block and Sub Block groupings may be created in both Effects Editors with no need of using order tools, but the pattern feature allows more advanced blocks and groupings.
 
@@ -403,13 +468,23 @@ It can be used prior to entering the Advanced Effects editor to create more comp
 
 Groups are objects used to speed up the fixture selections, stored into the Groups Library.
 
-A Group allows to recall all the fixtures included in it by tapping on the softkey or pressing \[GROUP] \[#].
+A Group allows to recall all the fixtures included in it by tapping on the SK or pressing \[GROUP] \[#].
 
 👉 <span style="color:Red">The order that fixtures are selected is stored in the group.</span>.
 
 **Store Groups to SKs:**
 
 -   \[FIXTURE] \[#] \[+ ⟶ -] \[STORE] tap desired {Group Softkey} - it does not matter if levels are set, they will be ignored.
+    
+**If the Group already exists:**
+
+-   {Cancel} - The Group does not change.
+
+-   {Update} - Adds the selected fixtures to the Group.
+
+-   {Overwrite} - Replaces the Group with the selected fixtures.
+
+-   {Release} - Removes the selected fixtures from the Group.
     
 **Label SK Groups:**
 
@@ -427,7 +502,7 @@ A Group allows to recall all the fixtures included in it by tapping on the softk
 
 Range text labeling may be done via this method.
 
--   Using keypad, press \[GROUP] \[#] \[Settings] - the Group Settings pop-up will open. 
+-   Using keypad, press \[GROUP] \[#] \[Settings] - the Group Settings popup will open. 
 
 -   Using SKs, tap the source {GROUP} SK and then press \[Settings] key.
 
@@ -559,7 +634,7 @@ If the bank is already selected, the syntax SHIFT + # will go to the next bank p
 
   - SHIFT (VIBE) + 5 (again) moves the Image Bank to the second page 
 
-### Virtual Params
+### Virtual Params {#Virtual-Params}
 
 Vibe automatically adds to the fixtures the relevant virtual parameters, that allow controlling the corresponding real parameters in a smart and effective way.
 
@@ -976,7 +1051,7 @@ The right side columns may be set in the following modes:
 
 - Smart - show the wheel's frames of the selected fixtures
 
-- Param Steps - show the stape of the active parameter
+- Param Steps - show the steps of the active parameter
 
 - Extra Wheels - show the parameters assigned to the extra wheels
 
@@ -1223,11 +1298,11 @@ To swap new fixtures into Lowlight:
 
 Until \[NEXT] \[PREV] is pressed Groups will be appended to make up a larger Lowlight selection.
 
-Lowlight may be customized when the default home values are are too generic. 
+Lowlight may be customized when the default home values are too generic. 
 
 👉 Frequently users set the Lowlight dimmer to Zero instead of the default 30% to create a solo effect.
 
-### Rem Dim
+### Rem Dim {#Rem-Dim}
 
 **Remainder Dim** is an Editor Tool commonly used in theater environments but can be useful in many other situations.
 
@@ -1278,7 +1353,28 @@ Select one or more actions, than press undo or redo to come back to the desired 
 
 The popup does not close until the apply or restore buttons are pressed.
 
-### Fan
+| Part of the popup | What it does |
+|:------------------------|:------------------------------------------------------------------|
+| Undo List | The last 10 actions. Selecting an action also selects all the newer ones, because they are undone together |
+| {Load More Undo Actions} | Shows the last 50 actions |
+| Redo List | The actions that were undone and can be done again |
+| {Undo} / {Redo} | Goes back or forward to the selected action |
+| {Apply} | Closes the popup and keeps the result |
+| Cancel | Closes the popup and returns to the state before it was opened |
+
+**What Undo covers**
+
+| Undo works for | Undo does not work for |
+|:----------------------------------|:----------------------------------|
+| Values and selections in the Editor, Clear, Reset | Fixture Cloning. It also deletes the whole Undo List |
+| Store, update, delete, copy and move of groups, libraries, cues, Qlists, scenes, Snaps, Macros and filters | Playback: Go, Back, Release and sliders |
+| Links and loops of cues | {Update Stored Cues} in the Parameter Profile popup |
+| Patch, input patch, park, renumber and delete of fixtures | Loading or starting a show |
+| Default settings | Changes in the layout |
+
+<span style="color:Red">Save the show before an operation that has no Undo.</span>
+
+### Fan {#Fan}
 
 Fan is used to apply a distribution of values to the Fixture Selection.
 
@@ -1310,11 +1406,23 @@ Frequently used **Fan curves**:
 
 -   {Mirror} \/ = Highest on ends to lowest in middle
 
-Curves can be freely changes while in Fan Mode to check the different results.
+This is how the same fan looks on 5 fixtures, when the wheel is turned to a range of 100%:
+
+| Curve | Fixture 1 | Fixture 2 | Fixture 3 | Fixture 4 | Fixture 5 |
+|:------------|:------|:------|:------|:------|:------|
+| Fade In | 0 | 25 | 50 | 75 | 100 |
+| Fade Out | 100 | 75 | 50 | 25 | 0 |
+| Diagonal | -50 | -25 | 0 | +25 | +50 |
+| Saw Tooth | 0 | 50 | 100 | 50 | 0 |
+| Mirror | 100 | 50 | 0 | 50 | 100 |
+
+Diagonal is added to the current value, so the center fixture does not change. This is why it is the usual choice for Pan.
+
+Curves can be freely changed while in Fan Mode to check the different results. Which curve to use is explained in [Curves](#Curves).
 
 Any Curve created in the Curves Editor may be applied to Fan.
 
-The Fixture Selection can be splitted to get fanned in **Blocks of** and **Sub Blocks**:
+The Fixture Selection can be split to get fanned in **Blocks of** and **Sub Blocks**:
 
 1. Select the range of fixtures to be fanned.
     
@@ -1364,7 +1472,7 @@ To Fan Blocks By Groups:
     
 4. Use any of the above methods to fan parameters by Group.
 
-### Copy / Paste
+### Copy / Paste {#Copy-Paste}
 
 \[COPY] and \[PASTE] are used to make copies of any object, such as Groups, Libraries, Scenes, Cues and Qlists, and store them in the desired positions.
 
@@ -1400,6 +1508,38 @@ Toggle \[COPY] or \[RESET] the Editor to remove the content from the copy featur
 
 \[Qlist] [#] \[Cue] [#] \[Fixture] [#] \[LOAD]
 
+**Copy Delta**
+
+Copy Delta copies only the **change** made in the Editor, and adds it to other objects. For example, if the dimmer was raised by 10%, each target cue gets 10% more than its own value.
+
+1. Select the fixtures and change their parameters.
+
+2. Copy the change in one of these ways:
+
+  - Tap {DELTA} on the Editor Toolbar.
+
+  - Press \[UPDATE] and tap {Copy New Delta} in the Update Items popup.
+
+3. The \[COPY] key flashes to show that there is copied content.
+
+4. Paste the change to the target cue, scene or library.
+
+> The light in Cue 1 is too low, and Cues 2 to 6 have the same problem. Raise the tilt of the fixtures, tap {DELTA}, then press \[QLIST] \[1] \[CUE] \[2] \[⟶] \[6] \[PASTE]. The tilt of all these cues moves by the same amount.
+
+👉 A normal copy writes the same value everywhere. Copy Delta keeps the differences between the cues.
+
+**Copy by numbers**
+
+Objects can be copied with one keypad sequence, without \[PASTE]:
+
+\[COPY] {Object} \[#] \[\@] \[#] \[STORE]
+
+The object may be a Group, Library, Cue, Qlist, Scene, Macro, Snap or Filter.
+
+> \[COPY] \[GROUP] \[1] \[\@] \[11] \[STORE] copies Group 1 to Group 11.
+
+> \[COPY] \[CUE] \[5] \[\@] \[20] \[STORE] copies Cue 5 to Cue 20.
+
 ### Move
 
 \[MOVE] is used to change position of any object, such as Groups, Libraries, Scenes, Cues and Qlists.
@@ -1408,7 +1548,13 @@ The syntax to move an object is:
 
 \[MOVE] {Object} {Target}
 
-\[MOVE] can be also used to re-position Playback controllers without changing their content and settings.
+To move an object by numbers, use:
+
+\[MOVE] {Object} \[#] \[\@] \[#] \[STORE]
+
+> \[MOVE] \[MACRO] \[3] \[\@] \[30] \[STORE] moves Macro 3 to Macro 30. Macro 3 is then empty.
+
+\[MOVE] can be also used to re-position controllers without changing their content and settings.
 
 The syntax to **Move a controller** is:
 
@@ -1494,7 +1640,7 @@ Pressing the **Save As Default** key will overwrite the Default Grab Settings.
 ## Pixel Mapper {#Pixel-Mapper}
 
 
-Pixel Mapper is a new feature to get media streaming inputs, split the image into a grid of cells, get the color values from each cell and transfer them to the fixtures’ color mixing system.
+Pixel Mapper gets media streaming inputs, splits the image into a grid of cells, takes the color values from each cell and transfers them to the fixtures’ color mixing system.
 
 The **Pixel Mapper View** allows creating pixel mappers, defined by a matrix of rows and columns, distributing a fixture selection through the cells, and loading a media input. 
 
@@ -1502,9 +1648,7 @@ When the Pixel Mapper is activated, the fixtures in the cells will take their co
 
 `r create_image_tag("06.Program", "Pixel-Mapper-Add")`
 
-Currently the supported video streaming source is the **NDI protocol**, which need to be enabled in the I/O system Settings popup.
-
-More possibilities will be added in future releases.
+The supported video streaming source is the **NDI protocol**, which needs to be enabled in the I/O system Settings popup.
 
 - Creating a Pixel Mapper allows defining the amount of rows and columns of the grid, therefore the number of cells where the fixtures may be positioned.
 
@@ -1536,3 +1680,26 @@ The fixtures’ vHSI params on the Smart Screen will start taking their values f
 
 HSI values may be stored in Cues and Scenes as usual and they will get their fade times properties either between console param values and values coming from Pixel Mappers, or between values coming from different Pixel Mappers.
 
+**Example: from an empty Pixel Mapper to a cue**
+
+20 LED fixtures hang in 2 rows of 10, and should show a video.
+
+1. Enable NDI in the I/O Settings popup, NDI tab, and start the video on the computer that sends it.
+
+2. In the Pixel Mapper view, add a new Pixel Mapper with a width of 10 and a height of 2.
+
+3. In **Edit mode**, drag the fixtures to the cells, in the same order as they hang on stage.
+
+4. Tap Add Video and select the NDI source.
+
+5. Go to **Live mode**. The video is shown in the cells.
+
+6. Select the 20 fixtures and set the dimmer to Full.
+
+7. Tap {PIXEL MAPPER} on the Editor Toolbar and select the Pixel Mapper. The fixtures show the video.
+
+8. Press \[CUE] \[#] \[STORE].
+
+To stop the video, store the next cue with a normal color. The colors fade from the video to that color in the time of the cue.
+
+👉 If the fixtures stay dark, check that their dimmer is up. The Pixel Mapper controls only the color.

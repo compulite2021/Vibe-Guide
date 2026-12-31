@@ -91,7 +91,7 @@ Sets default values for toolbar {FLASH} feature.
     
 -   {Base} = Start point (low value) {Time} = Flash duration {Size} = Amplitude (high values)
     
--   Defaults are {Base} 0.2 (20%) {Time} 2 seconds {Size} 0.6 (80%)
+-   Defaults are {Base} 0.2 (20%) {Time} 2 seconds {Size} 0.6 (60%). With these values the flash runs from 20% to 80%.
 
 **Qlist Behaviour:**
 
@@ -175,7 +175,7 @@ The Editor Settings affected by the Apply Compulite Mode key in the system setti
     
 **Default GOTO Time:**
 
--   Default Time used whith the GOTO command. GOTO time can be overridden using command \[GOTO] \[CUE] \[#] \[TIME] \[Value] \[ENTER]. 
+-   Default Time used with the GOTO command. GOTO time can be overridden using command \[GOTO] \[CUE] \[#] \[TIME] \[Value] \[ENTER]. 
 
 -   The GOTO Time may be set to use the Cue Time as default by enabling the \[Use Cue Time] button.
     
@@ -217,9 +217,23 @@ The Editor Settings affected by the Apply Compulite Mode key in the system setti
     
 -   **Active Keys:** Adjusts the LED backlight level of keys that may be used in the current operational state and the LED backlight level of controllers that have objects assigned.
     
+**Desk Light:**
+
+-   Turn the virtual wheel to change the level of the desk lights.
+
+**Encoders Multiplier:**
+
+-   Sets how fast a value changes when an encoder is turned. A higher level changes the value faster.
+
+-   **GM**: for the Grand Master encoder.
+
+-   **QKey**: for the encoders of the Qkeys.
+
 **Operating System:**
 
--   Opens relevant Windows setting screen to adjust the OS settings.
+-   **Brightness** changes the level of the screen.
+
+-   The other keys open the relevant Windows settings: screen resolution, colors, touch calibration, date and time.
 
 ### Defaults
 
@@ -247,9 +261,9 @@ Controller Settings are divided into:
 
 **Flash behavior:**
 
--   **Release On Release** - While a Flash button is depressed, the controller will assert its values, when released the controller will be released from affecting the stage.
+-   **Release On Release** - While a Flash button is depressed, the controller will assert its values, when released the playback will be released from affecting the stage.
     
--   **Pure LTP** - Pressing a Flash key reasserts overridden LTP values from another controller but does not release them when the flash key is released.
+-   **Pure LTP** - Pressing a Flash key reasserts LTP values that were overridden by another playback but does not release them when the flash key is released.
     
 -   **Go On Flash** - If a slider is down it will flash the intensity to full and advance the Qlist in cue time with every press of the Flash key.
     
@@ -263,7 +277,7 @@ Controller Settings are divided into:
     
 -   **Go + Jump Parameters** - Parameters Jump to their values as soon as the slider moves off zero. Intensity will remain under the control of the slider.
     
--   **Release At Bottom** - The controller will be released from affecting the stage when the slider reaches zero. Default System Release Time or Qlist Release Time will be used.
+-   **Release At Bottom** - The playback will be released from affecting the stage when the slider reaches zero. Default System Release Time or Qlist Release Time will be used.
     
 **Properties**
 
@@ -277,11 +291,11 @@ Controller Settings are divided into:
     
 -   **Prevent from Paging** - Locks a Qlist or Scene to the current page. Paging ⤴ or ⤵ will not affect the Qlist or Scene on the controller.
     
--   **Prevent from Grab** - The Grab command will not capture the controller's active parameters.
+-   **Prevent from Grab** - The Grab command will not capture the playback's active parameters.
     
 **Priority**
 
--   **Virtual Priority Wheel** - Sets the controller's LTP group number. Controllers assigned higher numbers cannot be overridden by lower numbers. Controllers assigned the same number will be LTP among themselves. Values may be entered using the virtual wheel or directly by tapping the middle of the center area of the wheel and typing a value from the keypad.
+-   **Virtual Priority Wheel** - Sets the playback's LTP group number. Playbacks assigned higher numbers cannot be overridden by lower numbers. Playbacks assigned the same number will be LTP among themselves. Values may be entered using the virtual wheel or directly by tapping the middle of the center area of the wheel and typing a value from the keypad.
     
 **Restore defaults**
 
@@ -297,7 +311,7 @@ Controller Actions are divided into:
 
 - Slider Controller: 1 fader + 3 buttons
 
-- A/B Crossfader: dual fader + 2 buttons
+- A/B X-Fader: dual fader + 2 buttons
 
 - Other Controllers: 1 fader + 1 button
 
@@ -320,6 +334,10 @@ Controller Actions are divided into:
 **Snap Time:**
 
 -   Default fade time for all controllers being initiated by the Snap.
+
+👉 The default load mode is **Force**. It is used when a Snap SK is tapped directly, and it cannot be changed here. To use Merge or Waiting, choose the mode each time the Snap is loaded.
+
+Learn more in [Trigger Snaps](#Trigger-Snaps).
     
 **Unit Button:**
 
@@ -363,7 +381,19 @@ Controller Actions are divided into:
     
 **Loop GO Behavior:**
 
-`r create_image_tag("04.Settings", "LoopGO-Behaviour")`
+Defines what \[GO] does while an automatic loop is running:
+
+| Behavior | What \[GO] does |
+|:------------------------|:------------------------------------------------------------------|
+| **Go Next** (default) | Fades immediately to the next cue in the loop. The loop continues. |
+| **Exit Loop At End** | Stops the current transition and fades to the first cue **after** the loop. |
+| **Fade To End Of Loop** | Stops the current transition and fades to the last cue of the loop. The loop count is ignored. |
+| **Finish Loop And Pause** | Completes the current loop and stops at its end. The next \[GO] restarts the loop, or exits it if the loop count is completed. |
+| **Restart Loop** | Stops the current transition and fades to the first cue of the loop. The loop continues. |
+| **Finish Cue And Pause** | Completes the current transition and pauses. The next \[GO] resumes the loop. |
+| **Finish Cue And Exit** | Completes the current transition and stops. The next \[GO] fades to the first cue after the loop. |
+
+👉 If the loop is not automatic, \[GO] always moves to the next cue of the loop.
 
 **Release time:**
 
@@ -521,9 +551,9 @@ Effect Library settings also include two additional options:
 
 `r create_image_tag("04.Settings", "Filters-General")`
 
-- The keys on the left side are used to create, delete or renumber Filters and to assign them a name and a specific softkey color.
+- The keys on the left side are used to create, delete or renumber Filters and to assign them a name and a specific SK color.
 
-- The Available and Filtered parameters boxes are used to defin the parameters that the filter is going to be applied to.
+- The Available and Filtered parameters boxes are used to define the parameters that the filter is going to be applied to.
 
 #### Grab Settings
 
@@ -537,11 +567,11 @@ The default Grab behavior may be set in System Settings.
 
 `r create_image_tag("04.Settings", "Default-Grab-Settings")`
 
-- Grab Filters allow selecting fixtures from: the whole Stage, the Editor, the Master Playback.
+- Grab Filters allow selecting fixtures from: the whole Stage, the Editor, the Playback on the Master Controller.
 
 - Grab Conditions allow selecting either All Fixtures, Active fixtures (dimmer over 0%), Invisible fixtures (dimmer at 0%), Inactive fixtures (parameters not in use).
 
-### System
+### System {#System-Tab}
 
 `r create_image_tag("04.Settings", "System")`
 
@@ -577,11 +607,24 @@ Vibe is made up of four modules:
 
 -   There is no option to Auto Recover the database as it is always up to date.
 
+**{Restart LPU} and {Restart HAL}** close the module and start it again, also if it is still running:
+
+| Key | Use it when | What to expect |
+|:----------------|:----------------------------------|:----------------------------------|
+| {Restart LPU} | The LPU light is red, or the output does not follow the console | The LPU light is yellow until the module is ready. The output is not calculated during this time |
+| {Restart HAL} | The HAL light is red, or the keys, sliders or MIDI do not respond | The panel does not respond until the module is ready |
+
+<span style="color:Red">Do not restart the LPU during a show, unless the output has already stopped.</span>
+
 **Lock Screen Image**
 
--   The Lock Screen Image can be customized by loading a different image.
+-   {Load Image} opens a file popup to choose a different image.
 
--   Lock screen is shown when system is locked or when Vibe is waiting for the Fixture Builder to be exit.
+-   {Clear Image} returns to the Vibe logo.
+
+-   Lock screen is shown when system is locked or when Vibe is waiting for the Fixture Builder to close.
+
+To lock and unlock the system, see [Operation Keys](#Operation-Keys).
 
 
 ## Network Settings {#Network-Settings}
@@ -603,9 +646,13 @@ For Network management, please refer to the **Connect Chapter**.
 
 `r create_image_tag("04.Settings", "Main-Network")`
 
+The options are explained in the Connect chapter.
+
 ### User Networks
 
 `r create_image_tag("04.Settings", "User-Networks")`
+
+The options are explained in the Connect chapter.
 
 👉 This tab does not exist on the VibePC software version, it may be found only on Vibe consoles. 
 
@@ -613,7 +660,7 @@ For Network management, please refer to the **Connect Chapter**.
 
 `r create_image_tag("04.Settings", "Users")`
 
-<span style="color:Gray"> **(Not implemented yet)** </span>
+<span style="color:Gray">Not implemented yet.</span>
 
 
 ## DMX Settings {#DMX-Settings}
@@ -643,7 +690,7 @@ I/O Settings popup is accessed by selecting {I/O Settings} from the Vibe Menu or
 
 `r create_image_tag("04.Settings", "IO-Settings")`
 
-I/O Settings popup has 4 tabs:
+I/O Settings popup has 5 tabs:
 
   - MIDI - to configure the MIDI protocol
 
@@ -665,7 +712,7 @@ I/O Settings popup has 4 tabs:
 
 `r create_image_tag("04.Settings", "IO-Settings-NDI")`
 
-For MIDI management, MIDI Notes configuration, OSC protocol, SMPTE and Timecode signals, NDI streaming protocol, please refer to the **Connect Chapter**.
+For MIDI management, MIDI Notes configuration, OSC protocol, SMPTE and TimeCode signals, NDI streaming protocol, please refer to the **Connect Chapter**.
 
 
 ## CITP Settings {#CITP-Settings}

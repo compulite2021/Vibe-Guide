@@ -1,7 +1,7 @@
 
 # Show
 
-👉 Manage files, import and and convert **Shows** from different sources into a Vibe Show.
+👉 Manage files, import and convert **Shows** from different sources into a Vibe Show.
 
 This chapter describes how to save and load a Vibe Show file, merge two Vibe show files, import the data programmed on the Compulite Vector software or from MVR files and convert them into a Vibe show file.
 
@@ -33,6 +33,16 @@ The top header of the Vibe Menu reports the currently loaded show name.
 `r create_image_tag("12.Show", "Save-Show")`
 
 The popup shows the Vibe Shows folder as well as the external devices connected.
+
+**File popup keys**
+
+| Key | What it does |
+|:------------------------|:------------------------------------------------------------------|
+| {View} | Switches between icons and a detailed list. In the detailed list, tap Name, Date or Size to sort |
+| {New Folder} | Creates a folder in the current location |
+| {Rename} | Changes the name of the selected show file |
+| {Copy} / {Cut}, then {Paste File} | Copies or moves the selected show file. Select it, tap {Copy} or {Cut}, open the destination folder or drive and tap {Paste File}. If the name already exists, "_Copy" is added to it |
+| {Delete} | Deletes the selected file or folder, after a confirmation |
 
 If saving the show on an external drive, enable the [Save Copy to Local] key to save a copy of the file in the Vibe local folder at the same time.
 
@@ -72,7 +82,7 @@ The show loading will then automatically perform the device replacement operatio
 
 ### Default Show
 
-<span style="color:blue">**Coming Soon - Not implemented yet.**</span>
+<span style="color:Gray">Not implemented yet.</span>
 
 ### Merge Show
 
@@ -87,6 +97,14 @@ When opening the source show, a popup gives the basic instructions to perform th
 Use the introduction popup to select the default option that will be set to every object, based on the major use that has to be done with the imported data. 
 
 After that all these merging options can be manually set and modified for each single object in the following tabs, as well as other options such as objects' renumbering and renaming. 
+
+| Option | If the object exists in both shows |
+|:----------------|:------------------------------------------------------------------|
+| {Overwrite} | The object of the current show is replaced by the one of the source show |
+| {Update} | The content of the source show is added to the object. Where both have a value for the same parameter, the source show wins. For Scenes, this works only if both have the same Submaster type, otherwise the Scene is overwritten |
+| {Discard} | The object is not imported |
+
+👉 After updating Libraries, check their content before saving the merged show.
 
 Program Objects that may be imported are:
 
@@ -116,6 +134,8 @@ Merge Show rules and limitations:
 
 - Topos and Macros cannot be updated but only overwritten.
 
+- If an object is renumbered to a number already in use, other objects may be renumbered too. A popup asks to confirm.
+
 - After all the tabs have been navigated and the content to merge is set, press apply to start the show merge. When the operation is performed a popup will give the option to save the merged show file. 
 - It is recommended to rename the merged show in order to keep a copy of the unmerged one, in case any error has been made while selecting the objects to import. 
 
@@ -139,7 +159,17 @@ Vibe Layout files can be saved and exported in the proprietary **.lay** file for
 
 `r create_image_tag("12.Show", "Save-Layout")`
 
-The popup shows the Vibe Shows folder as well as the external devices connected.
+The popup shows the Vibe Layouts folder as well as the external devices connected.
+
+**File popup keys**
+
+| Key | What it does |
+|:------------------------|:------------------------------------------------------------------|
+| {View} | Switches between icons and a detailed list. In the detailed list, tap Name, Date or Size to sort |
+| {New Folder} | Creates a folder in the current location |
+| {Rename} | Changes the name of the selected layout file |
+| {Copy} / {Cut}, then {Paste File} | Copies or moves the selected layout file. Select it, tap {Copy} or {Cut}, open the destination folder or drive and tap {Paste File}. If the name already exists, "_Copy" is added to it |
+| {Delete} | Deletes the selected file or folder, after a confirmation |
 
 If saving the layout on an external drive, enable the [Save Copy to Local] key to save a copy of the file in the Vibe local folder at the same time.
 
@@ -159,7 +189,7 @@ To load a Vibe Layout, open the Load Layout popup from the Vibe Menu.
 
 The [View] key toggles the files list between the icons and the detailed visualization.
 
-**Vibe Shows from previous software versions**
+**Vibe Layouts from previous software versions**
 
 If loading a layout file which was saved on a previous software version, it will be converted to the current software version and the views that may have been changed will be switched with the new version's views.
 
@@ -177,7 +207,7 @@ When pressed, a popup advice will ask the user to confirm loading the default la
 
 ### Merge Layout
 
-<span style="color:blue">**Coming Soon - Not implemented yet.**</span>
+<span style="color:Gray">Not implemented yet.</span>
 
 
 ## Vector Show {#Vector-Show}
@@ -201,41 +231,16 @@ The **Compulite Vector Series** includes the following products:
 
 `r create_image_tag("12.Show", "Vector-Family")`
 
+The Vector family includes:
+
 - **Vector Red**
-
-`r create_image_tag("12.Show", "Vector-Red")`
-
 - **Vector Blue**
-
-`r create_image_tag("12.Show", "Vector-Blue")`
-
 - **Vector Green** (discontinued)
-
-`r create_image_tag("12.Show", "Vector-Green")`
-
 - **Vector Orange** (discontinued)
-
-`r create_image_tag("12.Show", "Vector-Orange")`
-
 - **Vector Violet** and **Vector UltraViolet**
-
-`r create_image_tag("12.Show", "Vector-Violet")`
-
-`r create_image_tag("12.Show", "Vector-Violet-Ultra")`
-
 - **Vector Black** and **UltraBlack**
-
-`r create_image_tag("12.Show", "Vector-Black")`
-
-`r create_image_tag("12.Show", "Vector-Black-Ultra")`
-
 - **Vector PC** (onPC software)
-
-`r create_image_tag("12.Show", "Vector-PC")`
-
 - **Vector Node**
-
-`r create_image_tag("12.Show", "Vector-Node")`
 
 When running with Vibe a venue or a show that was previously programmed on a Compulite Vector system, it may be useful to convert the Vector show into a Vibe show. Instead of starting the programming from scratch, all the data and objects previously stored will be already available and ready to go.
 
@@ -247,19 +252,19 @@ These products include:
 
 - **Vector Black PC Wing**
 
-`r create_image_tag("12.Show", "Vector-Wing-PC-Black")`
+`r create_image_tag("12.Show", "Vector-Wing-PC-Black", "200")`
 
 - **Vector PC Wing**
 
-`r create_image_tag("12.Show", "Vector-Wing-PC")`
+`r create_image_tag("12.Show", "Vector-Wing-PC", "200")`
 
 - **Vector PB 20 Wing**
 
-`r create_image_tag("12.Show", "Vector-Wing-PB20")`
+`r create_image_tag("12.Show", "Vector-Wing-PB20", "200")`
 
 - **Vector PB 10 Wing**
 
-`r create_image_tag("12.Show", "Vector-Wing-PB10")`
+`r create_image_tag("12.Show", "Vector-Wing-PB10", "200")`
 
 All the Compulite Vector consoles, as well as the Vector PC version, store the shows in the **.cvs** file format. These files are supported by Compulite Vibe and may be loaded and converted into Vibe show files, using the **.shw** file format, preserving the data and the show information coming from Vector.
 
@@ -403,25 +408,59 @@ To Cancel the Vector Show Import:
 ## MVR Show {#MVR-Show}
 
 
-The Load MVR Show popup is used to load a show in MVR format and convert it into a Vibe show file.
+MVR is a file format used by CAD software and visualizers to exchange a lighting rig. Load MVR Show reads an MVR file and converts it into a new Vibe show.
+
+**Load the file**
+
+1. In Vibe Menu, Show, tap {Load MVR Show} to open the load popup.
+
+2. Select the MVR file, from the internal folder or from an external device.
+
+3. Choose what to do with the current show: {Save} it first, {Don't Save}, or {Cancel}.
+
+<span style="color:Red">Loading an MVR file starts a new show. If the current show is not saved, its changes are lost.</span>
 
 `r create_image_tag("12.Show", "Load-MVR")`
 
-After selecting the MVR show file it will be analyzed by the Vibe and then a popup will guide through the process of device matching and show conversion.
+**What is converted**
 
-MVR Shows will be loaded and converted as follows:
-
-  - **Devices**: If a matching device exists, it will be used and modes will be matched. If a similar device exists, it will be used and modes will try to be matched. If no match or close match is found, a generic device will be created.
-  
-`r create_image_tag("12.Show", "Load-MVR-Device")`
+  - **Devices**: If a matching or a similar device exists, it will be used. If no close match is found, a generic device will be created.
 
   - **Fixture**: MVR fixtures IDs will be mapped to Vibe fixtures IDs.
 
   - **Patch**: MVR fixture addresses will be mapped to Vibe fixture addresses.
 
   - **Calibration**: MVR fixtures calibration data will be mapped to Vibe calibration data.
-  
-After matching the MVR devices to the Vibe devices, press Apply and wait for the loading bar to end the show conversion process.
+
+**Match the devices**
+
+After the file is analyzed, the popup lists the MVR devices with their number of channels, the Vibe device that was found, and how it was matched (Convert Type).
+
+`r create_image_tag("12.Show", "Load-MVR-Device")`
+
+Tap one or more lines to select them, then use the keys on the right side:
+
+| Key | What it does |
+|:------------------------------|:----------------------------------------------------------|
+| {Auto Match} | Searches again for the best Vibe device for the selected lines |
+| {Manual Search...} | Opens the device search to choose the Vibe device. For one line at a time |
+| {Build Selected From GDTF} | Builds the devices from the GDTF data included in the MVR file |
+| {Manual} | Opens the Fixture Builder to build the device. For one line at a time |
+| {Select Unconverted} | Selects all the lines that have no Vibe device |
+| {Select All} / {Deselect All} | Selects or deselects all the lines |
+| {Clear} | Removes the match of the selected lines |
+
+**Recommended steps**
+
+1. Check that the number of channels and the mode of each Vibe device fit the real fixture. A wrong mode gives a wrong patch.
+
+2. For each wrong match, tap the line and use {Manual Search...}.
+
+3. Tap {Select Unconverted}. If any lines are selected, use {Build Selected From GDTF}.
+
+4. Tap Apply and wait for the loading bar to end.
+
+5. Check the patch and the calibration, then save the show.
 
 
 ## Clean-Up {#Clean-Up}
@@ -432,6 +471,29 @@ The Clean Up Show popup shows all the objects that are not used on the show file
 `r create_image_tag("12.Show", "CleanUp")`
 
 Use this feature to find and delete the unused objects, to reorder the show file and to make it lighter by deleting all the unnecessary contents.
+
+Only the tabs that contain something are shown:
+
+| Tab | What is listed |
+|:------------------------|:------------------------------------------------------------------|
+| Unused Devices | Devices with no fixture |
+| Unpatched Fixtures | Fixtures without a DMX address |
+| Unused Fixtures | Fixtures that are not in any Group, Cue or Library |
+| Unused Curves | User curves that are not used. The prebuilt curves are not listed |
+| Unused Sets | User Sets without fixtures |
+| Empty Groups | Groups without fixtures |
+| Unassigned Qlists, Unassigned Scenes | Qlists and Scenes that are not on any controller |
+| Unused Libraries | Libraries that are not linked to any stored value |
+
+**Delete the unused objects**
+
+1. Save a copy of the show.
+
+2. Open each tab and select the objects to delete, or use {Select All} for the current tab or for all the tabs.
+
+3. Tap {Delete Selected}. {Delete All} deletes everything in all the tabs, after a confirmation.
+
+<span style="color:Red">"Unassigned" does not mean "not needed": a Qlist or a Scene may be kept to be loaded on a controller later, from the keypad or with a Macro. An unpatched fixture may be waiting for its address. Check the list before deleting.</span>
 
 
 ## Report {#Report}
@@ -444,11 +506,19 @@ The Show Report popup collects all the objects stored into the show file, such a
 Report files can be generated for all the data or just for the selected objects.
 Tap "Generate For Selected" to export only the selected objects or tap "Generate For All" to export all the data, independently from the current selection.
 
-The Format keys allow to choose how the parameters should be written on the document.
+The Format keys allow to choose how the parameters should be written on the document. More than one can be on, and each one creates its own file.
+
+| Format | What is written |
+|:----------------|:------------------------------------------------|
+| {%} | Values in percentage |
+| {Decimal} | DMX values |
+| {Text} | Names of the parameter steps |
+| {Text + %} | Names of the parameter steps and values in percentage |
+| {Time} | Times of the parameters |
 
 👉 Enable the {Patch Data} key to store a sheet containing all the patch information, such as fixtures' list, universes, addresses, devices and personalities.
 
-Reports are saved in .cvs file format into the Reports Folder, inside the WorkDir.
+Reports are saved in .csv file format into the Reports Folder, inside the WorkDir.
 
 Use this feature to save a document containing the show information that may be needed.
 

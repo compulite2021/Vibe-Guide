@@ -1,7 +1,7 @@
 
 # Playback
 
-👉 **Playback** the Vibe show through the most flexible sets of physical and virtual controllers, sliders, knobs and buttons.
+👉 **Play back** the Vibe show through the most flexible sets of physical and virtual controllers, sliders, knobs and buttons.
 
 This chapter deals with the assignment of Qlists and Scenes to the Controllers and the management of playback settings.
 
@@ -23,12 +23,21 @@ This chapter deals with the assignment of Qlists and Scenes to the Controllers a
 
 Playback is done with Controllers, that can be both physical or virtual.
 
+A **Controller** and a **Playback** are not the same thing:
+
+| | What it is | What it does |
+|:----------------|:------------------------|:------------------------------------------------|
+| **Controller** | The physical or virtual sliders, knobs and buttons | Controls a live Playback: Go, Back, level, rate, release |
+| **Playback** | The software object behind the controller | Runs the cues, controls the fades and the effects, sends the values to the stage |
+
+> A Qlist is assigned to Slider 1. Slider 1 is the Controller. Pressing its Go button starts the Playback, that runs the cue. When the page is changed, the slider controls something else, but the Playback continues to run.
+
 Controllers are divided into different types, characterized by the quantity of buttons, faders and knobs available.
 
 Vibe has five controller types, with the following quantities and numbering:
 
-1.  **A/B Crossfader**: Non-Motorized pair of Sliders with dipless crossfade and Two buttons
--   1 Non-motorized A/B dipless crossfader - Numbered 401
+1.  **A/B X-Fader**: Non-Motorized pair of Sliders with dipless crossfade and Two buttons
+-   1 Non-motorized A/B dipless X-Fader - Numbered 401
     
 2.  **Slider**: Motorized Slider Controllers with Three buttons 
 -   30 pages of 100 Motorized Sliders - Numbered 1.1 ⟶  30.100
@@ -44,7 +53,7 @@ Vibe has five controller types, with the following quantities and numbering:
 
 👉 Controllers are numbered from right to left to facilitate continuous numbering with physical and virtual controller wings.
 
-Controllers are used to playback or execute a number of stored objects:
+Controllers are used to play back or execute a number of stored objects:
 
 -   Qlists and Cues
 
@@ -64,7 +73,7 @@ The following samples explain how to assign a Qlist to any controller, but the s
 
 Assign a Qlist to a Controller:
 
-1.  \[QLIST] \[#] OR Object Softkey
+1.  \[QLIST] \[#] OR Object SK
     
 2.  \[HERE] to any button of the target controller.
     
@@ -86,44 +95,39 @@ Assign a Single Cue to a controller:
     
 **Controller Color Codes**
 
-The objects assigned to any controller are identified by the Controller Color Codes, that are referred to the physical buttons' LEDs and to the virtual controllers' background.
+There are two different color codes: one for the parameter values and one for the controller keys. The same color has a different meaning in each of them.
 
-Controller color coding from \[SELECT] Master Controller:
+**Colors of the parameter values**
 
--   <font color="cyan">**Cyan**</font> = Initial Hard Value
--   <font color="blue">**Blue**</font> = Hard Value Changing Upward
--   <font color="green">**Green**</font> = Hard Value Changing Downward
--   <font color="purple">**Purple**</font> = Tracked Value
--   <font color="red">**Red**</font> = Redundant Block (may be released with {**Unblock**})
--   <font color="magenta">**Magenta**</font> = Skip Value
+They show where the value of a parameter comes from.
 
-Controller color coding from non-\[SELECT] Master Controller:
+| Color | Value from the Master Controller |
+|:----------------|:------------------------------------------------|
+| <font color="cyan">**Cyan**</font> | Initial hard value |
+| <font color="blue">**Blue**</font> | Hard value changing upward |
+| <font color="green">**Green**</font> | Hard value changing downward |
+| <font color="purple">**Purple**</font> | Tracked value |
+| <font color="red">**Red**</font> | Redundant block (may be released with {**Unblock**}) |
+| <font color="magenta">**Magenta**</font> | Skip value |
 
--   <font color="amber">**Yellow**</font> = Output from a Qlist, Cue, Scene
--   **Submaster** or **Group Master** = `r create_inText_image_tag("00.Icons", "00-Submaster-Icon")`
+| Color | Value from the other controllers |
+|:----------------|:------------------------------------------------|
+| <font color="amber">**Yellow**</font> | Output from a Qlist, Cue, Scene |
+| `r create_inText_image_tag("00.Icons", "00-Submaster-Icon")` | **Submaster** or **Group Master** |
 
-Controller Display and Backlit Controller Key's color coding:
+**Colors of the controller keys**
 
--   Top Button:
-    - <font color="gray">**Dim White**</font> = Unloaded
-    - <font color="black">**White**</font> = Loaded
-    - <font color="green">**Green**</font> = Qlist, Cue Active
-    - <font color="red">**Red**</font> = Chaser Active
-    - <font color="amber">**Yellow**</font> = Scene Active
-    - <font color="blue">**Blue**</font> = Sub or Group Master \@ FL
-    - <font color="black">**Any of above Flashing**</font> = In Progress
+They show what is assigned to the controller and what it is doing. They are used by the LEDs of the physical buttons and by the controller display.
 
--   Middle Button:
-    - <font color="gray">**Dim White**</font> = Unloaded
-    - <font color="black">**White**</font> = Loaded
-    - <font color="blue">**Blue**</font> = Select (Master Controller)
-    - <font color="red">**Flashing Red**</font> = Back
-    - <font color="amber">**Flashing Yellow**</font> = Pause
-
--   Bottom Button:
-    - <font color="gray">**Dim White**</font> = Unloaded
-    - <font color="black">**White**</font> = Loaded
-    - <font color="blue">**Blue**</font> = Select (Master Controller)
+| Color | Top Button | Middle Button | Bottom Button |
+|:----------------|:------------------------|:------------------------|:------------------------|
+| <font color="gray">**Dim White**</font> | Unloaded | Unloaded | Unloaded |
+| <font color="black">**White**</font> | Loaded | Loaded | Loaded |
+| <font color="green">**Green**</font> | Qlist, Cue active | - | - |
+| <font color="red">**Red**</font> | Chaser active | Flashing: Back | - |
+| <font color="amber">**Yellow**</font> | Scene active | Flashing: Pause | - |
+| <font color="blue">**Blue**</font> | Submaster or Group Master \@ FL | Select (Master Controller) | Select (Master Controller) |
+| Any color flashing | In progress | - | - |
 
 ### Grand Master + BlackOut
 
@@ -137,19 +141,19 @@ The main controllers of the console are the Grand Master, or GM, and the BlackOu
 
 - The Grand Master slider and the BlackOut button are the only "special" controllers that cannot be customized; their functions cannot be changed and they cannot have any object assignment.
 
-- The Grand Master slider and the BlackOut button have priority over the whole system, including all the Playback controllers and also the Editor.
+- The Grand Master slider and the BlackOut button have priority over the whole system, including all the playbacks and also the Editor.
 
-### A/B CrossFader
+### A/B X-Fader
 
 `r create_image_tag("09.Playback", "AB-Xfader", "500")`
 
-The **Manual Crossfader** set is a controller with 2 non-motorized sliders and 2 buttons.
+The **Manual X-Fader** set is a controller with 2 non-motorized sliders and 2 buttons.
 
 - The default action of the right button is Go
 
 - The default action of the left button is Hold/Back
 
-- The A/B CrossFader Pair is provided for manual "Theater Style" playback of cues.
+- The A/B X-Fader Pair is provided for manual "Theater Style" playback of cues.
   
 - By default the fader on the left will control dimmer parameters fading **in.**
   
@@ -295,11 +299,11 @@ The Disable GM button completely inhibits the Grand Master, while it is possibly
 
 A Virtual BlackOut button can be added to the layout by selecting it from the Single Button popup into the Program Views menu.
 
-### A/B Crossfader
+### A/B X-Fader
 
 `r create_image_tag("09.Playback", "Virtual-AB", "500")`
 
-The Virtual A/B Crossfader has a Locker between the sliders used to set if the sliders' behaviour should be Splitted (**Separated**) or Merged (**In/Out**).
+The Virtual A/B X-Fader has a Locker between the sliders used to set if the sliders' behaviour should be Splitted (**Separated**) or Merged (**In/Out**).
 
 ### Slider
 
@@ -427,13 +431,13 @@ GOTO a cue on the Master Controller using Goto Cue popup:
     
 4.  Select behavior.
     
--   {Default GOTO time} - Uses system default GOTO Time.
+-   {Default GOTO time} - Uses the GOTO time of the system settings, the same for every cue.
     
--   {Cue Time} - Uses Cue's recorded time.
+-   {Cue Time} - Uses the time stored in the selected cue.
     
 -   {Custom} - Set GOTO time using the Custom Time wheel or tap the center of the wheel until it turns red and set the time value from the keypad.
     
--   {Release Master PB on Top} - Releases the Master Controller.
+-   {Release Master PB To Top} - Loads the selected Qlist on the Master Controller again and brings it back to its top, before the first cue. No cue can be selected. It uses the custom time, or the default GOTO time.
 
 5.  Tap Apply or press \[ENTER] or \[GO] to close the popup and execute the GOTO.
 
@@ -451,7 +455,7 @@ GO out of sequence directly to a Cue on the Master Controller (in cue time):
     
 -   \[CUE] \[#] \[GO]
 
-### Operation Keys
+### Operation Keys {#Operation-Keys}
 
 Operational Keys allow to manage the controllers with basic and fundamental operations.
 
@@ -565,7 +569,11 @@ OR
 
 -   Tap on the screen, Tap \[UNLOCK], insert the \[PASSWORD], Tap \[UNLOCK]
 
-### Command Keys
+> \[PROTECT] \[1] \[2] \[3] \[4] \[ENTER] locks the system. Use the same sequence to unlock it.
+
+The picture of the lock screen can be changed in the [System settings](#System-Tab).
+
+### Command Keys {#Command-Keys}
 
 Command Keys allow to manage the playback of the objects on the controllers, providing "On the Fly" access to button functions not directly assigned to controllers.
 
@@ -579,11 +587,11 @@ The Command Keys are:
 
 \[**Flash**] - While pressed turns a controller On and at 100%. 
 
-\[**Latch**] - <span style="color:Gray">Not implemented yet.</span>. 
+\[**Latch**] - <span style="color:Gray">This key is not implemented yet.</span> To make a Flash button work as a latch (first press On, second press Off), set the **Flash Behavior** of the controller to **Latch**.
 
 \[**Solo**] - Turns off the intensity parameters on all controllers excluding the target controller.
 
-\[**||<**] - Hold/Back command on a controller. If a controller is running, pauses the controller. If a controller is static, initiates a BACK command to the previous Cue using the Back Time or the Cue Time (as set in system timing settings). 
+\[**||<**] - Hold/Back command on a controller. If the playback is running, pauses it. If the playback is static, initiates a BACK command to the previous Cue using the Back Time or the Cue Time (as set in system timing settings). 
 
 \[**<->**] - Reverses the sequence direction (mainly used with loops and chasers). 
 
@@ -623,15 +631,15 @@ The Controller Mode keys are located at near the motorized sliders.
 
 The motorized sliders may be assigned to any one of 4 modes. 
 
-Controller modes are are designed for "On the Fly" usage, allowing a quick modification to various rate and effect parameters. 
+Controller modes are designed for "On the Fly" usage, allowing a quick modification to various rate and effect parameters. 
 
 `r create_image_tag("09.Playback", "Slider-Mode-Keys", "500")`
 
 -   \[**FADERS**] - Normal behavior for the Sliders, as assigned in Controller Definitions
     
--   \[**RATE**] - The Sliders control the Rate of the fades, loops, effects, and chasers on the controller. Motorized faders will move to an optimized position of 33% allowing for proportional adjustment of a controller's rate.
+-   \[**RATE**] - The Sliders control the Rate of the fades, loops, effects, and chasers of the playback. Motorized faders will move to an optimized position of 33% allowing for proportional adjustment of the playback's rate.
     
--   \[**SIZE**] - The Sliders proportionally adjust the size of effects running on the controller.
+-   \[**SIZE**] - The Sliders proportionally adjust the size of the effects of the playback.
     
 -   \[**CHANNEL**] - The Sliders control single DMX Addresses. <span style="color:Gray">Not implemented yet.</span> 
 
@@ -645,7 +653,7 @@ To assign any stored object to a controller, select the object (Scene, Qlist, Cu
 
 It is also possible to assign an object to a controller through the syntax:
 
-[OBJECT[ [#] [CONTROLLER] [#] [.] [#] [STORE]
+[OBJECT] [#] [CONTROLLER] [#] [.] [#] [STORE]
 
 Making a multiple object selection will assign all of them to consecutive controllers.
 
@@ -663,7 +671,7 @@ Playback Status is a view that shows the current live information of the control
 
 The PB Status may be added to the layout as a single box, for a single controller, or as a set of five consecutive controllers, usually positioned in the lower part of the screen.
 
-The view's settings allow to set which target controller is shown, that may be the A/B Crossfader, a Slider, a Qkey, an AuxKey or a Global Slider.
+The view's settings allow to set which target controller is shown, that may be the A/B X-Fader, a Slider, a Qkey, an AuxKey or a Global Slider.
 
 `r create_image_tag("09.Playback", "PB-Status")`
 
@@ -703,7 +711,7 @@ Different default Controller Actions may be configured for different controller 
 
   - Slider Set (Fader + 3 Buttons)
   
-  - A/B Crossfader (Double Fader + 2 Buttons)
+  - A/B X-Fader (Double Fader + 2 Buttons)
   
   - Others: Qkey, Auxkey, Global Sliders (Fader + Button)
   
@@ -733,7 +741,7 @@ Assign Buttons and Slider Behavior:
 
 3. Choose a Control behavior from the menu. 
 
-👉 The actions configured in the controller actions popup can be saved ad default, overwriting the current controller default settings, by tapping {Save} or Restored to default, defined by the controller default settings, by tapping {Restore}
+👉 The actions configured in the controller actions popup can be saved as default, overwriting the current controller default settings, by tapping {Save} or restored to default, defined by the controller default settings, by tapping {Restore}
 
 `r create_image_tag("09.Playback", "PB-Actions-Default-keys")`
 
@@ -742,7 +750,7 @@ Assign Buttons and Slider Behavior:
 `r create_image_tag("09.Playback", "PB-Actions-Button-1")`
 `r create_image_tag("09.Playback", "PB-Actions-Button-2")`
 
-  - **Blackout** - Disables the Button.
+  - **Blackout** - While pressed, turns off the intensity of the controller.
 
   - **Back** - Fades to the previous Cue in Back Time.
 
@@ -760,6 +768,8 @@ Assign Buttons and Slider Behavior:
 
   - **Group Select** - Selects the Fixtures currently activated from the Controller.
 
+  - **Group Toggle** - Toggles the selection of the Fixtures of a Submaster: selected fixtures are deselected, and deselected fixtures are selected.
+
   - **Hold** - Pauses the fade.
 
   - **Hold Back** - Pauses the fade if it is running, makes a Back command if the fade is static.
@@ -772,7 +782,11 @@ Assign Buttons and Slider Behavior:
 
   - **On Off** - Toggles between Go and Release in Cut Time.
 
-  - **Release** - Releases the controller in Release Time.
+  - **Release** - Releases the playback in Release Time.
+
+  - **Set Next Waiting** - Moves the waiting Cue one step forward without changing the output. The next Go fades directly to the waiting Cue.
+
+    > Cue 1 is active and Cue 2 is waiting. Press Set Next Waiting twice and Cue 4 is waiting. The next Go fades from Cue 1 to Cue 4.
 
   - **Solo** - Turns off the intensity parameters on all the other controllers.
 
@@ -790,11 +804,11 @@ Assign Buttons and Slider Behavior:
 
   - **Intensity Master** - Controls the Dimmer or Virtual Dimmer parameter of the Cue/Scene.
 
-  - **Crossfade** - Acts as a single crossfader.
+  - **Crossfade** - Acts as a single X-Fader.
 
-  - **Crossfade In** - Acts as the In crossfader of a dipless crossfader pair.
+  - **Crossfade In** - Acts as the In X-Fader of a dipless X-Fader pair.
 
-  - **Crossfade Out** - Acts as the Out crossfader of a dipless crossfader pair.
+  - **Crossfade Out** - Acts as the Out X-Fader of a dipless X-Fader pair.
 
   - **All Parameters** - Controls all the parameters of the Cue/Scene.
 
@@ -864,17 +878,17 @@ Options to set the properties of the controller:
 
 **Priority:**
 
--   Vibe keeps an LTP priority list of which controllers own parameters and the order in which they were asserted. Every time a controller is turned on, its parameters are asserted and the controller moves to the top of the list. Parameters that are still on active controllers but are currently overridden are said to be "robbed". When the controller that owns the parameter is released from the stage, the last active controller to own the robbed parameter is now moved back to the top of the list and reasserted the parameter to the stage.
+-   Vibe keeps an LTP priority list of which playbacks own parameters and the order in which they were asserted. Every time a playback is turned on, its parameters are asserted and the playback moves to the top of the list. Parameters that are still on active controllers but are currently overridden are said to be "robbed". When the controller that owns the parameter is released from the stage, the last active controller to own the robbed parameter is now moved back to the top of the list and reasserted the parameter to the stage.
     
 -   This feature is very useful for "On the Fly" programming where a main Qlist may be temporarily overridden by Qkeys or Controllers and quickly restored when they are released.
 
-<span style="color:Red">The Editor is always the highest propriety and will override any values from controllers until they are released or The Editor is reset</span>.
+<span style="color:Red">The Editor is always the highest priority and will override any values from playbacks until they are released or The Editor is reset</span>.
 
--   Controllers assigned the same Priority number will be LTP among themselves.
+-   Playbacks assigned the same Priority number will be LTP among themselves.
     
--   Controllers with lower Priority will be overridden by controllers with higher Priority.
+-   Playbacks with lower Priority will be overridden by playbacks with higher Priority.
 
--   Controllers with higher Priority cannot be overridden by controllers with lower Priority.
+-   Playbacks with higher Priority cannot be overridden by playbacks with lower Priority.
 
 Assign Priority:
 
@@ -912,9 +926,9 @@ The hardkeys method to open every object settings popup is: \[OBJECT] \[#] \[SET
 
 where "Object" stands for Qlist, Cue, Scene, Library, Group, Snap, Macro
 
-The softkeys method to open every object settings popup is:
+The SKs method to open every object settings popup is:
 
-- Long Tap on the target object's Softkey (some options will appear) and move the finger on the Settings key.
+- Long Tap on the target object's SK (some options will appear) and move the finger on the Settings key.
 
 If an object is loaded on a controller, also a direct way to access its settings is available.
 
@@ -938,7 +952,7 @@ The second column contains the Qlist Settings for:
 
   - **Tracking** - Toggle between On and Off.
 
-  - **Qlist Name** - Labels the Qlist, same as with the syntax \[QLIST] \[#] \[TEXT] or with the long tap on the Qlist softkey and then the Text option.
+  - **Qlist Name** - Labels the Qlist, same as with the syntax \[QLIST] \[#] \[TEXT] or with the long tap on the Qlist SK and then the Text option.
 
 The third column contains the Qlist Preferences:
 
@@ -988,7 +1002,7 @@ Chase Settings Tab is enabled only when the selected Qlist is in Chaser Mode.
 
 The first column allows to select one or more Chasers to be configured.
 
-If **NO** Chasers are selected, the popup turns to the Default Chaser Settings (not implemented yet).
+If **NO** Chasers are selected, the popup turns to the Default Chaser Settings, which are used for new Chasers.
 
 The second column contains the Chaser Settings for:
 
@@ -1094,7 +1108,7 @@ For example a single Qlist can be assigned to two Sliders and two Qkeys and set 
 
 Other useful examples of compound controllers combinations are:
 
-- creating additional Crossfader pairs, 
+- creating additional X-Fader pairs, 
 
 - adding Rate control to Chasers,
 
@@ -1104,19 +1118,19 @@ Other useful examples of compound controllers combinations are:
     
 `r create_image_tag("09.Playback", "PB-Compound-Controllers")`
 
-If Playback slider controllers and Qkey buttons are linked to the same object, it could be comfortable to synchronize the paging of Sliders and Qkeys. 
+If Slider controllers and Qkey buttons are linked to the same object, it could be comfortable to synchronize the paging of Sliders and Qkeys. 
 
-This is done by pressing \[VIBE] button together with the Up/Down paging buttons of either Playbacks or Qkeys.
+This is done by pressing \[VIBE] button together with the Up/Down paging buttons of either Sliders or Qkeys.
 
 ### Playback Master
 
 A Playback Master is a controller that masters other controllers.
 
-The LED and background color for playback master is blue.
+The LED and background color for a Playback Master is blue.
 
-Any key command on the master will be triggered to the controlled Playbacks (GO, BACK, etc.).
+Any key command on the master will be triggered to the mastered controllers (GO, BACK, etc.).
 
-Any fader behavior and movement on the master will be triggered to the controlled Playbacks (Intensity, Rate, etc.).
+Any fader behavior and movement on the master will be triggered to the mastered controllers (Intensity, Rate, etc.).
 
 Playback Masters are stored in snaps.
 
@@ -1126,7 +1140,7 @@ Playback Masters are stored in snaps.
 
 2. Tap \[MASTER] on the toolbar
 
-3. Press any of keys of the playbacks to be mastered
+3. Press any of the keys of the controllers to be mastered
 
 4. Press \[STORE]
 
@@ -1144,7 +1158,19 @@ From the Master Settings the Playback Masters may be:
 
 - Renamed, which is very useful when more Playback Masters are in use
 
-- Edited, by selecting and deselecting the playbacks that have to be mastered
+- Edited, by selecting and deselecting the controllers that have to be mastered
+
+**Remove a controller from a Playback Master**
+
+1. Open the Controller Settings popup of the Playback Master.
+
+2. Open the {Master Settings} tab. The mastered controllers are highlighted.
+
+3. Tap the controller to remove. It is not highlighted anymore.
+
+4. Tap {Apply}.
+
+The removed controller keeps its content and works on its own again.
 
 
 ## Live Controller {#Live-Controller}
@@ -1198,7 +1224,7 @@ Rate and Teach are the features designed to directly control the fading and loop
 
 **Rate** operates as a multiplier to linearly adjust the stored timing.
 
-Rate can be assigned as a fader Action to any controller, splitted between Crossfade Rate (used with Chasers) and FX Rate (used with Effects).
+Rate can be assigned as a fader Action to any controller, split between Crossfade Rate (used with Chasers) and FX Rate (used with Effects).
 
 Moreover the Rate button on the Controller Mode Keys sets all the sliders to control the rate.
 
@@ -1235,13 +1261,13 @@ Press the \[RATE] button to open the Rate Picker on the Smart Screen.
 
 **Encoder wheels**
 
-1.  Wheel 1 - {Controller Rate} speeds up or slows down the cross fade rate of the controller. This may be used for cue transitions, chases, or effects. 
+1.  Wheel 1 - {Controller Rate} speeds up or slows down the cross fade rate of the playback. This may be used for cue transitions, chases, or effects. 
     Range: 0% (Stopped) ⟶ 3000% (effectively cut time)
     
 2.  Wheel 2 - {X Fade %} adjusts the "fade vs jump" percent of a chaser. 
     Range: 0% (full jump) ⟶  100% (full cross fade)
     
-3.  Wheel 3 - {Intensity Limit} proportionally limits the intensity output of a controller. 
+3.  Wheel 3 - {Intensity Limit} proportionally limits the intensity output of a playback. 
     Range 0% (no intensity output) ⟶  100% {full intensity}
     
 4.  Wheel 4 - {Library Editor Rate} adjusts the speed that Libraries are faded into the editor. <span style="color:Gray">Not implemented yet.</span>
@@ -1256,7 +1282,7 @@ Four virtual sliders on the Rate Picker allow the same control of the encoder wh
     
 3.  Wheel 3 - {FX Offset} adjusts the offset (Spread) of effects that are running on the selected controllers.
     
-4.  Wheel 3 - {FX Base} adjusts the base values (start point) of parameters that are in running effects on the selected controllers.
+4.  Wheel 4 - {FX Base} adjusts the base values (start point) of parameters that are in running effects on the selected controllers.
     
 **Reset keys**
 
@@ -1280,13 +1306,13 @@ Four virtual sliders on the Rate Picker allow the same control of the encoder wh
     
 > Freeze only affects chases and effects at the playback level, they are not released from the cue.
 
-To indentify the Freezed Controllers, an indicator will appear on the controller's Status Box in place of the Rate value:
+To identify the Frozen Controllers, an indicator will appear on the controller's Status Box in place of the Rate value:
 
-- FA for Freezed All
+- FA for Frozen All
 
-- FC for Freezed Chase
+- FC for Frozen Chase
 
-- FE for Freezed Effect
+- FE for Frozen Effect
 
 **Transport Bar**
 
@@ -1312,9 +1338,11 @@ When actively in the Rate Screen, physical controller keys are mapped to the rat
     
 4.  {Release} may be tapped at any time to deactivate the selected controllers using release time.
     
-### Teach Rate
+### Teach Rate {#Teach-Rate}
 
 `r create_image_tag("09.Playback", "Rate-Teach-Keys", "100")`
+
+Here Teach is used to set a time: the rate follows the speed of the taps. To record a sequence of keys, see [Teach Macro](#Teach-Macro).
 
 Teach may be used with the button on the Rate screen or with the \[TEACH] button on the panel.
 
@@ -1374,39 +1402,57 @@ Snaps are Snapshots of the Playback configuration, they capture and record the c
 
 1. Make sure that all controllers on all pages are setup, loaded, and activated exactly as you want them to be restored.
     
-2.  Press \[STORE] \[HERE] to any available {Snap} softkey. 
+2.  Press \[STORE] \[HERE] to any available {Snap} SK. 
 
 OR  Press \[SNAP] \[#] \[STORE].
     
 3.  Press \[TEXT] to open the Text popup and label the Snap - this is only valid directly after storing the Snap, otherwise \[SNAP] \[#] \[TEXT] may be used at any time.
 
+If the Snap already exists, a popup opens. {Update} and {Overwrite} both replace the Snap with the current state of the controllers. {Cancel} keeps the Snap as it is.
+
 Snaps may be viewed on the Exam view:
 
 `r create_image_tag("09.Playback", "Snap-Exam")`
 
-### Trigger Snaps
+### Trigger Snaps {#Trigger-Snaps}
 
-Snaps may be directly triggered using the keypad or Snap Softkeys.
+Snaps may be directly triggered using the keypad or Snap SKs.
 
 **Trigger a Snap using the keypad:**
 
 -   \[SNAP] \[#] \[ENTER]
     
-**Trigger a Snap using Snap softkeys:**
+**Trigger a Snap using Snap SKs:**
 
--   Tap the required {SNAP} softkey.
+-   Tap the required {SNAP} SK.
     
 **Trigger a Snap from a Qkey:**
- 
-<span style="color:Gray">Not implemented yet.</span> 
 
--    <span style="color:Gray">Assign the Snap to the Qkey by pressing \[SNAP] \[#] \[HERE] to any Qkey button.</span>
-    
--   <span style="color:Gray">Press the Qkey button to trigger.</span>
-    
-Snaps on Vibe are absolute: all controllers are replaced with new loaded objects and controllers without new loaded objects are cleared. 
+A Snap cannot be assigned directly to a Qkey. Use a Macro instead:
 
-<span style="color:Gray">Future releases will have an option for "Page Holdover" where active objects will not be replaced until the controller is released.</span>
+1.  Teach a Macro that recalls the Snap: \[SNAP] \[#] \[ENTER].
+
+2.  Assign the Macro to the Qkey.
+
+**Choose how the Snap is loaded:**
+
+By default a Snap replaces all the controllers. To load it in a different way, tap a key on the toolbar before \[ENTER]:
+
+-   \[SNAP] \[#] {FORCE} \[ENTER]
+
+-   \[SNAP] \[#] {MERGE} \[ENTER]
+
+-   \[SNAP] \[#] {WAITING} \[ENTER]
+
+| Mode | Empty controllers | Controllers in use |
+|:-----------|:------------------------|:------------------------------------------------|
+| **Force** | Loaded from the Snap | Replaced by the Snap, or cleared if they are not in the Snap |
+| **Merge** | Loaded from the Snap | Not changed |
+| **Waiting** | Loaded from the Snap | Continue running. The content of the Snap is waiting, and replaces them on the next \[GO] |
+
+👉 The toolbar key only chooses the mode. The Snap is loaded when \[ENTER] is pressed.
+
+The sequence may be ended with \[STORE] to overwrite the Snap with the current state of the controllers.
 
 **Additional Snap Settings:**
 
@@ -1447,7 +1493,7 @@ Snaps are triggered when:
 
 -   \[CUE] \[#] \[SNAP] \[#] \[RELEASE]
     
-**Release all Macros from a Cue:**
+**Release all Snaps from a Cue:**
 
 -   \[CUE] \[#] \[SNAP] \[RELEASE]
     
@@ -1487,14 +1533,15 @@ When a Snap is triggered the current playback status will fade to the status sto
 ## Macro {#Macro}
 
 
-Macros are custom command sequences that can be recorded in the Vibe Show for different purposes, usually in order to automatize frequently used operations, which may be stored on a dedicated softkey library and then triggered manually, by tapping the softkey, or directly from a Cue at the moment the GO command is executed.
+Macros are custom command sequences that can be recorded in the Vibe Show for different purposes, usually in order to automatize frequently used operations, which may be stored on a dedicated SK library and then triggered manually, by tapping the SK, or directly from a Cue at the moment the GO command is executed.
 
 👉 Teach a **Macro** to include any sequence of Vibe commands, trigger it manually or with a cue to expand the program features.
 
-### Teach Macro
+### Teach Macro {#Teach-Macro}
 
 Macros can be created using the **Teach Macro** recorder. 
-In future releases this will expand to include manually editable macros, where the macro time is automatically recorded with macros and the user may decide whether to enable time or ignore it.
+
+👉 "Teach" alone usually means teaching a time with taps, see [Teach Rate](#Teach-Rate). "Teach Macro" is the recording of a Macro.
 
 **Store a Macro:**
 
@@ -1504,11 +1551,13 @@ In future releases this will expand to include manually editable macros, where t
     
 3.  Press \[TEACH] again to terminate the recording - the \[TEACH] key will stop flashing and the key presses are now stored in the Macro clipboard.
     
-4.  Press \[STORE] \[HERE] to a Macro Softkey. 
+4.  Press \[STORE] \[HERE] to a Macro SK. 
 
 OR  Press \[MACRO] \[#] \[STORE] - The Macro is now stored.
     
 5.  Press \[TEXT] to open the Text popup and label the Macro - this is only valid directly after storing the Macro, otherwise \[MACRO] \[#] \[TEXT] may be used at any time.
+
+If the Macro already exists, a popup opens. {Overwrite} replaces the Macro with the new recording. {Cancel} keeps it as it is. Macros cannot be updated.
 
 Macros may be viewed on the Exam view:
 
@@ -1516,15 +1565,15 @@ Macros may be viewed on the Exam view:
 
 ### Trigger Macro
 
-Macros may be directly triggered using the keypad or the Macro Softkeys.
+Macros may be directly triggered using the keypad or the Macro SKs.
 
 **Trigger a Macro using the keypad:**
 
 -   \[MACRO] \[#] \[ENTER]
     
-**Trigger a Macro using Macro Softkeys:**
+**Trigger a Macro using Macro SKs:**
 
--   Tap the required {Macro} Softkey.
+-   Tap the required {Macro} SK.
     
 **Trigger a Macro from a Qkey:** 
 
@@ -1571,37 +1620,27 @@ OR    \[SETTINGS] \[HERE] to any controller button and select the Qlist Properti
     
 `r create_image_tag("09.Playback", "Qlist-Preferences")`
 
-### Macro Time
 
-**Set a Macro Time:**
-
-<span style="color:Gray">Not implemented yet.</span>
-
-1.   <span style="color:Gray">Use steps 1 ⟶  3 to store the macro to the Macro clipboard.</span>
-    
-2.   <span style="color:Gray">Press \[MACRO] \[#] \[TIME] \[STORE] - The Macro is now stored including it's timing.</span>
-
-    
 ## Timeline {#Timeline}
 
 
-Timelines permit playback automation by receiving external Time Code protocols and MIDI signals to trigger the controllers.
+Timelines permit playback automation by receiving external TimeCode protocols and MIDI signals to trigger the controllers.
 
-👉 Record a Vibe **Timeline** to automatize the show playback, based on an audio track or an external timecode signal.
+👉 Record a Vibe **Timeline** to automatize the show playback, based on an audio track or an external TimeCode signal.
 
 Vibe uses a philosophy of Timeline Tracks. 
 
 There is no limit to the number of Timeline Tracks that may be recorded in a show. 
 
-Timelines can be added to a Timeline View and played simultaneously following an internal or external Time Code.
+Timelines can be added to a Timeline View and played simultaneously following an internal or external TimeCode.
 
-**Vibe can read the following Time Code sources**:
+**Vibe can read the following TimeCode sources**:
 
--   Virtual Local - Internally generated Time Code.
+-   Virtual Local - Internally generated TimeCode.
     
 -   Physical Local - SMPTE or MIDI Time Code received at the SMPTE audio input or via the DIN 5 pin MIDI connector on the back of the console.
     
--   USB MIDI class compliant Time Code.
+-   USB MIDI class compliant TimeCode.
     
 -   MIDI over Ethernet via Compulite VC protocol.
     
@@ -1631,7 +1670,7 @@ Supported frame rates are:
 
 If no layout contains a Timeline view, the first step to create a Timeline is to add a Timeline View to the layout.
 
-Unlimited Timeline views may be created and each Timeline View may have its own **Time Code**.
+Unlimited Timeline views may be created and each Timeline View may have its own **TimeCode**.
 
 As long as more Timeline views are set on different clock sources, they can load different Timelines and moved independently.
 
@@ -1660,13 +1699,13 @@ Timeline events may be recorded in "real time" and then edited afterwards.
     
 4.  Choose Start from {Blank} or {Existing} Timeline and Apply.
     
-5.  Tap the {Select Clock} drop down in the top left corner and select the timecode source. 
+5.  Tap the {Select Clock} drop down in the top left corner and select the TimeCode source. 
 
-  - Virtual Local - Use internal timecode clock. 
+  - Virtual Local - Use internal TimeCode clock. 
 
-  - Physical Local - Use the SMPTE or MTC timecode inputs on the console. 
+  - Physical Local - Use the SMPTE or MTC TimeCode inputs on the console. 
 
-  - Additional options will populate the list depending on the interfaced timecode device.
+  - Additional options will populate the list depending on the interfaced TimeCode device.
     
 6.  Enable the red {Record} button or the {+ Record} button.
     
@@ -1678,11 +1717,11 @@ Timeline events may be recorded in "real time" and then edited afterwards.
     
 7.  If using internal TC, press Play.
     
-8.  If using external TC start the timecode source.
+8.  If using external TC start the TimeCode source.
     
 9.  The timeline will start to move and all controller presses and motorized fader moves will now be recorded on sub-tracks, one for each controller's events.
     
-10.  When all recording is done, either stop the external timecode source or press the Stop button if the clock source is internal.
+10.  When all recording is done, either stop the external TimeCode source or press the Stop button if the clock source is internal.
     
 11.  👉 <span style="color:Red">Disable the Record button to prevent accidental overwrite of events.</span>
 
@@ -1716,6 +1755,15 @@ These commands will affect the selected timelines in the sequence. Some sequence
 
 `r create_image_tag("09.Playback", "TL-Commands")`
 
+| Key | What it does |
+|:------------------------|:------------------------------------------------------------------|
+| {ENABLE} / {DISABLE} | Includes the timelines in the playback, or leaves them out |
+| {SELECT} | Selects the timelines |
+| {SOLO} | Plays only this timeline, the others are silent. Tap it again to end. Only for a single timeline |
+| {TEACH ADD NEW} | Records new events and keeps the existing ones. Tap it again to stop. Only for a single timeline |
+| {TEACH OVERWRITE} | Records and replaces the existing events. Tap it again to stop. Only for a single timeline |
+
+
 4. Sequence may also end with:
 
 	 - Store – will create the timelines if they are not already created
@@ -1728,15 +1776,15 @@ These commands will affect the selected timelines in the sequence. Some sequence
 	 
 	 - Paste – will paste the copied timelines from the clipboard
 
--   If the source is external MIDI or SMPTE timecode, press \[Play] on the timecode source. The events will synchronize to the source timecode.
+-   If the source is external MIDI or SMPTE TimeCode, press \[Play] on the TimeCode source. The events will synchronize to the source TimeCode.
     
--   If the source is internal, tap {Play} on the timecode view's control bar. The internal timecode will start and events will execute.
+-   If the source is internal, tap {Play} on the TimeCode view's control bar. The internal TimeCode will start and events will execute.
     
 -   The control bar may be used to stop and rewind events when the source is internal.
 
 -   Record may be enabled and disabled "on the fly" to overwrite sections of a timeline track.
     
--   forwards and backward using the Set Delta pop-up in the Actions drop down.
+-   forwards and backward using the Set Delta popup in the Actions drop down.
 
 To trigger Timeline commands via the panel and Editor Toolbar there is an "Active Timeline View" indicator:
 
@@ -1761,6 +1809,15 @@ These commands will affect the Active Timeline View.
 `r create_image_tag("09.Playback", "TL-Toolbar")`
 
 `r create_image_tag("09.Playback", "TL-Options")`
+
+| Key | What it does |
+|:------------------------|:------------------------------------------------------------------|
+| {PLAY} / {STOP} | Starts and stops the clock |
+| {FORWARD} / {REWIND} | Moves forward or backward |
+| {JUMP START} / {JUMP END} | Goes to the start or to the end |
+| {RESTART} | Stops, then plays again from the start |
+| {TIMESTAMP} | Chooses how the time is shown: 100 (time without frames) or 30, 29, 25, 24 frames per second |
+
 
 ### Gestures
 
@@ -1907,9 +1964,9 @@ Multiple Audio Tracks may be added to the Audio line of the Timeline.
 
 The Audio level may be adjusted with the horizontal bar in the view's menu.
 
-### Time Code
+### TimeCode
 
-Time Code is the input signal used to move the Active Timelines and it may use the SMPTE Linear Time Code (LTC) or the MIDI Time Code (MTC).
+TimeCode is the input signal used to move the Active Timelines and it may use the SMPTE Linear TimeCode (LTC) or the MIDI Time Code (MTC).
 
-For more information about the Time Code signal, protocols and configuration, please refer to the **Connect Chapter**.
+For more information about the TimeCode signal, protocols and configuration, please refer to the **Connect Chapter**.
 
