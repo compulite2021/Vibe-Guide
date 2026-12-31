@@ -32,7 +32,6 @@
 
 <link rel="next" href="hardware.html"/>
 <script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
 <link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
 <link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
 <link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
@@ -886,6 +885,8 @@ If no selection is made the Current Show is loaded.</p>
 
 </div>
 </div>
+<link rel="stylesheet" href="search.css?v=0842b042" />
+<script src="search.js?v=0842b042"></script>
             </section>
 
           </div>
@@ -937,10 +938,7 @@ gitbook.start({
   "download": [
     ["VibeManual.pdf", "PDF"]
   ],
-  "search": {
-    "engine": "fuse",
-    "options": null
-  },
+  "search": false,
   "toc": {
     "collapse": "section",
     "scroll_highlight": true

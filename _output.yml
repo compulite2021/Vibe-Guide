@@ -2,6 +2,8 @@ bookdown::gitbook:
   toc_depth: 6
   fig_caption: FALSE
   css: style.css
+  includes:
+    after_body: _search.html
   config:
     toc:
       collapse: section
@@ -17,6 +19,7 @@ bookdown::gitbook:
         <li style="text-align: center;"> <br> Copyright © Compulite Systems (2000) Ltd.
         <br> <a href="https://compulite.com/" target="_blank">compulite.com</a> </li>
     download: [["VibeManual.pdf","PDF"]]
+    search: false
 
 github:
   is_project_page: false
